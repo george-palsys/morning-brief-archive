@@ -3,19 +3,23 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Palsys（底層為 HCL AppScan 雲端掃描）
-- 最後檢查：2026-11-28
-- 當天狀態：無更新
+- 最後檢查：2026-11-29
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on November 24, 2026 | 2026-11-24 | 讀得到 |
+| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on November 29, 2026 | 2026-11-29 | 讀得到 |
 | [What's new in HCL AppScan 360°（頁面會提到 AppScan on Cloud 的整合更新）](https://help.hcl-software.com/appscan/360/2.2.0/360_whats_new.html) | 新版本 | — | 2.2.0 | 頁面沒有日期 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-11-29
+
+- 新版本：HCL AppScan on Cloud「New on November 29, 2026」：Compliance 停用 CWE Top 25 2021 與 CWE Top 25 2023 的報告與政策，原本套用的應用程式自動改用 CWE Top 25 2025 政策；SCA 可以直接掃 SPDX 2.3 的 SBOM（JSON 或 tag-value）；RapidFix 支援 DAST（要上傳原始碼的 ZIP 檔）；AI DAST 不再需要輸入自己的 AI provider 的 endpoint 或憑證；SAST 的 RapidFix 重新掃描時預設只分析新發現的 issue、資產群組啟用 AI SAST 時畫面上預設勾選「Include AI SAST testing」；IAST 設定對話框重新設計；Platform 新增自訂欄位排序、掃描執行註解、掃描失敗通知。這一節沒有版本號，也沒有列 CVE。來源：https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html → [當天產品動態](../daily/2026-11-29/products.md)
 
 ### 2026-11-25
 

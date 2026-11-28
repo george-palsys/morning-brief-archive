@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-11-28
-- 當天狀態：有更新
+- 最後檢查：2026-11-29
+- 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
 
@@ -36,7 +36,7 @@
 - GitHub Actions：無更新
 - Azure DevOps：無更新
 - Tekton：無更新
-- OpenShift Pipelines：有更新
+- OpenShift Pipelines：無更新
 - Argo CD：無更新
 - OpenShift GitOps：無更新
 - Flux：無更新
