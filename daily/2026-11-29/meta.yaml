@@ -1,0 +1,221 @@
+title: 晨報 2026-11-29
+date: '2026-11-29'
+weekday: 星期日
+type: morning-brief
+collected_at: '2026-11-29T02:10:00+08:00'
+cve_ids:
+- CVE-2026-137964
+- CVE-2026-138005
+- CVE-2026-138004
+- CVE-2026-138003
+- CVE-2026-137974
+- CVE-2026-137898
+products:
+- Palsys One
+tags:
+- Palsys One
+- HCL AppScan on Cloud
+- CWE Top 25
+- SBOM
+- ToolJet
+- GitHub Actions
+- TRENDnet
+- tuned
+- Linux-PAM
+- 萬家福
+- 摩斯漢堡
+- 個資
+- Shadowserver
+- Character.AI
+- Amazon Neptune
+- OpenTelemetry
+- device code
+- prompt injection
+- ABFS
+spec_version: 4
+products_checked: 26
+products_updated:
+- Palsys One
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: products
+  title: Palsys One 底層停用 CWE Top 25 舊政策
+  summary: Palsys One 底層的 HCL AppScan on Cloud 停用 CWE Top 25 2021 與 2023 的報告與政策，原本套用的應用程式自動改用 CWE Top 25 2025 政策，合規報告結果可能和上次不同。
+  facts:
+  - label: 頁面段落
+    value: New on November 29, 2026
+    source: https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html
+  - label: 停用
+    value: CWE Top 25 2021 與 CWE Top 25 2023
+    source: https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html
+  - label: 自動改用
+    value: CWE Top 25 2025 政策
+    source: https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html
+display:
+  products:
+  - short: AppScan on Cloud 更新
+    keyword: ASOC
+    date: 2026-11-29
+    figures:
+    - label: 停用的政策
+      value: CWE Top 25 2021 與 CWE Top 25 2023
+    - label: 可掃的 SBOM
+      value: SPDX 2.3
+    caveat: 這一節沒有版本號；頁面沒有寫各項功能需要的授權。
+  knowledge:
+  - short: Device code 釣魚與 agent
+    keyword: DEVCODE
+    date: 2026-11-17
+    caveat: 實驗室模擬，文章寫還沒有看到實際攻擊。
+  - short: Agent 工具呼叫前檢查
+    keyword: INTENT
+    date: 2026-11-23
+    figures:
+    - label: 防護前攻擊成功率
+      value: 48.7%
+    - label: 防護後
+      value: 0.9%
+    caveat: 數字出自 Google 自己的量測；只讀了前半。
+  - short: Gemini 加 Z3 找 Go 錯誤
+    keyword: Z3
+    date: 2026-11-12
+    figures:
+    - label: 每個函式
+      value: 一分鐘
+    caveat: 模型是 LLM 寫的，不是嚴謹的證明。
+  - short: ABFS 開源
+    keyword: ABFS
+    date: 2026-11-17
+    figures:
+    - label: checkout
+      value: 8 秒內
+    - label: 完整建置
+      value: 2 分鐘出頭
+    caveat: 只讀了前半。
+  - short: Agent 節點容量估算
+    keyword: GKE
+    date: 2026-11-16
+    figures:
+    - label: 等待
+      value: 約 78%
+    - label: 100 個 agent
+      value: 34 個節點
+    caveat: 只讀了前半。
+  - short: CloudWatch 指標轉 OTel
+    keyword: OTEL
+    date: 2026-11-27
+  cve:
+  - short: ToolJet CI 指令注入
+    keyword: TOOLJET
+    date: 2026-11-27
+    cve_ids:
+    - CVE-2026-137964
+    cvss:
+    - score: 9.8
+      version: '3.1'
+      source: GitHub Advisory Database
+    - score: 9.3
+      version: '4.0'
+      source: GitHub Advisory Database
+    exploited: none_seen
+    exploited_detail: 今天讀的兩個頁面都沒有寫遭利用
+    patch: released
+    patch_detail: 3.21.96-LTS
+    related: false
+    caveat: ToolJet 自己的公告嚴重度寫 Moderate，和 9.8 不一致。
+  - short: TRENDnet 路由器三漏洞
+    keyword: TRENDNET
+    date: 2026-11-28
+    cve_ids:
+    - CVE-2026-138005
+    - CVE-2026-138004
+    - CVE-2026-138003
+    cvss:
+    - score: 10.0
+      version: '3.1'
+      source: GitHub Advisory Database
+    - score: 9.3
+      version: '4.0'
+      source: GitHub Advisory Database
+    - score: 9.0
+      version: '3.1'
+      source: GitHub Advisory Database（CVE-2026-138003）
+    exploited: poc
+    exploited_detail: 攻擊手法已公開；沒有看到實際遭利用的報告
+    patch: unknown
+    patch_detail: 頁面沒有寫修補版本
+    related: false
+  - short: tuned 本機提權
+    keyword: TUNED
+    date: 2026-11-27
+    cve_ids:
+    - CVE-2026-137974
+    cvss:
+    - score: 7.0
+      version: '3.1'
+      source: Red Hat
+    exploited: none_seen
+    exploited_detail: 頁面沒有寫遭利用
+    patch: pending
+    patch_detail: 還沒有列出修正的 errata；可先移除 tuned-profiles-compat
+    related: false
+    caveat: 只有裝了 tuned-profiles-compat 並啟用 spindown-disk profile 才成立。
+  - short: PAM (null) 目錄提權
+    keyword: PAM
+    date: 2026-11-27
+    cve_ids:
+    - CVE-2026-137898
+    cvss:
+    - score: 7.3
+      version: '3.1'
+      source: Red Hat
+    exploited: none_seen
+    exploited_detail: 頁面沒有寫遭利用
+    patch: pending
+    patch_detail: '上游有修正的 PR #1070；Red Hat Hardened Images 的修正版本還沒有列'
+    related: false
+    caveat: Red Hat 寫 RHEL 與 OpenShift 不受影響；其他發行版沒有查。
+  taiwan:
+  - short: 萬家福會員資料事件
+    keyword: RETAIL
+    kind: 個資
+    date: 2026-11-27
+    caveat: 受影響的人數沒有揭露；通知信原文沒有讀到。
+  - short: 摩斯漢堡會員資料事件
+    keyword: MOS
+    kind: 個資
+    date: 2026-11-27
+    caveat: 受影響的人數沒有揭露；只讀了中央社的報導。
+  ai:
+  - short: Neptune Graph Sessions
+    keyword: NEPTUNE
+    date: 2026-11-27
+    figures:
+    - label: 閒置後縮到零
+      value: 15 分鐘
+    - label: 起始大小
+      value: 4 s-NCU 或 8 s-NCU
+  - short: AI 攻擊框架曝露統計
+    keyword: EXPOSED
+    date: 2026-11-27
+    figures:
+    - label: 曝露
+      value: 約 4,200 個 IP
+    - label: ARTEX
+      value: 約占 70%
+    - label: 台灣
+      value: 10 個
+    caveat: 只讀了媒體報導，Shadowserver 原文沒有打開。
+  - short: Character.AI 資料拍賣
+    keyword: CHARAI
+    date: 2026-11-27
+    figures:
+    - label: 提出異議
+      value: 42 個州
+    - label: 美國帳號
+      value: 2,100 萬個以上
+    - label: 出價
+      value: 1,000 萬美元
+    caveat: 只讀了媒體報導，檢察長新聞稿沒有打開。
