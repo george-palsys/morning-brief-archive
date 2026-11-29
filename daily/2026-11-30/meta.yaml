@@ -1,0 +1,164 @@
+title: 晨報 2026-11-30
+date: '2026-11-30'
+weekday: 星期一
+type: morning-brief
+collected_at: '2026-11-30T02:10:00+08:00'
+cve_ids:
+- CVE-2026-99362
+- CVE-2026-138278
+- CVE-2026-138279
+- CVE-2026-138227
+- CVE-2026-138225
+- CVE-2026-138226
+- CVE-2026-138165
+- CVE-2026-138374
+- CVE-2026-138377
+- CVE-2026-138376
+- CVE-2026-137992
+products:
+- OpenShift
+- Rancher / RKE2
+tags:
+- NFS2ROOT
+- nfsd
+- Linux kernel
+- OpenShift
+- RHCOS
+- D-Link
+- AsyncSSH
+- libexpat
+- FortiSASE
+- A2UI
+- pnpm
+- trusted identity propagation
+- IAM Roles Anywhere
+- Cloudflare
+- AI agent
+- 軟體供應鏈
+spec_version: 4
+products_checked: 26
+products_updated: []
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: cve
+  title: NFS 伺服器漏洞 CVE-2026-99362
+  summary: Linux kernel 內建的 NFS 伺服器有不需登入就能觸發的 heap overflow（CVE-2026-99362），Red Hat 評 Critical，OpenShift 的 RHCOS 列為受影響。先確認哪些主機在當 NFS 伺服器、2049 埠對誰開放。
+  facts:
+  - label: Red Hat 評分
+    value: 9.4（CVSS 3.1）
+    source: https://access.redhat.com/security/cve/CVE-2026-99362
+  - label: 上游修正版本
+    value: Linux 6.12.117、6.18.61、7.3.2 與 7.4-rc1
+    source: https://opensec.in/blog/nfs2root-cve-2026-99362
+  - label: 連接埠
+    value: tcp/2049
+    source: https://opensec.in/blog/nfs2root-cve-2026-99362
+display:
+  products: []
+  knowledge:
+  - short: NFS2ROOT 的原理
+    keyword: NFSD
+    date: 2026-11-20
+    figures:
+    - label: 越界寫入
+      value: 61 位元組
+    caveat: 攻擊程式的細節文章沒有公開。
+  - short: AWS role 背後身分可追
+    keyword: TIP
+    date: 2026-11-24
+    caveat: 沒有逐段讀完。
+  - short: A2UI 1.0
+    keyword: A2UI
+    date: 2026-11-11
+    caveat: 規格文件本身沒有打開。
+  - short: pnpm 12.24.0
+    keyword: PNPM
+    date: 2026-11-26
+  - short: Search for Agents
+    keyword: CFSEARCH
+    date: 2026-11-25
+  cve:
+  - short: NFS 伺服器 heap overflow
+    keyword: NFS2ROOT
+    date: 2026-11-20
+    cve_ids:
+    - CVE-2026-99362
+    cvss:
+    - score: 9.4
+      version: '3.1'
+      source: Red Hat
+    exploited: unknown
+    exploited_detail: OpenSec 有攻擊程式但沒有公開；今天讀的頁面沒有寫已有實際攻擊
+    patch: released
+    patch_detail: Linux 6.12.117、6.18.61、7.3.2；RHEL 8 已有 errata，RHEL 9 與 OpenShift 的 RHCOS 還沒有列
+    related: true
+    caveat: OpenSec 寫 9.8，和 Red Hat 的 9.4 不同；Red Hat 寫 RHEL 預設不啟用 kernel 內建的 NFS 伺服器。
+  - short: D-Link 路由器六漏洞
+    keyword: DLINK
+    date: 2026-11-29
+    cve_ids:
+    - CVE-2026-138278
+    - CVE-2026-138279
+    - CVE-2026-138227
+    - CVE-2026-138225
+    - CVE-2026-138226
+    - CVE-2026-138165
+    cvss:
+    - score: 10.0
+      version: '3.1'
+      source: GitHub Advisory Database
+    - score: 9.3
+      version: '4.0'
+      source: GitHub Advisory Database
+    exploited: poc
+    exploited_detail: 攻擊手法已公開；沒有看到實際遭利用的報告
+    patch: unknown
+    patch_detail: 頁面沒有寫修補版本
+    related: false
+  - short: AsyncSSH 三漏洞
+    keyword: ASYNCSSH
+    date: 2026-11-29
+    cve_ids:
+    - CVE-2026-138374
+    - CVE-2026-138377
+    - CVE-2026-138376
+    cvss:
+    - score: 7.5
+      version: '3.1'
+      source: GitHub Advisory Database（CVE-2026-138374）
+    - score: 7.7
+      version: '4.0'
+      source: GitHub Advisory Database（CVE-2026-138374）
+    exploited: none_seen
+    exploited_detail: 頁面沒有寫遭利用
+    patch: released
+    patch_detail: AsyncSSH 2.24.2
+    related: false
+    caveat: AsyncSSH 自己的公告沒有打開。
+  - short: libexpat 解析耗 CPU
+    keyword: EXPAT
+    date: 2026-11-27
+    cve_ids:
+    - CVE-2026-137992
+    cvss:
+    - score: 7.5
+      version: '3.1'
+      source: GitHub Advisory Database
+    - score: 8.7
+      version: '4.0'
+      source: GitHub Advisory Database
+    exploited: none_seen
+    exploited_detail: 頁面沒有寫遭利用
+    patch: unknown
+    patch_detail: 有修正的 pull request，放進哪一個發行版本沒有確認
+    related: false
+    caveat: Red Hat 的 CVE 頁查不到這一筆，對 RHEL 的影響無法確認。
+  taiwan:
+  - short: FortiSASE 台灣節點啟用
+    keyword: SASE
+    kind: 新功能
+    date: 2026-11-30
+    caveat: 只讀了 iThome 的報導，Fortinet 新聞稿沒有找到。
+  ai: []
