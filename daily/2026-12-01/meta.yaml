@@ -1,0 +1,313 @@
+title: 晨報 2026-12-01
+date: '2026-12-01'
+weekday: 星期二
+type: morning-brief
+collected_at: '2026-12-01T02:10:00+08:00'
+cve_ids:
+- CVE-2026-98432
+- CVE-2026-94603
+- CVE-2026-94300
+- CVE-2026-111497
+- CVE-2026-99284
+- CVE-2026-86805
+- CVE-2025-24813
+- CVE-2026-101356
+- CVE-2026-103119
+- CVE-2026-101296
+- CVE-2026-88041
+- CVE-2026-93446
+- CVE-2023-44487
+- CVE-2026-74048
+- CVE-2026-110257
+- CVE-2026-110258
+- CVE-2026-110259
+- CVE-2026-110260
+- CVE-2026-110261
+- CVE-2026-110263
+- CVE-2026-110591
+- CVE-2026-136125
+- CVE-2026-133636
+- CVE-2026-133637
+- CVE-2026-133638
+- CVE-2026-133639
+- CVE-2026-133640
+- CVE-2026-133641
+- CVE-2026-133642
+- CVE-2026-133643
+- CVE-2026-133644
+- CVE-2026-133649
+- CVE-2026-124286
+- CVE-2026-105966
+- CVE-2026-105968
+- CVE-2026-103873
+- CVE-2026-138650
+- CVE-2026-138651
+products:
+- OpenShift
+- Quantum Safe Explorer (QSE)
+- CI/CD
+- Guardium Cryptography Manager (GCM)
+- Vault
+- WebSphere Liberty
+tags:
+- OpenShift
+- CVE-2026-98432
+- Linux kernel
+- Quantum Safe Explorer
+- Tekton
+- OpenShift Pipelines
+- OpenShift GitOps
+- Apache Struts
+- RabbitMQ
+- Erlang/OTP
+- Apache Camel
+- PQC
+- MITRE
+- Ghost Feeds
+- SIEM
+- Weight2Shell
+- KubeVirt
+- Open Liberty
+- GitLab Duo
+- IBM Granite
+- GitHub Copilot
+- TWCERT/CC
+- 釣魚
+- AI agent
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- Quantum Safe Explorer (QSE)
+- CI/CD
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- Tekton
+- OpenShift Pipelines
+- OpenShift GitOps
+attention:
+  section: products
+  title: OpenShift 5.0.3 Critical 安全更新
+  summary: Red Hat 在 2026-11-30 發布 OpenShift 5.0.3，評為 Critical，修補 Linux kernel 的 CVE-2026-98432：從網路就能觸發、不需要登入。5.0 的客戶優先排更新；4.22.24 與 4.21.44 同一天發布，評為 Important。
+  facts:
+  - label: errata
+    value: RHSA-2026:102895
+    source: https://access.redhat.com/errata/RHSA-2026:102895
+  - label: CVE-2026-98432 評分
+    value: 9.8（CVSS 3.1）
+    source: https://access.redhat.com/security/cve/CVE-2026-98432
+  - label: 同日發布
+    value: 4.22.24
+    source: https://access.redhat.com/errata/RHSA-2026:103452
+display:
+  products:
+  - short: OpenShift 5.0.3 Critical
+    keyword: OCP503
+    date: 2026-11-30
+    figures:
+    - label: errata
+      value: RHSA-2026:102895
+    - label: CVE-2026-98432
+      value: 9.8（CVSS 3.1）
+    caveat: 34 個 CVE 只查了 6 個的嚴重度；文件還沒有 5.0.3 的 release notes。
+  - short: QSE 2.3.3.2 修 15 個 CVE
+    keyword: QSE2332
+    date: 2026-11-30
+    figures:
+    - label: 受影響版本
+      value: 2.2.2 到 2.3.3.1
+    - label: 修正版本
+      value: 2.3.3.2
+    caveat: What's new 頁沒有列 CVE，編號出自安全公告。
+  - short: Tekton v1.19.0
+    keyword: TEKTON
+    date: 2026-11-30
+    figures:
+    - label: 版本
+      value: v1.19.0
+    caveat: 舊版本線 4 個修補版的 release notes 沒有讀。
+  - short: Pipelines 1.24.4
+    keyword: OSP1244
+    date: 2026-11-30
+    figures:
+    - label: errata
+      value: 3 個
+    caveat: 文件還沒有 1.24.4 的 release notes。
+  - short: GitOps 1.21.9、1.20.13
+    keyword: GITOPS
+    date: 2026-11-30
+    figures:
+    - label: v1.21.9 的 CVE
+      value: 26 個
+    - label: v1.20.13 的 CVE
+      value: 28 個
+    caveat: 兩個 errata 的 CVE 沒有逐一查。
+  knowledge:
+  - short: MITRE 評 PQC 成熟度
+    keyword: PQC
+    date: 2026-11-05
+    figures:
+    - label: 評估的技術類別
+      value: 8 類
+    - label: 抗量子簽章到正式整合
+      value: 2 類
+    caveat: 報告 PDF 沒有讀到，各類評分細節來自 iThome 的轉述。
+  - short: Ghost Feeds 偽造日誌
+    keyword: LOGS
+    date: 2026-11-24
+    figures:
+    - label: 接受匿名寫入的端點
+      value: 2,023 個
+    - label: 測試的端點
+      value: 4,961 個
+    caveat: 檢查工具 ingest-check 的 GitHub 頁面沒有打開。
+  - short: Weight2Shell 權重後門
+    keyword: W2SHELL
+    date: 2026-11-25
+    figures:
+    - label: 動過的 MLP 通道
+      value: 64 個
+    - label: A100 上非零比例
+      value: 80.3%
+    caveat: 只讀了原文前半，agent 工具呼叫的實驗只讀到開頭敘述。
+  - short: vSphere 搬到 KubeVirt
+    keyword: KUBEVIRT
+    date: 2026-11-30
+    figures:
+    - label: 測試 VM
+      value: 約 2,500 台
+    - label: 實體主機
+      value: 約 300 台
+    caveat: Forklift 實作細節與 guest OS 問題排除沒有讀。
+  - short: Liberty beta 代管 JPA 4
+    keyword: JPA4
+    date: 2026-11-30
+    figures:
+    - label: 版本
+      value: 26.0.0.12-beta
+    caveat: 全部是 beta 功能；Jakarta Data 一節沒有讀完。
+  - short: GitLab agent 沙箱驗證
+    keyword: SANDBOX
+    date: 2026-11-30
+    figures:
+    - label: 強制沙箱起始版本
+      value: GitLab 19.6
+    caveat: 只讀了文章前半，驗證 flow 的逐步做法沒有讀。
+  cve:
+  - short: OpenShift ingress 提權
+    keyword: OCPRBAC
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-136125
+    cvss:
+    - score: 8.7
+      version: '3.1'
+      source: Red Hat
+    exploited: none_seen
+    exploited_detail: 沒有讀到遭利用的報告，不在 CISA KEV。
+    patch: pending
+    patch_detail: Red Hat 的 CVE 資料今天沒有列出修正 errata。
+    related: true
+    caveat: Red Hat 還沒有列出修正 errata；要先拿到 ingress-operator 的 service account 才用得上。
+  - short: Apache Struts 十個漏洞
+    keyword: STRUTS
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-133636
+    - CVE-2026-133637
+    - CVE-2026-133638
+    - CVE-2026-133639
+    - CVE-2026-133640
+    - CVE-2026-133641
+    - CVE-2026-133642
+    - CVE-2026-133643
+    - CVE-2026-133644
+    - CVE-2026-133649
+    cvss: []
+    exploited: none_seen
+    exploited_detail: 十則公告都沒有寫遭利用，不在 CISA KEV。
+    patch: released
+    patch_detail: 多數修在 6.13.0 與 7.5.0；CVE-2026-133649 修在 6.10.0；CVE-2026-133644 只修在 7.5.0。
+    related: false
+    caveat: 公告沒有給 2.3.x 與 2.5.x 的修正版本。
+  - short: RabbitMQ OAuth2 漏洞
+    keyword: RABBITMQ
+    date: 2026-11-30
+    cve_ids: []
+    cvss:
+    - score: 9.1
+      version: '4.0'
+      source: RabbitMQ 專案
+    - score: 9.8
+      version: '3.1'
+      source: 通報者建議（公告內文引用）
+    exploited: none_seen
+    exploited_detail: The Hacker News 寫目前沒有攻擊的報告。
+    patch: released
+    patch_detail: RabbitMQ 4.4.1、4.3.8、4.2.13。
+    related: false
+    caveat: 還沒有 CVE 編號，公告編號是 GHSA-cfvg-5q96-8mhm；日期是媒體報導日。
+  - short: Erlang/OTP TLS 漏洞
+    keyword: ERLANG
+    date: 2026-11-24
+    cve_ids:
+    - CVE-2026-124286
+    cvss:
+    - score: 9.1
+      version: '4.0'
+      source: Erlang/OTP 專案
+    exploited: none_seen
+    exploited_detail: 公告與報導都沒有寫遭利用，不在 CISA KEV。
+    patch: released
+    patch_detail: OTP 29.0.3、28.5.0.9、27.3.4.14。
+    related: false
+    caveat: 原廠公告日是 2026-11-24，媒體在 2026-11-30 報導。
+  - short: Apache Camel 三個漏洞
+    keyword: CAMEL
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-105966
+    - CVE-2026-105968
+    - CVE-2026-103873
+    cvss:
+    - score: 7.5
+      version: '3.1'
+      source: Apache Camel（CVE-2026-105966）
+    - score: 5.9
+      version: '3.1'
+      source: Apache Camel（CVE-2026-105968）
+    - score: 5.3
+      version: '3.1'
+      source: Apache Camel（CVE-2026-103873）
+    exploited: none_seen
+    exploited_detail: 三則公告都沒有寫遭利用，不在 CISA KEV。
+    patch: released
+    patch_detail: Apache Camel 4.18.6、4.22.2、4.23.0。
+    related: false
+  taiwan:
+  - short: 王品委外訂位遭存取
+    keyword: WOWPRIME
+    kind: 個資
+    date: 2026-11-30
+    caveat: 只讀了 iThome 的報導，重訊原文沒有打開。
+  - short: 昌佳財產管理系統漏洞
+    keyword: CHANGATE
+    kind: 漏洞
+    date: 2026-11-30
+    caveat: CVE 編號是從 GitHub Advisory Database 的清單資料比對來的。
+  - short: Google 行事曆邀請釣魚
+    keyword: CALPHISH
+    kind: 其他
+    date: 2026-11-30
+    caveat: 內容出自 TWCERT/CC 的整理，Material Security 的原始報告沒有打開。
+  ai:
+  - short: IBM Granite 文件模型
+    keyword: GRANITE
+    date: 2026-11-30
+    caveat: 分數都是 IBM 自己測的。
+  - short: Copilot code review 改版
+    keyword: COPILOT
+    date: 2026-11-30
+    caveat: 文章只讀了前半。
+  ai_summary: IBM 開源三款文件模型；GitHub 重做 Copilot 審查分級
