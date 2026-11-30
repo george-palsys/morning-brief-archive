@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-11-30
-- 當天狀態：無更新
+- 最後檢查：2026-12-01
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -16,12 +16,12 @@
 | [GitHub Changelog](https://github.blog/changelog/) | 新版本 | GitHub Actions | Actions 相關最新 2026-11-19（Red Hat Enterprise Linux runner images now generally available） | 2026-11-19 | 讀得到 |
 | [actions/runner Releases（自架 runner）](https://github.com/actions/runner/releases) | 新版本 | GitHub Actions | v2.338.2 | 2026-10-26 | 讀得到 |
 | [Azure DevOps Server Release Notes](https://learn.microsoft.com/en-us/azure/devops/server/release-notes/azuredevopsserver?view=azure-devops) | 新版本 | Azure DevOps | Azure DevOps Server Patch 9 | 2026-10-13 | 讀得到 |
-| [tektoncd/pipeline Releases](https://github.com/tektoncd/pipeline/releases) | 新版本 | Tekton | v1.18.0 | 2026-10-30 | 讀得到 |
+| [tektoncd/pipeline Releases](https://github.com/tektoncd/pipeline/releases) | 新版本 | Tekton | v1.19.0（另有 v1.15.6、v1.12.4、v1.9.10、v1.6.9） | 2026-11-30 | 讀得到 |
 | [tektoncd/pipeline Security Advisories](https://github.com/tektoncd/pipeline/security/advisories) | 安全公告 | Tekton | GHSA-wjxp-xrpv-xpff（最新一筆 2026-04-21） | 2026-04-21 | 讀得到 |
-| [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.24（文件 release notes 列到 1.24.3） | 2026-10-31 | 已轉址 |
+| [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.24（errata 已發 1.24.4，RHEA-2026:104654；文件 release notes 仍列到 1.24.3） | 2026-11-30 | 已轉址 |
 | [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.3 / v3.5.9 / v3.4.15 | 2026-11-24 | 讀得到 |
 | [argoproj/argo-cd Security Advisories](https://github.com/argoproj/argo-cd/security/advisories) | 安全公告 | Argo CD | GHSA-w7rw-fg89-2cjf | 2026-11-24 | 讀得到 |
-| [Red Hat OpenShift GitOps 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/) | 新版本 | OpenShift GitOps | 1.22.4（RHSA-2026:102591；文件站已列出 1.22.4） | 2026-11-23 | 已轉址 |
+| [Red Hat OpenShift GitOps 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/) | 新版本 | OpenShift GitOps | 1.22.4（RHSA-2026:102591）；1.21 線 1.21.9（RHSA-2026:105076）、1.20 線 1.20.13（RHSA-2026:105074） | 2026-11-30 | 已轉址 |
 | [fluxcd/flux2 Releases](https://github.com/fluxcd/flux2/releases) | 新版本 | Flux | v2.10.1 | 2026-11-20 | 讀得到 |
 | [fluxcd/flux2 Security Advisories](https://github.com/fluxcd/flux2/security/advisories) | 安全公告 | Flux | GHSA-mwcp-qpcg-fr7c | 2026-08-11 | 讀得到 |
 | [goharbor/harbor Releases](https://github.com/goharbor/harbor/releases) | 新版本 | Harbor | v2.15.5（另有 v2.16.0） | 2026-11-12 | 讀得到 |
@@ -35,10 +35,10 @@
 - GitLab：無更新
 - GitHub Actions：無更新
 - Azure DevOps：無更新
-- Tekton：無更新
-- OpenShift Pipelines：無更新
+- Tekton：有更新
+- OpenShift Pipelines：有更新
 - Argo CD：無更新
-- OpenShift GitOps：無更新
+- OpenShift GitOps：有更新
 - Flux：無更新
 - Harbor：無更新
 - Sonatype Nexus Repository：無更新
@@ -47,6 +47,13 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-01
+
+- 新版本：Tekton Pipelines v1.19.0（2026-11-30）。升級注意：在 `config-observability` 用 `http/protobuf` 而且 OTLP endpoint 網址沒有帶路徑的，要加上 `/v1/metrics` 或 `/v1/traces`（#10825）。同一天另有 v1.15.6、v1.12.4、v1.9.10、v1.6.9。來源：https://github.com/tektoncd/pipeline/releases/tag/v1.19.0 → [當天產品動態](../daily/2026-12-01/products.md)
+- 修補：Red Hat OpenShift Pipelines 1.24.4 的 errata（RHEA-2026:104654、RHEA-2026:104653、RHEA-2026:104650，2026-11-30），沒有列 CVE；文件 release notes 仍列到 1.24.3。來源：https://access.redhat.com/errata/RHEA-2026:104654 → [當天產品動態](../daily/2026-12-01/products.md)
+- 安全公告：Red Hat OpenShift GitOps v1.21.9（RHSA-2026:105076，Important，26 個 CVE，修正 GITOPS-10904）與 v1.20.13（RHSA-2026:105074，Important，28 個 CVE），2026-11-30。1.22 線仍是 1.22.4。來源：https://access.redhat.com/errata/RHSA-2026:105076 ；https://access.redhat.com/errata/RHSA-2026:105074 → [當天產品動態](../daily/2026-12-01/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：Tekton 舊版本線 4 個修補版的 release notes 沒有讀；OpenShift GitOps 兩個 errata 的 CVE 沒有逐一查。
 
 ### 2026-11-28
 
