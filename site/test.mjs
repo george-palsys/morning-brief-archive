@@ -11,21 +11,29 @@ import { parse, stringify } from 'yaml';
 const root = path.resolve('.');
 const work = path.join(root, '.site-test'); fs.mkdirSync(work, { recursive:true });
 const newDir = prefix => fs.mkdtempSync(path.join(work, prefix));
+// Fixed test inputs; never read the rolling archive for unit expectations.
+const archive = JSON.parse(fs.readFileSync(new URL('./fixtures/archive.json', import.meta.url), 'utf8'));
+function copyArchiveFile(dir, name) {
+ const target = path.join(dir, name);
+ fs.mkdirSync(path.dirname(target), { recursive: true });
+ fs.writeFileSync(target, archive.files[name]);
+}
+function copyArchiveDay(dir, date) {
+ for (const name of Object.keys(archive.files).filter(name => name.startsWith('daily/' + date + '/'))) copyArchiveFile(dir, name);
+}
 function copyFixtureSearchIndex(dir) {
- const source = fs.readFileSync('items.jsonl', 'utf8');
- const selected = source.split(/\r?\n/).filter(line => line && JSON.parse(line).date === '2026-11-19');
- fs.writeFileSync(path.join(dir, 'items.jsonl'), selected.join('\n') + '\n');
+ fs.writeFileSync(path.join(dir, 'items.jsonl'), archive.stories.filter(item => item.date === '2026-11-19').map(item => JSON.stringify(item)).join('\n') + '\n');
 }
 function legacyFixture() {
  const dir=newDir('legacy-');
  for (const name of ['products.yaml','README.md']) fs.copyFileSync(name,path.join(dir,name));
  copyFixtureSearchIndex(dir);
  fs.mkdirSync(path.join(dir,'daily'),{recursive:true});
- fs.copyFileSync('daily/2026-11-19.md',path.join(dir,'daily/2026-11-19.md'));
+ copyArchiveFile(dir, 'daily/2026-11-19.md');
  return dir;
 }
 function importedFixture() {
- const dir=legacyFixture();fs.cpSync('daily/2026-11-19',path.join(dir,'daily/2026-11-19'),{recursive:true});return dir;
+ const dir=legacyFixture();copyArchiveDay(dir, '2026-11-19');return dir;
 }
 function fixture() {
  const dir = newDir('input-');
@@ -39,7 +47,7 @@ function fixture() {
   fs.mkdirSync(path.dirname(target),{recursive:true}); fs.writeFileSync(target,content);
  }
  fs.mkdirSync(path.join(dir,'daily'),{recursive:true});
- fs.copyFileSync('daily/2026-11-19.md',path.join(dir,'daily/2026-11-19.md'));
+ copyArchiveFile(dir, 'daily/2026-11-19.md');
  return dir;
 }
 function run(input, opts = {}) { return build({input,output:newDir('output-'),allowRehearsal:true,...opts}); }
@@ -298,7 +306,7 @@ test('published historical import: 26 stories, explicit collection time, same-da
  assert.ok(!current.includes('aria-label="相鄰日期"'));assert.ok(!legacy.includes('aria-label="相鄰日期"'));
  let total=0;
  for (const [part,count] of [['products',6],['knowledge',6],['cve',5],['taiwan',5],['ai',4]]) {
-  const source=fs.readFileSync(`daily/2026-11-19/${part}.md`,'utf8');
+  const source=archive.files[`daily/2026-11-19/${part}.md`];
   const headings=source.match(/^### /gm)||[];assert.equal(headings.length,count);total+=headings.length;
   assert.ok(result.pages.get(`daily/2026-11-19/${part}.html`).includes('13:19'));
  }
@@ -457,7 +465,7 @@ test('score bars are static in either motion preference', () => {
 test('v4 fixture builds structured panels, source-specific scores and optional fallbacks', () => {
  const dir = fixture();
  const daily = path.join(dir, 'daily/2026-11-19');
- fs.cpSync('daily/2026-11-19', daily, { recursive: true });
+ copyArchiveDay(dir, '2026-11-19');
  const source = path.join(daily, 'meta.yaml');
  const base = parse(fs.readFileSync(source, 'utf8'));
  const example = parse(fs.readFileSync('site/fixtures/meta.example.yaml', 'utf8'));
@@ -500,7 +508,7 @@ test('v4 fixture builds structured panels, source-specific scores and optional f
 function v4CaseFixture() {
  const dir = fixture();
  const daily = path.join(dir, 'daily/2026-11-19');
- fs.cpSync('daily/2026-11-19', daily, { recursive: true });
+ copyArchiveDay(dir, '2026-11-19');
  const metaFile = path.join(daily, 'meta.yaml');
  const meta = { ...parse(fs.readFileSync(metaFile, 'utf8')),
    ...parse(fs.readFileSync('site/fixtures/meta.example.yaml', 'utf8')) };
@@ -697,11 +705,9 @@ test('asset copying rejects a linked assets root in both build modes', () => {
 });
 
 test('preview homepage links eight story titles to their actual rendered anchors', () => {
- const input = legacyFixture();
- fs.cpSync('daily/2026-11-21', path.join(input, 'daily/2026-11-21'), { recursive: true });
- fs.cpSync('products', path.join(input, 'products'), { recursive: true });
- const stories = fs.readFileSync('items.jsonl', 'utf8').trim().split(/\r?\n/).map(line => JSON.parse(line))
-  .filter(item => item.date === '2026-11-21');
+ const input = fixture();
+ copyArchiveDay(input, '2026-11-21');
+ const stories = archive.stories.filter(item => item.date === '2026-11-21');
  fs.writeFileSync(path.join(input, 'items.jsonl'), stories.map(item => JSON.stringify(item)).join('\n'));
  const result = run(input, { visualPreview: true });
  const home = result.pages.get('index.html');
@@ -735,6 +741,28 @@ test('preview homepage links eight story titles to their actual rendered anchors
  assert.equal([...directory.matchAll(/<tr class="grp">/g)].length, 4);
  assert.deepEqual([...new Set([...directory.matchAll(/<tr id="[^"]+" data-status="([^"]+)"/g)].map(match => match[1]))], [
   'updated', 'unknown', 'nosource', 'unchanged',
+ ]);
+});
+
+test('preview directory accepts zero updated products with the remaining groups in order', () => {
+ const input = fixture();
+ const file = path.join(input, 'products/README.md');
+ fs.writeFileSync(file, fs.readFileSync(file, 'utf8').split('\n').map(line => {
+  if (!/^\|\s*\d+\s*\|/.test(line)) return line;
+  const cols = line.split('|');
+  if (cols[4].trim() === '有更新') cols[4] = ' 無更新 ';
+  return cols.join('|');
+ }).join('\n'));
+ const metaFile = path.join(input, 'daily/2026-11-19/meta.yaml');
+ const meta = parse(fs.readFileSync(metaFile, 'utf8'));
+ meta.products_updated = [];
+ fs.writeFileSync(metaFile, stringify(meta));
+ const result = run(input, { visualPreview: true });
+ assert.equal(result.rows.length, 26);
+ const directory = result.pages.get('products/index.html');
+ assert.equal([...directory.matchAll(/<tr class="grp">/g)].length, 3);
+ assert.deepEqual([...new Set([...directory.matchAll(/<tr id="[^"]+" data-status="([^"]+)"/g)].map(match => match[1]))], [
+  'unknown', 'nosource', 'unchanged',
  ]);
 });
 
