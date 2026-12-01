@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-01
+- 最後檢查：2026-12-02
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,17 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.3，RHSA-2026:102895；文件 release notes 仍列到 5.0.1） | 2026-11-30 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:105075 | 2026-11-30 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHEA-2026:106232（清單最上面，OpenShift Virtualization v4.22 映像）；OpenShift Container Platform 最新是 RHSA-2026:102893（4.20.48）與 RHSA-2026:102913（4.19.57） | 2026-12-01 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-021 | 2026-11-20 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-02
+
+- 安全公告：2026-12-01 發布 OpenShift Container Platform 4.20.48（RHSA-2026:102893，Important，33 個 CVE；RHSA-2026:102896，4 個 CVE）與 4.19.57（RHSA-2026:102913，Important，38 個 CVE；RHSA-2026:102914，5 個 CVE）。四個 errata 合計 43 個不重複的 CVE，Red Hat 評 Critical 的 0 個、Important 33 個、Moderate 10 個；分數最高的是 CVE-2026-89972（kernel 的 nvme，8.8）。都沒有列 CVE-2026-98432 與 CVE-2026-98232。release notes 蒐集時還沒有出來。來源：https://access.redhat.com/errata/RHSA-2026:102893 ；https://access.redhat.com/errata/RHSA-2026:102896 ；https://access.redhat.com/errata/RHSA-2026:102913 ；https://access.redhat.com/errata/RHSA-2026:102914 → [當天產品動態](../daily/2026-12-02/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：RPM 套件公告 RHBA-2026:102892 與 RHSA-2026:102912 沒有打開；同一天大量的 OpenShift Virtualization 映像 errata 只打開了 RHSA-2026:106195 與 RHSA-2026:106191（Important，CVE-2026-33818），沒有算成 OpenShift 的更新。
 
 ### 2026-12-01
 

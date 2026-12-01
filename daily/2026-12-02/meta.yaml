@@ -1,0 +1,312 @@
+title: 晨報 2026-12-02
+date: '2026-12-02'
+weekday: 星期三
+type: morning-brief
+collected_at: '2026-12-02T02:15:00+08:00'
+cve_ids:
+- CVE-2026-33814
+- CVE-2026-39829
+- CVE-2026-39830
+- CVE-2026-82976
+- CVE-2025-66418
+- CVE-2025-66471
+- CVE-2026-24054
+- CVE-2026-35536
+- CVE-2026-82397
+- CVE-2026-75939
+- CVE-2026-89972
+- CVE-2026-13321
+- CVE-2026-49825
+- CVE-2026-8286
+- CVE-2026-8458
+- CVE-2026-94300
+- CVE-2026-114938
+- CVE-2026-113425
+- CVE-2026-123007
+- CVE-2026-123633
+- CVE-2026-45623
+- CVE-2026-116591
+- CVE-2026-133245
+- CVE-2026-39831
+- CVE-2026-39832
+- CVE-2026-42508
+- CVE-2026-46595
+- CVE-2026-39833
+- CVE-2026-39834
+- CVE-2026-98232
+- CVE-2026-61500
+- CVE-2026-125160
+- CVE-2026-120665
+- CVE-2026-120667
+- CVE-2026-123780
+- CVE-2026-120666
+- CVE-2026-97631
+products:
+- OpenShift
+- CI/CD
+- Quantum Safe Explorer (QSE)
+- Guardium Cryptography Manager (GCM)
+- Vault
+- NeuVector
+- Rancher / RKE2
+- Black Duck SCA
+- Coverity
+tags:
+- OpenShift
+- OpenShift Pipelines
+- OpenShift GitOps
+- CVE-2026-114938
+- OpenJDK
+- nginx
+- CVE-2026-98232
+- USB2Shell
+- Linux kernel
+- CISA KEV
+- OpenSSL
+- EDK II
+- Cacti
+- PQC
+- ML-KEM
+- ML-DSA
+- image mode
+- Falco
+- Kyverno
+- OpenShell
+- AWS re:Invent
+- NVIDIA
+- 中華電信
+- 新光人壽
+- 資安署
+- AI agent
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- CI/CD
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- OpenShift Pipelines
+- OpenShift GitOps
+attention:
+  section: products
+  title: OpenShift Pipelines 1.23.5 Critical
+  summary: Red Hat 在 2026-12-01 發布 OpenShift Pipelines 1.23.5，評為 Critical：內含的 OpenJDK 有 CVE-2026-114938，不需登入就能遠端執行程式碼。用 1.23 的客戶優先排更新；1.24 有沒有修還無法確認。
+  facts:
+  - label: errata
+    value: RHSA-2026:105922
+    source: https://access.redhat.com/errata/RHSA-2026:105922
+  - label: CVE-2026-114938 評分
+    value: '9.8'
+    source: https://access.redhat.com/security/cve/CVE-2026-114938
+  - label: Critical 的 CVE
+    value: 4 個
+    source: https://access.redhat.com/errata/RHSA-2026:105922
+display:
+  products:
+  - short: OCP 4.20.48、4.19.57
+    keyword: OCP420
+    date: 2026-12-01
+    figures:
+    - label: 不重複的 CVE
+      value: 43 個
+    - label: Critical
+      value: 0 個
+    - label: 最高分 CVE-2026-89972
+      value: '8.8'
+    caveat: release notes 還沒有出來；RPM 套件公告沒有打開。
+  - short: Pipelines 1.23.5 重大
+    keyword: OSP1235
+    date: 2026-12-01
+    figures:
+    - label: CVE
+      value: 19 個
+    - label: Critical
+      value: 4 個
+    - label: CVE-2026-114938
+      value: '9.8'
+    caveat: 1.24 線有沒有修同一批 Critical 無法確認；兩個 RHSA 差在哪些映像沒有確認。
+  - short: GitOps 1.22.5 Important
+    keyword: GITOPS
+    date: 2026-11-30
+    figures:
+    - label: CVE
+      value: 9 個
+    - label: Important
+      value: 7 個
+    caveat: 發布日是 2026-11-30，昨天的晨報沒有讀到，今天補上。
+  knowledge:
+  - short: 格密碼量子演算法原理
+    keyword: LATTICE
+    date: 2026-11-30
+    figures:
+    - label: 標準固定的次數 n
+      value: '256'
+    - label: 公開的理論論文
+      value: 四篇
+    caveat: 四篇論文本身沒有讀；Anthropic 公告文章沒有找到；NIST 的回應沒有查到。
+  - short: RHEL for EKS 映像節點
+    keyword: RHELEKS
+    date: 2026-12-01
+    figures:
+    - label: 就地更新後保留的目錄
+      value: /var
+    caveat: 尚未上市，Red Hat 只寫未來幾週公告；版本號與價格來源沒有寫。
+  - short: Falco 告警轉成 MR
+    keyword: FALCO
+    date: 2026-11-30
+    figures:
+    - label: 告警到開出 merge request
+      value: 1 分 45 秒
+    - label: 進入修補的 risk 門檻
+      value: '0.8'
+    caveat: 實測的後續結果與結論沒有讀完；文章沒有提到 NeuVector。
+  - short: OpenShell 擴充與 Prover
+    keyword: OPENSHEL
+    date: 2026-12-01
+    figures:
+    - label: 擴充點
+      value: 三個
+    caveat: Policy Prover 的技術文件與 GitHub 專案沒有打開。
+  - short: GitHub 私下通報暴增
+    keyword: PVR
+    date: 2026-11-30
+    figures:
+    - label: 2026 年 1 到 8 月通報
+      value: 85,520 件
+    - label: 等待分流
+      value: 40,440 件
+    caveat: 只讀了文章前半；對掃描工具的影響是推論，文章沒有談。
+  cve:
+  - short: USB2Shell kernel 漏洞
+    keyword: USBSHELL
+    date: 2026-12-01
+    cve_ids:
+    - CVE-2026-98232
+    cvss:
+    - score: 8.4
+      version: '3.1'
+      source: Red Hat
+    exploited: poc
+    exploited_detail: 研究人員在測試機上展示並公開攻擊細節；The Hacker News 寫沒有發現實際攻擊，不在 CISA KEV。
+    patch: pending
+    patch_detail: OpenShift：Red Hat 的 CVE 資料今天沒有列出修正 errata。RHEL 9（RHSA-2026:100662）、RHEL 10（RHSA-2026:102168）已修補。
+    related: true
+    caveat: 日期是媒體報導日；Red Hat 還沒有列出 OpenShift 的修正 errata，RHEL 9 與 RHEL 10 已有。利用需要實體接觸或能替 VM 掛裝置。
+  - short: KEV 新增 HFS 與 TYPO3
+    keyword: KEV
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-61500
+    - CVE-2026-125160
+    cvss:
+    - score: 9.3
+      version: '4.0'
+      source: The Hacker News 轉述（CVE-2026-61500）
+    - score: 6.3
+      version: '4.0'
+      source: The Hacker News 轉述（CVE-2026-125160）
+    exploited: confirmed
+    exploited_detail: 兩個都列入 CISA KEV；TYPO3 公告寫已知遭積極利用。
+    patch: released
+    patch_detail: TYPO3 10.4.63 ELTS、11.5.57 ELTS、12.4.52 ELTS、13.4.40 LTS、14.3.12 LTS；Rejetto HFS 3.2.1。
+    related: false
+    kev:
+    - cve_id: CVE-2026-61500
+      product: Rejetto HTTP File Server (HFS)
+      due: 2026-12-03
+    - cve_id: CVE-2026-125160
+      product: TYPO3 CMS
+      due: 2026-12-14
+    caveat: CVE-2026-61500 的受影響版本範圍來源沒有寫；分數出自 The Hacker News 的轉述。
+  - short: OpenSSL 4.1.1 修補版
+    keyword: OPENSSL
+    date: 2026-12-01
+    cve_ids:
+    - CVE-2026-120665
+    - CVE-2026-120667
+    - CVE-2026-123780
+    - CVE-2026-120666
+    cvss: []
+    exploited: unknown
+    exploited_detail: 公告沒有寫遭利用，不在 CISA KEV。
+    patch: released
+    patch_detail: OpenSSL 4.1.1、4.0.4、3.5.10；3.0.24 只給 premium support 客戶。
+    related: false
+    caveat: 2026-11-27 那則的後續。三個 Moderate 只影響 OpenSSL 4.0 與 4.1；Red Hat 還沒有這幾個 CVE 的資料。
+  - short: EDK II PXE 開機前漏洞
+    keyword: UEFIPXE
+    date: 2026-10-22
+    cve_ids:
+    - CVE-2026-97631
+    cvss:
+    - score: 9.5
+      version: null
+      source: TianoCore（The Hacker News 轉述）
+    - score: 8.8
+      version: '3.1'
+      source: Red Hat
+    exploited: poc
+    exploited_detail: Google 在實驗環境做出繞過 Secure Boot 的概念驗證；報導沒有寫遭實際利用，不在 CISA KEV。
+    patch: released
+    patch_detail: EDK II 已併入修正；實體伺服器要等各硬體廠商的 BIOS（HPE、Supermicro 已提供部分機型）。
+    related: false
+    caveat: 原廠公告日是 2026-10-22，媒體在 2026-12-01 報導 AI 發現經過與各廠商修補狀態；廠商狀態出自媒體整理。
+  - short: Cacti 4HTTP2Shell
+    keyword: CACTI
+    date: 2026-11-26
+    cve_ids: []
+    cvss:
+    - score: 8.8
+      version: null
+      source: Cacti 開發團隊（iThome 轉述）
+    exploited: poc
+    exploited_detail: 研究人員已公開漏洞細節；有沒有實際攻擊，報導沒有寫。
+    patch: hotfix
+    patch_detail: Cacti 已發布緊急修補程式，預計納入 1.2.32 版。
+    related: false
+    caveat: 只讀了 iThome 的報導；還沒有 CVE 編號。日期是研究人員公開細節的日期。
+  taiwan:
+  - short: 中華電信抽獎個資遭存取
+    keyword: CHT
+    kind: 個資
+    date: 2026-11-30
+    caveat: 只讀了 iThome 的報導，重訊原文沒有打開。
+  - short: 新光人壽電子保單系統
+    keyword: SKL
+    kind: 入侵
+    date: 2026-11-30
+    caveat: 只讀了 iThome 的報導，重訊原文沒有打開；受影響人數與資料內容來源沒有寫。
+  - short: 新紡委外電商遭存取
+    keyword: '1419'
+    kind: 個資
+    date: 2026-11-30
+    caveat: 只讀了 iThome 的報導，重訊原文沒有打開；受影響筆數來源沒有寫。
+  - short: 葡眾 BPM 系統遭攻擊
+    keyword: BPM
+    kind: 入侵
+    date: 2026-11-30
+    caveat: 只讀了 iThome 的報導，重訊原文沒有打開。
+  - short: 資安署 60 場稽核缺失
+    keyword: AUDIT
+    kind: 政策
+    date: 2026-12-01
+    caveat: 日期是 iThome 報導日；資安署的原始公告沒有打開。
+  ai:
+  - short: Claude 找到格密碼攻擊
+    keyword: MLKEM
+    date: 2026-11-30
+    caveat: Anthropic 公告文章沒有找到；NIST 的回應沒有查到。
+  - short: AWS re:Invent 發表整理
+    keyword: REINVENT
+    date: 2026-12-01
+    caveat: 兩篇 AWS 文章沒有讀完；效能數字是 AWS 自己測的。
+  - short: 兩大 AI 廠籲放慢腳步
+    keyword: PACE
+    date: 2026-11-30
+    caveat: Amodei 的文章沒有打開原文，內容來自 iThome 轉述。
+  - short: NVIDIA Model Risk Bench
+    keyword: RISK
+    date: 2026-12-01
+    caveat: 文章沒有讀完；下載位置、授權與版本在讀到的部分沒有寫。
+  ai_summary: PQC 沒有被破解；AWS re:Invent 發表 agent 與資安服務。
