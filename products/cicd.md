@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-02
+- 最後檢查：2026-12-03
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -13,40 +13,47 @@
 | [Jenkins LTS Changelog](https://www.jenkins.io/changelog-stable/) | 新版本 | Jenkins | 2.580.3 | 2026-11-25 | 讀得到 |
 | [Jenkins Security Advisories](https://www.jenkins.io/security/advisories/) | 安全公告 | Jenkins | Jenkins Security Advisory 2026-11-25 | 2026-11-25 | 讀得到 |
 | [GitLab Releases](https://docs.gitlab.com/releases/) | 新版本 | GitLab | GitLab 19.6.2（Patch Release 19.6.2、19.5.9、19.4.11；月度版仍為 19.6） | 2026-11-25 | 讀得到 |
-| [GitHub Changelog](https://github.blog/changelog/) | 新版本 | GitHub Actions | Actions 相關最新 2026-11-19（Red Hat Enterprise Linux runner images now generally available） | 2026-11-19 | 讀得到 |
+| [GitHub Changelog](https://github.blog/changelog/) | 新版本 | GitHub Actions | Actions 相關最新 2026-12-02（pull_request_target enforcement begins December 2） | 2026-12-02 | 讀得到 |
 | [actions/runner Releases（自架 runner）](https://github.com/actions/runner/releases) | 新版本 | GitHub Actions | v2.338.2 | 2026-10-26 | 讀得到 |
 | [Azure DevOps Server Release Notes](https://learn.microsoft.com/en-us/azure/devops/server/release-notes/azuredevopsserver?view=azure-devops) | 新版本 | Azure DevOps | Azure DevOps Server Patch 9 | 2026-10-13 | 讀得到 |
 | [tektoncd/pipeline Releases](https://github.com/tektoncd/pipeline/releases) | 新版本 | Tekton | v1.19.0（另有 v1.15.6、v1.12.4、v1.9.10、v1.6.9） | 2026-11-30 | 讀得到 |
 | [tektoncd/pipeline Security Advisories](https://github.com/tektoncd/pipeline/security/advisories) | 安全公告 | Tekton | GHSA-wjxp-xrpv-xpff（最新一筆 2026-04-21） | 2026-04-21 | 讀得到 |
 | [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.24（errata 已發 1.24.4，RHEA-2026:104654；文件仍列到 1.24.3）；1.23 線 errata 已發 1.23.5（RHSA-2026:105922；文件仍列到 1.23.4） | 2026-12-01 | 已轉址 |
-| [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.3 / v3.5.9 / v3.4.15 | 2026-11-24 | 讀得到 |
+| [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.4 / v3.5.10 / v3.4.16 | 2026-12-02 | 讀得到 |
 | [argoproj/argo-cd Security Advisories](https://github.com/argoproj/argo-cd/security/advisories) | 安全公告 | Argo CD | GHSA-w7rw-fg89-2cjf | 2026-11-24 | 讀得到 |
 | [Red Hat OpenShift GitOps 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/) | 新版本 | OpenShift GitOps | 1.22 線 errata 已發 1.22.5（RHSA-2026:105082；文件仍列到 1.22.4）；1.21 線 1.21.9（RHSA-2026:105076）、1.20 線 1.20.13（RHSA-2026:105074） | 2026-11-30 | 已轉址 |
 | [fluxcd/flux2 Releases](https://github.com/fluxcd/flux2/releases) | 新版本 | Flux | v2.10.1 | 2026-11-20 | 讀得到 |
 | [fluxcd/flux2 Security Advisories](https://github.com/fluxcd/flux2/security/advisories) | 安全公告 | Flux | GHSA-mwcp-qpcg-fr7c | 2026-08-11 | 讀得到 |
 | [goharbor/harbor Releases](https://github.com/goharbor/harbor/releases) | 新版本 | Harbor | v2.15.5（另有 v2.16.0） | 2026-11-12 | 讀得到 |
 | [goharbor/harbor Security Advisories](https://github.com/goharbor/harbor/security/advisories) | 安全公告 | Harbor | GHSA-x955-mxjx-g5cj（依發布日排序的第一筆，2026-10-28；先前記的是 GHSA-w5fq-xrhj-j7g2） | 2026-10-28 | 讀得到 |
-| [Sonatype Nexus Repository Release Notes](https://help.sonatype.com/en/release-notes.html) | 新版本 | Sonatype Nexus Repository | 3.98.3 | 2026-11-19 | 讀得到 |
+| [Sonatype Nexus Repository Release Notes](https://help.sonatype.com/en/release-notes.html) | 新版本 | Sonatype Nexus Repository | 3.99.0 | 2026-12-01 | 讀得到 |
 | [Artifactory Release Notes](https://docs.jfrog.com/releases/docs/artifactory-release-notes) | 新版本 | JFrog Artifactory | Self-managed 7.173.27（SaaS 7.180.1，頁面沒有讀到日期） | 2026-11-24 | 讀得到 |
 
 ## 各工具當天狀態
 
 - Jenkins：無更新
 - GitLab：無更新
-- GitHub Actions：無更新
+- GitHub Actions：有更新
 - Azure DevOps：無更新
 - Tekton：無更新
-- OpenShift Pipelines：有更新
-- Argo CD：無更新
-- OpenShift GitOps：有更新
+- OpenShift Pipelines：無更新
+- Argo CD：有更新
+- OpenShift GitOps：無更新
 - Flux：無更新
 - Harbor：無更新
-- Sonatype Nexus Repository：無更新
+- Sonatype Nexus Repository：有更新
 - JFrog Artifactory：無更新
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-03
+
+- 新版本：Argo CD v3.6.4（2026-12-02）、v3.5.10（2026-12-01）、v3.4.16（2026-12-01）。v3.6.4 有一項破壞性變更「fix(controller)!: exclude target resources filtered out by resource.selectors (#31038)」，並修正 FIPS 模式下的加密問題（HKDF 伺服器加密金鑰、AES-GCM 隨機 nonce、FIPS 相容的 SSH cipher）。Security Advisories 沒有新項目。來源：https://github.com/argoproj/argo-cd/releases/tag/v3.6.4 ；https://github.com/argoproj/argo-cd/releases/tag/v3.5.10 ；https://github.com/argoproj/argo-cd/releases/tag/v3.4.16 → [當天產品動態](../daily/2026-12-03/products.md)
+- 新版本：Sonatype Nexus Repository 3.99.0（December 1, 2026）。需要並隨附 Java 25；新增 Trash and Recovery（保留 1 到 30 天）；content replication 支援更多格式；OCI group repository 支援 push；FIPS 模式改跟著主機設定走（Red Hat OpenJDK 25 取代 Bouncy Castle），已啟用 FIPS 的部署升級前要先做轉換。來源：https://help.sonatype.com/en/sonatype-nexus-repository-3-99-0-release-notes.html → [當天產品動態](../daily/2026-12-03/products.md)
+- 功能變更：GitHub Actions 自 2026-12-02 起，受影響的公開 repository 預設封鎖 `pull_request_target` 觸發的 workflow，除非有 event policy 允許；private 與 internal 不受影響；適用 GitHub Free、Team、Enterprise Cloud。自架 runner 仍是 v2.338.2。來源：https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/ → [當天產品動態](../daily/2026-12-03/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：Argo CD v3.4.16 的內容沒有逐項讀；Argo CD 的修正何時進到 OpenShift GitOps 無法確認；OpenShift Pipelines 1.23 的文件 release notes 頁今天回 503，改用 Errata Search 比對。
 
 ### 2026-12-02
 

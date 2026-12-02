@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-02
-- 當天狀態：無更新
+- 最後檢查：2026-12-03
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -14,11 +14,17 @@
 | [What's new and changed in IBM MQ 10.0.x Continuous Delivery](https://www.ibm.com/docs/en/ibm-mq/10.0.x?topic=am-whats-new-changed-in-mq-100x-continuous-delivery) | 新版本 | — | MQ 10.0.1 | 2026-10-22 | 讀得到 |
 | [What's new and changed in IBM MQ 9.4.x Continuous Delivery](https://www.ibm.com/docs/en/ibm-mq/9.4.x?topic=am-whats-new-changed-in-mq-94x-continuous-delivery) | 新版本 | — | MQ 9.4.5 | 2026-05-07 | 讀得到 |
 | [What's new and changed in IBM MQ 9.4.0(LTS)](https://www.ibm.com/docs/en/ibm-mq/9.4.x?topic=mq-whats-new-changed-in-940) | 新版本 | — | 頁面 Last Updated 2026-05-07 | 2026-05-07 | 讀得到 |
-| [IBM Security Bulletins 入口，以產品名 IBM MQ 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7294663 | 2026-11-19 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 IBM MQ 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7293313（與 node/7293312 同為 2026-12-02） | 2026-12-02 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-03
+
+- 安全公告：IBM MQ 內含的 WebSphere Application Server Liberty 有 3 個 CVE（node/7293312，2026-12-02；CVE-2026-57819、CVE-2026-54225、CVE-2026-64958，都是 7.5；元件 REST API and Console；DT498516）。修正版：9.2 LTS 的 CSU 9.2.0.46、9.3 LTS 的 CSU 9.3.0.43、9.4 LTS 的 fix pack 9.4.0.30、10.0 LTS 的 10.0.0.6、9.4 CD 與 10.0 CD 的 10.0.1.0。來源：https://www.ibm.com/support/pages/node/7293312 → [當天產品動態](../daily/2026-12-03/products.md)
+- 安全公告：IBM MQ 內含的 IBM Semeru Runtime 有 5 個 CVE（node/7293313，2026-12-02；CVE-2026-70906 是 7.5、CVE-2026-61308 是 6.8、CVE-2026-70907 是 5.3、CVE-2026-60589 是 3.7、CVE-2026-16440 是 5.7；DT498936）。公告列的修正版：9.2.0.46、9.3.0.43、10.0.0.6、10.0.1.0。來源：https://www.ibm.com/support/pages/node/7293313 → [當天產品動態](../daily/2026-12-03/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：兩份公告的 CVE 只記了分數，類型與攻擊條件沒有逐一讀。
 
 ### 2026-11-20
 

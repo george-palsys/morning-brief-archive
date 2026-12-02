@@ -3,15 +3,15 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-02
-- 當天狀態：有更新
+- 最後檢查：2026-12-03
+- 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.3，RHSA-2026:102895；文件 release notes 仍列到 5.0.1） | 2026-11-30 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHEA-2026:106232（清單最上面，OpenShift Virtualization v4.22 映像）；OpenShift Container Platform 最新是 RHSA-2026:102893（4.20.48）與 RHSA-2026:102913（4.19.57） | 2026-12-01 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:106980（清單最上面，NVIDIA OpenGPU RHEL10 driver 映像）；OpenShift Container Platform 最新仍是 RHSA-2026:102893（4.20.48）與 RHSA-2026:102913（4.19.57） | 2026-12-02 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-021 | 2026-11-20 | 讀得到 |
 
 ## 最近動態

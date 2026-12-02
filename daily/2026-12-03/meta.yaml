@@ -1,0 +1,423 @@
+title: 晨報 2026-12-03
+date: '2026-12-03'
+weekday: 星期四
+type: morning-brief
+collected_at: '2026-12-03T02:15:00+08:00'
+cve_ids:
+- CVE-2026-101516
+- CVE-2026-114820
+- CVE-2026-83374
+- CVE-2026-83376
+- CVE-2026-83380
+- CVE-2026-83381
+- CVE-2026-83387
+- CVE-2026-83395
+- CVE-2026-83400
+- CVE-2026-87292
+- CVE-2026-87293
+- CVE-2026-87294
+- CVE-2026-91333
+- CVE-2026-91334
+- CVE-2026-91335
+- CVE-2026-91373
+- CVE-2026-91374
+- CVE-2026-91380
+- CVE-2026-91381
+- CVE-2026-91382
+- CVE-2026-91395
+- CVE-2026-91396
+- CVE-2026-91397
+- CVE-2026-91398
+- CVE-2026-91400
+- CVE-2026-91403
+- CVE-2026-91410
+- CVE-2026-91415
+- CVE-2026-91417
+- CVE-2026-91418
+- CVE-2026-91451
+- CVE-2026-91452
+- CVE-2026-91453
+- CVE-2026-91461
+- CVE-2026-91462
+- CVE-2026-91463
+- CVE-2026-91464
+- CVE-2026-91484
+- CVE-2026-91487
+- CVE-2026-97400
+- CVE-2026-57819
+- CVE-2026-54225
+- CVE-2026-64958
+- CVE-2026-70906
+- CVE-2026-61308
+- CVE-2026-70907
+- CVE-2026-60589
+- CVE-2026-16440
+- CVE-2026-136998
+- CVE-2026-124827
+- CVE-2026-87890
+- CVE-2026-15307
+- CVE-2026-132092
+- CVE-2026-115868
+- CVE-2026-125673
+- CVE-2026-119642
+- CVE-2026-127929
+- CVE-2026-132809
+- CVE-2026-137285
+- CVE-2026-137286
+- CVE-2026-137287
+- CVE-2026-137288
+- CVE-2026-137289
+- CVE-2026-137290
+- CVE-2026-137291
+- CVE-2026-137292
+- CVE-2026-137293
+- CVE-2026-137294
+- CVE-2026-137295
+- CVE-2026-137296
+- CVE-2026-137297
+- CVE-2026-141380
+- CVE-2026-28372
+- CVE-2026-59024
+- CVE-2026-59039
+- CVE-2026-49928
+- CVE-2026-45530
+- CVE-2026-58897
+products:
+- WebSphere Application Server
+- WebSphere Liberty
+- MQ
+- Coverity
+- CI/CD
+- Quantum Safe Explorer (QSE)
+- Guardium Cryptography Manager (GCM)
+- Vault
+- OpenShift
+- Rancher / RKE2
+- Instana
+- Turbonomic
+- NeuVector
+- Black Duck SCA
+- Bob
+tags:
+- WebSphere Application Server
+- WebSphere Liberty
+- IBM Java SDK
+- CVE-2026-114820
+- CVE-2026-91403
+- IBM MQ
+- Semeru Runtime
+- Coverity
+- Polaris
+- Argo CD
+- FIPS
+- Sonatype Nexus Repository
+- GitHub Actions
+- pull_request_target
+- Django4Shell
+- HPE Networking Central
+- Cacti
+- telnetd
+- Android
+- CISA KEV
+- PSI
+- OpenTelemetry
+- eBPF
+- Docker Sandboxes
+- Hugging Face
+- ty
+- PQC
+- ML-KEM
+- CyberStrikeAI
+- CISA
+- Nemotron
+- AWS re:Invent
+- inline
+- 日本台灣交流協會
+- 西柏
+- AI agent
+spec_version: 4
+products_checked: 26
+products_updated:
+- WebSphere Application Server
+- WebSphere Liberty
+- MQ
+- Coverity
+- CI/CD
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- GitHub Actions
+- Argo CD
+- Sonatype Nexus Repository
+attention:
+  section: products
+  title: WAS 與 Liberty：Java SDK 安全公告
+  summary: IBM 在 2026-12-01 發布 Java SDK 安全公告，WebSphere Application Server 9.0、8.5 與 Liberty 都受影響：40 個 CVE，最高 9.1 有兩個。更新到 IBM SDK Java 8 SR8 FP75；WAS 8.5 套 interim fix。
+  facts:
+  - label: 安全公告
+    value: node/7298902
+    source: https://www.ibm.com/support/pages/node/7298902
+  - label: CVE
+    value: 40 個
+    source: https://www.ibm.com/support/pages/node/7298902
+  - label: 最高分（兩個）
+    value: '9.1'
+    source: https://www.ibm.com/support/pages/node/7298902
+display:
+  products:
+  - short: WAS Java SDK 40 個 CVE
+    keyword: WASJAVA
+    date: 2026-12-01
+    figures:
+    - label: CVE
+      value: 40 個
+    - label: 最高分（兩個）
+      value: '9.1'
+    - label: WAS 8.5 的 fix pack 目標
+      value: 2027 年第一季
+    caveat: 公告寫只有部分設定受影響，哪些設定會中沒有逐一對照。
+  - short: Liberty Java SDK 更新
+    keyword: LIBERTY
+    date: 2026-12-01
+    figures:
+    - label: CVE
+      value: 40 個
+    - label: 最高分（兩個）
+      value: '9.1'
+    caveat: Liberty 跑在 IBM Semeru Runtime 或其他 JDK 時要更新到哪一版，公告沒有寫。
+  - short: MQ 兩份安全公告
+    keyword: IBMMQ
+    date: 2026-12-02
+    figures:
+    - label: Liberty 的 CVE
+      value: 3 個
+    - label: Semeru Runtime 的 CVE
+      value: 5 個
+    - label: 最高分
+      value: '7.5'
+    caveat: 兩份公告的 CVE 只記了分數，類型與攻擊條件沒有逐一讀。
+  - short: Coverity 儘快升 2026.9.1
+    keyword: COVERITY
+    date: 2026-12-02
+    figures:
+    - label: 要升到的版本
+      value: '2026.9.1'
+    caveat: 出自 Polaris 的 release notes，不是 Coverity 自己的；沒有列 CVE 編號，是否適用地端版每個元件無法確認。
+  - short: Argo CD v3.6.4 修補版
+    keyword: ARGOCD
+    date: 2026-12-02
+    figures:
+    - label: 修補版
+      value: 3 個
+    - label: 破壞性變更
+      value: 1 項
+    caveat: v3.4.16 的內容沒有逐項讀；何時進到 OpenShift GitOps 無法確認。
+  - short: Nexus 3.99.0 要 Java 25
+    keyword: NEXUS399
+    date: 2026-12-01
+    figures:
+    - label: 需要的 Java
+      value: '25'
+    - label: 回收區保留
+      value: 1 到 30 天
+    caveat: 已啟用 FIPS 的部署升級前要先做轉換；3.98.x 還會不會有修補版，release notes 沒有寫。
+  - short: Actions 封鎖 PR target
+    keyword: PRTARGET
+    date: 2026-12-02
+    figures:
+    - label: 開始執行
+      value: 2026-12-02
+    caveat: GitHub Enterprise Server 會不會跟進，來源沒有寫；晨報 repo 有沒有用到沒有查。
+  knowledge:
+  - short: PSI 看 K8s 資源爭用
+    keyword: PSI
+    date: 2026-12-01
+    figures:
+    - label: A 組 CPU 壓力
+      value: 0.33%
+    - label: B 組 CPU 壓力
+      value: 99.63%
+    - label: 兩組的 CPU 用量
+      value: 2001m
+    caveat: 只讀了約前 55%；指令沒有實際執行驗證。
+  - short: OTel 放大與 eBPF 成本
+    keyword: OTEL
+    date: 2026-12-02
+    figures:
+    - label: 服務圖顯示
+      value: 6,801 req/s
+    - label: SDK 實測
+      value: 26.2 req/s
+    - label: OBI 每請求 CPU
+      value: 多 25%
+    caveat: 數字是 STCLab 自己環境量的；文章沒有提到 Instana。
+  - short: Docker Sandboxes 漏 key
+    keyword: SBX
+    date: 2026-12-01
+    figures:
+    - label: 修正版
+      value: '0.55.0'
+    - label: CVSS 3.1（研究人員）
+      value: '8.2'
+    - label: CVSS 4.0（Docker）
+      value: '5.6'
+    caveat: 只讀了 The Hacker News；Endor Labs 的原始分析與 Docker 的公告沒有打開。
+  - short: 過期網域接管 HF 帳號
+    keyword: KOKORO
+    date: 2026-12-02
+    figures:
+    - label: 改好權重
+      value: 87 秒
+    caveat: 只讀了 iThome 的報導，研究人員的原文沒有打開。
+  - short: Python 型別檢查 ty 1.0
+    keyword: TY10
+    date: 2026-12-02
+    figures:
+    - label: OpenAI 中位數
+      value: 快 24 倍
+    - label: conformance 誤報
+      value: 14 個
+    - label: mypy 誤報
+      value: 190 個
+    caveat: 數字出自 Astral 與 OpenAI 的說法，由 iThome 轉述；Astral 的原文沒有打開。
+  cve:
+  - short: Django4Shell 寫檔漏洞
+    keyword: DJANGO
+    date: 2026-12-02
+    cve_ids:
+    - CVE-2026-124827
+    - CVE-2026-132092
+    - CVE-2026-115868
+    - CVE-2026-125673
+    - CVE-2026-119642
+    - CVE-2026-127929
+    - CVE-2026-132809
+    cvss:
+    - score: 9.0
+      version: null
+      source: The Hacker News 轉述（CVE-2026-124827）
+    exploited: unknown
+    exploited_detail: 讀到的部分沒有提到實際攻擊，不在 CISA KEV。
+    patch: released
+    patch_detail: Django 6.1.4、6.0.11、5.2.20。
+    related: false
+    caveat: 日期是媒體報導日。CVE-2026-124827 需要 staff 等級的登入身分，而且只有 PostGIS 的 RasterField 受影響；分數出自 The Hacker News，沒有寫版本。
+  - short: HPE Central 兩個 10.0
+    keyword: HPECOP
+    date: 2026-12-02
+    cve_ids:
+    - CVE-2026-137285
+    - CVE-2026-137286
+    - CVE-2026-137287
+    - CVE-2026-137288
+    - CVE-2026-137289
+    - CVE-2026-137290
+    - CVE-2026-137291
+    - CVE-2026-137292
+    - CVE-2026-137293
+    - CVE-2026-137294
+    - CVE-2026-137295
+    - CVE-2026-137296
+    - CVE-2026-137297
+    cvss:
+    - score: 10.0
+      version: null
+      source: The Hacker News 轉述（CVE-2026-137285）
+    - score: 10.0
+      version: null
+      source: The Hacker News 轉述（CVE-2026-137286）
+    exploited: unknown
+    exploited_detail: HPE 表示沒有發現遭利用，不在 CISA KEV。
+    patch: released
+    patch_detail: HPE Networking Central On-Premises 2.5.8.13。
+    related: false
+    caveat: 日期是媒體報導日；HPE 的安全公告原文沒有打開，報導沒有寫 CVSS 的版本。
+  - short: Cacti 出現攻擊嘗試
+    keyword: CACTI
+    date: 2026-12-02
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: Previdian 觀察到 2026-11-27 到 11-30 共 1,841 次攻擊嘗試，來自 111 個 IP；是否成功入侵未確認。
+    patch: hotfix
+    patch_detail: 昨天的報導寫 Cacti 已發布緊急修補程式，預計納入 1.2.32 版；今天的報導沒有新的修補消息。
+    related: false
+    caveat: 昨天那則的後續，日期是 iThome 報導日；只讀了 iThome 的報導，仍沒有 CVE 編號。「confirmed」指的是有攻擊嘗試，不是已確認入侵成功。
+  - short: netkit telnetd 環境注入
+    keyword: TELNETD
+    date: 2026-12-02
+    cve_ids:
+    - CVE-2026-141380
+    cvss:
+    - score: 9.8
+      version: '3.1'
+      source: 通報者
+    exploited: poc
+    exploited_detail: 通報信公開了利用方式；有沒有實際攻擊，信裡沒有寫，不在 CISA KEV。
+    patch: pending
+    patch_detail: 信裡只有通報者建議的修法，沒有讀到發行版已釋出修正套件。
+    related: false
+    caveat: 分數是通報者自己評的；RHEL、SLES 有沒有受影響今天沒有查。
+  - short: Android 12 月安全更新
+    keyword: ANDROID
+    date: 2026-12-02
+    cve_ids:
+    - CVE-2026-59024
+    - CVE-2026-59039
+    - CVE-2026-49928
+    - CVE-2026-45530
+    - CVE-2026-58897
+    cvss:
+    - score: 9.8
+      version: null
+      source: CISA-ADP（The Hacker News 轉述，CVE-2026-59024）
+    - score: 9.8
+      version: null
+      source: CISA-ADP（The Hacker News 轉述，CVE-2026-58897）
+    - score: 8.1
+      version: null
+      source: CISA-ADP（The Hacker News 轉述，CVE-2026-59039）
+    exploited: unknown
+    exploited_detail: Google 表示沒有收到遭利用的回報，不在 CISA KEV。
+    patch: released
+    patch_detail: 安全修補等級 2026-12-01 或之後。
+    related: false
+    caveat: 日期是媒體報導日；Google 只把 CVE-2026-45530 評為 Critical，和 CISA-ADP 的分數不一致；Android Security Bulletin 原文沒有打開。
+  taiwan:
+  - short: inline 訂位資料遭存取
+    keyword: INLINE
+    kind: 個資
+    date: 2026-12-02
+    caveat: 日期是 iThome 報導日；只讀了 iThome 的報導。和王品重訊的關聯，iThome 用的是「可能」。
+  - short: 日台交流協會 5 萬筆
+    keyword: JTEA
+    kind: 個資
+    date: 2026-12-02
+    caveat: 只讀了 iThome 的報導，協會的公告原文沒有打開；入侵手法來源沒有寫。
+  - short: 西柏疑遭駭客攻擊
+    keyword: '3541'
+    kind: 入侵
+    date: 2026-12-01
+    caveat: 只讀了 iThome 的報導，重訊原文沒有打開；受影響系統來源沒有寫。
+  ai:
+  - short: IBM 回應格密碼研究
+    keyword: IBMPQC
+    date: 2026-12-01
+    caveat: 昨天那則的後續；這是 IBM 自己的評估。
+  - short: CyberStrikeAI 入侵 ISP
+    keyword: CSAI
+    date: 2026-12-01
+    caveat: 只讀了 Microsoft 文章的前段，偵測規則與 IOC 沒有讀到。
+  - short: CISA 警告 AI 攻擊框架
+    keyword: CISA
+    date: 2026-12-02
+    caveat: 日期是 iThome 報導日；CISA 的警告原文沒有打開。
+  - short: NVIDIA 預告 Nemotron 4
+    keyword: NEMOTRON
+    date: 2026-12-01
+    caveat: 只讀了 iThome 的報導；5 倍的比較基準來源沒有寫。
+  - short: AWS 資料服務新發表
+    keyword: AWSDATA
+    date: 2026-12-02
+    caveat: 只讀了文章約前 40%；多數功能還在預覽。
+  ai_summary: IBM 說 PQC 仍安全；Microsoft 與 CISA 示警 AI 攻擊框架。
