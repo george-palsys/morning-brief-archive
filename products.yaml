@@ -20,7 +20,7 @@
 # access: subscription 表示完整內容需要原廠訂閱帳號登入,未登入只看得到標題與日期。
 
 version: 2
-updated: 2026-11-20
+updated: 2026-12-03
 
 shared_sources:
   - name: IBM Security Bulletins 入口(PSIRT)
@@ -604,6 +604,14 @@ products:
         version_specific: true
         fetch: browser
         note: 2026-11-19 演練時實際開頁確認。當時最新 2.3.3(2026-09-25)
+      - type: release
+        title: Quantum Safe Explorer What's new
+        url: https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=notes-whats-new
+        status: verified
+        verified_on: 2026-12-03
+        version_specific: true
+        fetch: browser
+        note: 2026-12-03 實際開頁確認。頁面 Last Updated 2026-11-30,最上面一筆 2.3.3.2(Release date 30 November 2026)。fix pack(2.3.3.1、2.3.3.2)列在這一頁,每筆有 Release date。George 於 2026-12-03 決定加入
       - type: security
         title: Security Bulletin - IBM Quantum Safe Explorer is affected by multiple vulnerabilities(作為公告管道的範例)
         url: https://www.ibm.com/support/pages/security-bulletin-ibm-quantum-safe-explorer-affected-multiple-vulnerabilities-1
