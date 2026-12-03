@@ -4,19 +4,24 @@
 
 - 全名：Nutanix Kubernetes Platform
 - 原廠：Nutanix
-- 最後檢查：2026-12-03
-- 當天狀態：無更新
+- 最後檢查：2026-12-04
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [Nutanix Community Product Updates（NKP 各版公告）](https://next.nutanix.com/product-updates) | 新版本 | — | Nutanix Kubernetes Platform (NKP) 2.19 | 2026-10-20 | 讀得到 |
-| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | #0060 修訂到 v1.3（清單日期 2026-12-01，共 65 筆；最新編號仍是 #0066） | 2026-12-01 | 讀得到 |
+| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | #0060 v1.4、#0061 v1.4、#0064 v1.3（清單日期 2026-12-02，共 65 筆；最新編號仍是 #0066） | 2026-12-02 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-04
+
+- 安全公告：Nutanix 在 2026-12-02 修訂三份舊公告，沒有新編號。#0061（Critical，Version 1.4；CVE-2026-111497，CVSS 4.0 為 9.2）：NKP 2.17.x、2.18.x、2.19.x 受影響，仍寫「Fixed in NKP 2.19.1. Released on November 10, 2026. Fix Version and Release Date Pending for ≤ NKP 2.18.x.」，下一次更新預定 December 10, 2026。#0060 改到 Version 1.4（更新 AOS/PC 的修正資訊）。#0064 改到 Version 1.3（AOS 修正版 7.5.2.6 與 7.6.0.13 於 December 1, 2026 發布）。NKP 版本沒有變，產品更新頁最新仍是 2.19。來源：https://portal.nutanix.com/page/security/security-advisories/list → [當天產品動態](../daily/2026-12-04/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：#0060 與 #0064 兩份 PDF 裡 NKP 那一列的內容沒有讀到；公告 PDF 的表格欄位對應有一部分不能確定；沒有看到 NKP 2.19.1 的發布公告。
 
 ### 2026-11-27
 

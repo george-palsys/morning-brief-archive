@@ -3,20 +3,25 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-03
-- 當天狀態：無更新
+- 最後檢查：2026-12-04
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.3，RHSA-2026:102895；文件 release notes 仍列到 5.0.1） | 2026-11-30 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:106980（清單最上面，NVIDIA OpenGPU RHEL10 driver 映像）；OpenShift Container Platform 最新仍是 RHSA-2026:102893（4.20.48）與 RHSA-2026:102913（4.19.57） | 2026-12-02 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:104055（清單最上面，MicroShift 4.21.44）；OpenShift Container Platform 最新是 RHSA-2026:103509（4.18.61）、RHSA-2026:103812（4.16.76）、RHSA-2026:104058（4.14.79）、RHSA-2026:103514（4.12.104） | 2026-12-03 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-021 | 2026-11-20 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-04
+
+- 安全公告：2026-12-03 發布四條舊版本線的安全更新：4.18.61（RHSA-2026:103509，Important，7 個 CVE）、4.16.76（RHSA-2026:103812，8 個 CVE）、4.14.79（RHSA-2026:104058，8 個 CVE）、4.12.104（RHSA-2026:103514，9 個 CVE）。四張映像公告合計 15 個不重複的 CVE；查了分數的 3 個（Red Hat，CVSS 3.1）：CVE-2026-39821 為 8.2、CVE-2026-33814 為 7.5、CVE-2026-35469 為 6.5。另有 RHSA-2026:104055（MicroShift 4.21.44）。5.0.3、4.22.24、4.21.44、4.20.48、4.19.57 沒有變。release notes 蒐集時還沒有出來。來源：https://access.redhat.com/errata/RHSA-2026:103509 → [當天產品動態](../daily/2026-12-04/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：4.16.76、4.14.79、4.12.104 三張映像公告的嚴重度等級沒有記下來；15 個 CVE 只查了 3 個的分數；RPM 套件與 extras 的公告只打開了 RHSA-2026:103507。
 
 ### 2026-12-02
 

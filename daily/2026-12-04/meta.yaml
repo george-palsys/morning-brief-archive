@@ -1,0 +1,317 @@
+title: 晨報 2026-12-04
+date: '2026-12-04'
+weekday: 星期五
+type: morning-brief
+collected_at: '2026-12-04T02:27:00+08:00'
+cve_ids:
+- CVE-2026-104269
+- CVE-2026-106023
+- CVE-2024-24786
+- CVE-2025-61726
+- CVE-2026-107176
+- CVE-2026-14362
+- CVE-2026-33814
+- CVE-2026-35469
+- CVE-2026-39821
+- CVE-2026-39825
+- CVE-2026-39829
+- CVE-2026-39830
+- CVE-2026-42965
+- CVE-2026-46597
+- CVE-2026-49329
+- CVE-2026-59887
+- CVE-2026-82976
+- CVE-2026-111497
+- CVE-2026-91403
+- CVE-2026-114820
+- CVE-2026-114406
+- CVE-2026-111943
+- CVE-2026-114938
+- CVE-2026-114939
+- CVE-2026-114940
+- CVE-2026-114941
+- CVE-2026-114942
+- CVE-2026-136858
+- CVE-2026-63077
+- CVE-2026-127148
+- CVE-2026-127149
+- CVE-2026-127147
+- CVE-2026-127150
+- CVE-2026-127146
+- CVE-2026-137330
+- CVE-2026-137328
+- CVE-2026-137329
+products:
+- JBCS httpd
+- OpenShift
+- NKP
+- Black Duck SCA
+- CI/CD
+- Bob
+- Concert
+- Rancher / RKE2
+- Vault
+- Instana
+- Quantum Safe Explorer (QSE)
+- Guardium Cryptography Manager (GCM)
+- AppScan
+tags:
+- JBCS httpd
+- mod_security
+- mod_md
+- CVE-2026-104269
+- CVE-2026-106023
+- OpenShift
+- MicroShift
+- NKP
+- Nutanix
+- Brotli
+- TeamCity
+- CODESYS
+- vBulletin
+- CISA KEV
+- DevGating
+- PyPI
+- MIOU
+- MCP
+- NVIDIA BlueField
+- DPU
+- asago
+- AI 主權
+- 鴻海
+- 勒索軟體
+- 打詐綱領 3.0
+- NSA
+- PQC
+- CNSA 2.0
+- AI agent
+- Perplexity
+- SOCRadar
+- Gemini 4 Live
+spec_version: 4
+products_checked: 26
+products_updated:
+- JBCS httpd
+- OpenShift
+- NKP
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: products
+  title: 'JBCS httpd：2.4.62 SP8 修兩個 CVE'
+  summary: 'Red Hat 在 2026-12-03 發布 JBCS httpd 2.4.62 Service Pack 8，取代 SP7，修 mod_security 檢查繞過（8.6）與 mod_md 阻斷服務（7.5）兩個 CVE。有載入 mod_security 當 WAF 的優先升級；RPM 只有 RHEL 8。'
+  facts:
+  - label: 新版本
+    value: '2.4.62 Service Pack 8'
+    source: https://docs.redhat.com/en/documentation/red_hat_jboss_core_services/2.4.62/html/red_hat_jboss_core_services_apache_http_server_2.4.62_service_pack_8_release_notes/index
+  - label: 安全公告
+    value: 'RHSA-2026:106969'
+    source: https://access.redhat.com/errata/RHSA-2026:106969
+  - label: CVE-2026-104269 的 CVSS 3.1
+    value: '8.6'
+    source: https://access.redhat.com/security/cve/CVE-2026-104269
+  - label: CVE-2026-106023 的 CVSS 3.1
+    value: '7.5'
+    source: https://access.redhat.com/security/cve/CVE-2026-106023
+display:
+  products:
+  - short: 'JBCS httpd 2.4.62 SP8'
+    keyword: 'JBCSSP8'
+    date: 2026-12-03
+    figures:
+    - label: '新版本'
+      value: '2.4.62 Service Pack 8'
+    - label: 'CVSS 3.1 最高'
+      value: '8.6'
+    - label: 'RPM 只提供'
+      value: 'RHEL 8'
+    caveat: '兩個 CVE 有沒有被實際利用，讀到的頁面沒有寫；要有載入 mod_security 或 mod_md 才分別有關。'
+  - short: 'OpenShift 四線安全更新'
+    keyword: 'OCP4Z'
+    date: 2026-12-03
+    figures:
+    - label: '不重複的 CVE'
+      value: '15 個'
+    - label: '查到的最高分'
+      value: '8.2'
+    - label: '版本線'
+      value: '4.18.61、4.16.76、4.14.79、4.12.104'
+    caveat: '15 個 CVE 只查了 3 個的分數；4.16.76、4.14.79、4.12.104 三張映像公告的嚴重度等級沒有記下來；release notes 蒐集時還沒有出來。'
+  - short: 'NKP 三份公告修訂'
+    keyword: 'NKP0061'
+    date: 2026-12-02
+    figures:
+    - label: '#0061 的 CVSS 4.0'
+      value: '9.2'
+    - label: '已修正的版本'
+      value: 'NKP 2.19.1'
+    - label: '下一次更新'
+      value: 'December 10, 2026'
+    caveat: '是舊公告的修訂，沒有新編號；#0060 與 #0064 裡 NKP 那一列沒有讀到；沒有看到 NKP 2.19.1 的發布公告。'
+  knowledge:
+  - short: 'DevGating PyPI 惡意套件'
+    keyword: 'DEVGATE'
+    date: 2026-12-02
+    figures:
+    - label: '套件'
+      value: '八個'
+    - label: '加密的密文'
+      value: '2,774 位元組'
+    - label: '金鑰長度'
+      value: '42 位元組'
+    caveat: '原文讀的是頁面摘要，細節對照 The Hacker News 的報導；macOS 與 Windows 的分支研究人員只做了程式碼審查。'
+  - short: 'MIOU 假 MCP server'
+    keyword: 'MIOU'
+    date: 2026-11-26
+    figures:
+    - label: '通報時還在線上'
+      value: '36 個'
+    - label: '假帳號'
+      value: '1,222 個'
+    - label: '錢包收到'
+      value: '約 49,900 美元'
+    caveat: '只讀了原文約前 9,000 個字元，後面沒有讀；數字是 Apiiro 自己的實測與統計。'
+  - short: 'BlueField 零信任架構'
+    keyword: 'DPU'
+    date: 2026-12-02
+    caveat: '需要有 BlueField DPU 的硬體；文章沒有逐項標明哪些元件是 GA、哪些是 Technology Preview，也沒有寫對應的 OpenShift 版本。'
+  - short: 'asago AI 治理框架'
+    keyword: 'ASAGO'
+    date: 2026-12-02
+    figures:
+    - label: '串成一條線的元件'
+      value: '五個'
+    caveat: '文章沒有寫授權條款與 roadmap，也沒有說成熟度；asago.ai 與 GitHub 上的內容沒有打開。'
+  - short: 'AI 主權看 harness'
+    keyword: 'HARNESS'
+    date: 2026-11-27
+    figures:
+    - label: '拆成'
+      value: '六層'
+    - label: '每層問'
+      value: '六個問題'
+    caveat: '會員投稿的觀點文章，不是 CNCF 的標準或官方立場；評分表是作者自己的做法。'
+  cve:
+  - short: 'JBCS httpd SP8 兩個 CVE'
+    keyword: 'JBCS'
+    date: 2026-12-03
+    cve_ids:
+    - CVE-2026-104269
+    - CVE-2026-106023
+    cvss:
+    - score: 8.6
+      version: '3.1'
+      source: 'Red Hat（CVE-2026-104269）'
+    - score: 7.5
+      version: '3.1'
+      source: 'Red Hat（CVE-2026-106023）'
+    exploited: unknown
+    exploited_detail: '讀到的 Red Hat 頁面沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: '2.4.62 Service Pack 8。RPM 只提供 RHEL 8；RHEL 9、RHEL 10 用 ZIP 封存檔。'
+    related: true
+    caveat: '要有載入 mod_security 或 mod_md 才分別和這兩個 CVE 有關。和產品動態的 JBCS httpd 一則是同一件事。'
+  - short: 'TeamCity 冒充 agent'
+    keyword: 'TEAMCITY'
+    date: 2026-12-02
+    cve_ids:
+    - CVE-2026-136858
+    - CVE-2026-63077
+    cvss:
+    - score: 9.1
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-136858）'
+    - score: 9.8
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-63077，較早的漏洞）'
+    exploited: none_seen
+    exploited_detail: 'JetBrains 表示沒有證據顯示已遭利用；不在 CISA KEV。較早的 CVE-2026-63077 曾被 CISA 列為已遭利用。'
+    patch: released
+    patch_detail: '2026.1.7、2026.2.3、2026.3；2021.2 或更新的版本另有安全修補外掛。'
+    related: false
+    caveat: 'JetBrains 的公告打不開（回 403），內容出自 The Hacker News；報導沒有寫 CVSS 的版本。CVE-2026-63077 是報導順帶提到的舊漏洞，不是這次修的。'
+  - short: 'CODESYS 遠端執行'
+    keyword: 'CODESYS'
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-127148
+    - CVE-2026-127149
+    - CVE-2026-127147
+    - CVE-2026-127150
+    - CVE-2026-127146
+    cvss:
+    - score: 9.8
+      version: '3.1'
+      source: 'CERT@VDE（CVE-2026-127148）'
+    - score: 7.1
+      version: null
+      source: 'CERT@VDE（CVE-2026-127149）'
+    - score: 6.5
+      version: null
+      source: 'CERT@VDE（CVE-2026-127147）'
+    - score: 5.5
+      version: null
+      source: 'CERT@VDE（CVE-2026-127150）'
+    - score: 4.3
+      version: null
+      source: 'CERT@VDE（CVE-2026-127146）'
+    exploited: none_seen
+    exploited_detail: 'The Hacker News 寫目前沒有已知的利用；不在 CISA KEV。'
+    patch: released
+    patch_detail: '只有一部分：第一組 13 項在 3.5.22.50 修正；第二組 13 項的修正版 4.24.0.0 公告寫「planned in December 2026」，還沒有出。'
+    related: false
+    caveat: '26 項產品裡有 13 項還沒有修正版，只能靠網路隔離；採用 CODESYS 的設備商各自的修補時程沒有查。'
+  - short: 'vBulletin2Shell 有 PoC'
+    keyword: 'VBULLET'
+    date: 2026-12-01
+    cve_ids:
+    - CVE-2026-137330
+    - CVE-2026-137328
+    - CVE-2026-137329
+    cvss:
+    - score: 9.8
+      version: '3.1'
+      source: 'VulnCheck（The Hacker News 轉述）'
+    - score: 9.3
+      version: '4.0'
+      source: 'VulnCheck（The Hacker News 轉述）'
+    exploited: poc
+    exploited_detail: '概念驗證程式在 2026-12-01 公開；報導寫還沒有確認的攻擊，不在 CISA KEV。'
+    patch: released
+    patch_detail: '2026-11-19 發布 6.2.2 Patch Level 1、6.2.3 Patch Level 1、6.2.4 Patch Level 1。'
+    related: false
+    caveat: '只讀了 The Hacker News，vBulletin 官方公告沒有打開；更早版本的情形報導沒有寫清楚。'
+  taiwan:
+  - short: '鴻海遭勒索軟體攻擊'
+    keyword: '2317'
+    kind: 勒索
+    date: 2026-12-02
+    caveat: '資料筆數與容量都是攻擊者自己的說法，鴻海沒有證實外洩範圍；只讀了 iThome 的報導，重訊原文沒有打開。'
+  - short: '行政院打詐綱領 3.0'
+    keyword: 'ANTIFRD'
+    kind: 政策
+    date: 2026-12-03
+    caveat: '只讀了 iThome 的報導，新聞稿與綱領全文沒有打開；報導寫沒有公布 AI 的具體做法與時程。'
+  ai:
+  - short: 'NSA 要求加速轉 PQC'
+    keyword: 'NSAPQC'
+    date: 2026-12-02
+    caveat: '12-02、12-03 那則的後續；NSA 的聲明頁與通告 PDF 打不開，內容出自媒體報導；聲明沒有說哪些演算法受影響。'
+  - short: 'Perplexity 擋下 AI 攻擊'
+    keyword: 'CAIRN'
+    date: 2026-11-02
+    caveat: '日期是 Perplexity 發現攻擊的日子；只讀了媒體報導，Perplexity 的原文沒有打開。'
+  - short: 'AI agent 偷 74 萬張卡'
+    keyword: 'STRIX'
+    date: 2026-11-25
+    caveat: '日期是攻擊期間的最後一天；只讀了 iThome 的報導，SOCRadar 的原文沒有打開；用了 Cairn 是 SOCRadar 以中等信心的判斷。'
+  - short: '加拿大外交部遭存取'
+    keyword: 'NEXCOL'
+    date: 2026-11-25
+    caveat: '日期是偵測到的日子；只讀了 iThome 的報導，加拿大政府的公告原文沒有打開。'
+  - short: 'Gemini 4 Live 語音模型'
+    keyword: 'GEMINI4'
+    date: 2026-12-02
+    caveat: '預覽版；評測數字是 Google 自己公布的；只讀了 iThome 的報導。'
+  ai_summary: 'NSA 要求加速轉 PQC；三起 AI agent 攻擊案例。'
