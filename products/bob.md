@@ -4,15 +4,15 @@
 
 - 全名：IBM Bob
 - 原廠：IBM
-- 最後檢查：2026-12-04
-- 當天狀態：無更新
+- 最後檢查：2026-12-05
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [IBM Bob IDE Changelog](https://bob.ibm.com/docs/ide/changelog) | 新版本 | — | 2.3.0 | 2026-10 | 讀得到 |
-| [Bob Shell Changelog](https://bob.ibm.com/docs/shell/changelog) | 新版本 | — | 2.0.9 | 2026-10 | 讀得到 |
+| [Bob Shell Changelog](https://bob.ibm.com/docs/shell/changelog) | 新版本 | — | 2.1.0 | 2026-11 | 讀得到 |
 | [IBM Bob Blog（每月 release 文章）](https://bob.ibm.com/blog/) | 新版本 | — | How the Bob model router works | 2026-11-04 | 讀得到 |
 | [IBM Bob Blog RSS](https://bob.ibm.com/blog/rss.xml) | 新版本 | — | How the Bob model router works | 2026-11-04 | 讀得到 |
 | [IBM Security Bulletins 入口，以產品名 IBM Bob 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7296453（與 node/7296454 同為 2026-11-12） | 2026-11-12 | 讀得到 |
@@ -21,4 +21,7 @@
 
 新的在上面，每天往上累加，舊的不刪。
 
-還沒有紀錄。
+### 2026-12-05
+
+- 新版本：Bob Shell 2.1.0（changelog 寫 November 2026，沒有寫日）。新增 `/login` 與 `/logout`（可走瀏覽器，或 `/login <api-key>`）；SessionStart hook 在第一個 prompt 之前執行（啟動、接續、`/clear` 之後），新增 SessionEnd hook；`bob` 或 `bob chat` 後面可以直接接第一個 prompt；終端機畫面顯示經過的時間與費用，追問改用表單；`bob run` 新增 `--command-security`，逐一檢查 shell 指令（含 subagent），被標記或檢查做不完都會擋，沒有加旗標時略過檢查；`--workspace` 可給本機路徑或 URI，`--config-dir` 指定放 skills 與 modes 的本機目錄。Bob IDE 仍是 2.3.0。來源：https://bob.ibm.com/docs/shell/changelog → [當天產品動態](../daily/2026-12-05/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：2.1.0 是哪一天發布的，changelog 只寫到月份；Bob Blog 沒有對應這一版的文章。

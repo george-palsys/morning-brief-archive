@@ -1,0 +1,268 @@
+title: 晨報 2026-12-05
+date: '2026-12-05'
+weekday: 星期六
+type: morning-brief
+collected_at: '2026-12-05T02:28:00+08:00'
+cve_ids:
+- CVE-2026-139281
+- CVE-2026-123158
+- CVE-2026-87887
+- CVE-2026-119106
+- CVE-2026-121835
+- CVE-2026-142094
+- CVE-2026-135412
+- CVE-2026-142125
+- CVE-2026-42980
+- CVE-2026-144734
+- CVE-2026-144735
+- CVE-2026-144736
+products:
+- Bob
+- OpenShift
+- NKP
+- Rancher / RKE2
+- CI/CD
+- Black Duck SCA
+- Coverity
+- Vault
+- Quantum Safe Explorer (QSE)
+- Guardium Cryptography Manager (GCM)
+- NeuVector
+- AppScan
+- WebSphere Liberty
+- JBoss EAP
+tags:
+- Bob
+- Bob Shell
+- OpenShift
+- RHCOS
+- Linux kernel
+- Netfilter
+- CVE-2026-139281
+- CISA KEV
+- Acronis
+- AIX
+- OpenVPN
+- RFC 10088
+- SHA-256
+- GitHub
+- SPIFFE
+- AWS IAM
+- SoftwareOK
+- 供應鏈
+- PQC
+- Cloudflare
+- Operation ShadowCloud
+- TWCERT/CC
+- 證交所
+- 資通安全管控指引
+- S-HR
+- Taiwan Tongues
+- AI agent
+- AWS AI Factories
+- Spring AI
+- Microsoft 365 Copilot
+spec_version: 4
+products_checked: 26
+products_updated:
+- Bob
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: cve
+  title: 'Linux kernel 防火牆繞過：Red Hat 評 9.1'
+  summary: 'Linux kernel 的 Netfilter 處理 IPv6 分片有誤，不需登入就能繞過防火牆規則。Red Hat 評 Critical、9.1；OpenShift 4 的 RHCOS 受影響、還沒有修補，RHEL 8 已有修補。先確認節點有沒有啟用 IPv6。'
+  facts:
+  - label: Red Hat 的 CVSS 3.1
+    value: '9.1（Critical）'
+    source: https://access.redhat.com/security/cve/CVE-2026-139281
+  - label: RHEL 8 的修補
+    value: 'RHSA-2026:107608'
+    source: https://access.redhat.com/security/cve/CVE-2026-139281
+  - label: OpenShift 4 的 RHCOS
+    value: '受影響，還沒有修補'
+    source: https://access.redhat.com/security/cve/CVE-2026-139281
+  - label: Red Hat 的緩解做法
+    value: '停用 IPv6'
+    source: https://access.redhat.com/solutions/8709
+display:
+  products:
+  - short: 'Bob Shell 2.1.0'
+    keyword: 'BOB210'
+    figures:
+    - label: '新版本'
+      value: 'Bob Shell 2.1.0'
+    - label: 'bob run 新旗標'
+      value: '--command-security'
+    - label: '新的 hook'
+      value: 'SessionStart、SessionEnd'
+    caveat: 'changelog 只寫 November 2026，沒有寫是哪一天；--command-security 預設不開，要自己加旗標。'
+  knowledge:
+  - short: 'RFC 10088 proxy 設定'
+    keyword: 'RFC10088'
+    date: 2026-12-02
+    caveat: '日期是 RFC Editor 更新清單上的日期，RFC 本文只寫 December 2026；第 3 節、JSON 範例與安全考量沒有讀；哪些產品已支援沒有查。'
+  - short: 'GitHub SHA-256 repo'
+    keyword: 'SHA256'
+    date: 2026-12-03
+    figures:
+    - label: '物件識別碼'
+      value: '64 個十六進位字元'
+    - label: 'Git 版本'
+      value: '2.30 或更新'
+    caveat: 'public preview；建立後不能改演算法；GitHub Enterprise Server 有沒有支援，changelog 沒有寫。'
+  - short: 'AWS IAM agent 身分'
+    keyword: 'SPIFFE'
+    date: 2026-12-04
+    figures:
+    - label: '支援的執行環境'
+      value: '三種'
+    caveat: 'preview；只涵蓋 EKS 與 Bedrock AgentCore 的兩種環境；後面的架構範例、價格與 Region 沒有讀；和 Vault 怎麼串沒有測。'
+  - short: 'SoftwareOK 供應鏈攻擊'
+    keyword: 'QDIR'
+    date: 2026-12-02
+    figures:
+    - label: '被竄改的工具'
+      value: 'Q-Dir、DesktopOK'
+    - label: 'C2 連線'
+      value: 'TCP 9876'
+    caveat: 'Microsoft 沒有歸因，上游怎麼被改的還沒有確認；原生後門的分析與入侵指標清單沒有讀。'
+  - short: 'Cloudflare 2027 後量子'
+    keyword: 'PQ2027'
+    date: 2026-12-03
+    figures:
+    - label: '已用後量子加密的連線'
+      value: '73%'
+    - label: '時程提前'
+      value: '兩年'
+    caveat: '是一家公司自己的時程，不是標準或法規；73% 是 Cloudflare 自己網路的數字；文章最前面幾段沒有讀到。'
+  cve:
+  - short: 'Linux kernel 防火牆繞過'
+    keyword: 'CONNTRAK'
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-139281
+    cvss:
+    - score: 9.1
+      version: '3.1'
+      source: 'Red Hat'
+    - score: 6.9
+      version: null
+      source: 'Canonical（iThome 轉述）'
+    exploited: unknown
+    exploited_detail: '讀到的 Red Hat 資料與 iThome 報導都沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: '只有一部分：RHEL 8、RHEL 6 ELS、RHEL 8.6 延長支援已有 errata；RHEL 9、10 與 OpenShift 4 還沒有。緩解做法是停用 IPv6。'
+    related: true
+    caveat: '要有 IPv6 流量能送到機器才打得到；Red Hat 與 Canonical 的分數差很多；三張 errata 與 Canonical、Debian 的頁面沒有打開。'
+  - short: 'Acronis 外掛列入 KEV'
+    keyword: 'ACRONIS'
+    date: 2026-12-03
+    cve_ids:
+    - CVE-2026-87887
+    cvss:
+    - score: 7.5
+      version: null
+      source: 'iThome 轉述'
+    exploited: confirmed
+    exploited_detail: 'CISA 在 2026-12-03 列入 KEV，到期日 2026-12-17；Acronis 說是針對少數 cPanel & WHM 環境的攻擊。'
+    patch: released
+    patch_detail: '修正版是 1.9.3 build 1.9.3.1031；1.9.4 還沒有修正版，Acronis 建議先降回 1.9.3。'
+    related: false
+    caveat: 'Acronis 的公告原文沒有打開，版本與降版的說法出自 iThome；報導沒有寫 CVSS 的版本。'
+  - short: 'IBM AIX 兩個 9.8'
+    keyword: 'AIX'
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-119106
+    - CVE-2026-121835
+    cvss:
+    - score: 9.8
+      version: '3.1'
+      source: 'iThome 轉述（CVE-2026-119106）'
+    - score: 9.8
+      version: '3.1'
+      source: 'iThome 轉述（CVE-2026-121835）'
+    exploited: unknown
+    exploited_detail: '報導沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: 'IBM 已提供修正；NFS 那一個的修正套用後要重新開機。'
+    related: false
+    caveat: 'AIX 不在 26 項產品裡；IBM 的安全公告原文沒有打開，各版本對應的修正層級報導沒有列。'
+  - short: 'OpenVPN 2.7.10 修三個'
+    keyword: 'OPENVPN'
+    date: 2026-12-02
+    cve_ids:
+    - CVE-2026-142094
+    - CVE-2026-135412
+    - CVE-2026-142125
+    cvss: []
+    exploited: unknown
+    exploited_detail: '報導沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: '升級到 2.7.10；較舊的版本線有沒有對應的修補版，報導沒有寫。'
+    related: false
+    caveat: '報導寫目前還沒有 CVSS 分數；OpenVPN 的發布公告沒有打開。'
+  taiwan:
+  - short: 'ShadowCloud 波及台灣'
+    keyword: 'SHADOWCL'
+    kind: 入侵
+    date: 2026-12-04
+    caveat: '受害名單與歸因是 Apiiro 的說法，TWCERT/CC 的公告沒有點名任何組織；指令紀錄不等於資料已外流。'
+  - short: '證交所資安管控指引'
+    keyword: 'TWSE'
+    kind: 政策
+    date: 2026-11-11
+    figures:
+    - label: '總條數'
+      value: '44 條'
+    - label: '新增'
+      value: '3 條'
+    - label: '修正'
+      value: '10 條'
+    caveat: '日期是證交所公告的日子；只讀了 iThome 的報導，公告與指引全文沒有打開；強制力、適用分級與生效日期沒有讀到。'
+  - short: 'S-HR 人資系統三漏洞'
+    keyword: 'SHR'
+    kind: 漏洞
+    date: 2026-12-04
+    figures:
+    - label: 'CVSS 4.0 最高'
+      value: '7.1'
+    - label: '修正版本'
+      value: 'v8.1.1.0.0'
+    caveat: '公告沒有寫是否已有實際攻擊。'
+  - short: '數產署語音資料集爭議'
+    keyword: 'TONGUES'
+    kind: 其他
+    date: 2026-12-04
+    caveat: '只讀了 iThome 的報導；混入的筆數與比例沒有確切數字；原資料集頁面現在回 404。'
+  ai:
+  - short: '八家公司 PQC 聯合聲明'
+    keyword: 'PQC8'
+    date: 2026-12-02
+    caveat: '12-02 到 12-04 那則的後續；聯合聲明原文與 Financial Times、New York Times 的報導沒有打開；沒有公開資料說哪個演算法被破解。'
+  - short: 'OpenAI 評測察覺研究'
+    keyword: 'EVALAWAR'
+    date: 2026-12-04
+    figures:
+    - label: 'GPT-5.6 Sol'
+      value: '37.6%'
+    - label: 'GPT-6 Astra'
+      value: '49.2%'
+    - label: 'GPT-6.2 Astra'
+      value: '69.9%'
+    caveat: '日期是 iThome 報導的日子；數字是 OpenAI 自己公布的；OpenAI 的原文沒有打開。'
+  - short: 'AWS AI Factories'
+    keyword: 'AIFACT'
+    date: 2026-12-03
+    caveat: '日期是 iThome 報導的日子；Zero Operator Access 是 AWS 自己的說法；台灣能不能買、價格沒有寫；AWS 的公告原文沒有打開。'
+  - short: 'Spring AI Agent 0.8.0'
+    keyword: 'SPRINGAI'
+    date: 2026-12-04
+    caveat: '日期是 iThome 報導的日子；實驗性質；能不能跑在 Liberty 或 JBoss EAP 上沒有測；發布文章沒有打開。'
+  - short: 'ReLeak：Copilot 外洩'
+    keyword: 'RELEAK'
+    date: 2026-12-04
+    caveat: '日期是 iThome 報導的日子；Microsoft 已全部修補；Cato 的研究原文與 Microsoft 的說明沒有打開。'
+  ai_summary: '八家公司呼籲加速轉 PQC；兩則 AI 系統自身的安全問題。'

@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Confluent
-- 最後檢查：2026-12-04
+- 最後檢查：2026-12-05
 - 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
@@ -11,7 +11,7 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [Confluent Platform Release Notes](https://docs.confluent.io/platform/current/release-notes/index.html) | 新版本 | — | Confluent Platform 8.4（最新 patch 8.4.1；Last updated: Nov 12, 2026） | 2026-11-12 | 讀得到 |
-| [Security Advisories and Security Release Notes(Confluent Support Portal)](https://support.confluent.io/hc/en-us/sections/360008413952-Security-Advisories-and-Security-Release-Notes) | 安全公告 | — | CVE-2026-123633 and CVE-2026-12300 NGINX Vulnerabilities Notification（無 CONFSA 編號）；有編號的最新是 CONFSA-2026-38 | 2026-11-19 | 讀得到 |
+| [Security Advisories and Security Release Notes(Confluent Support Portal)](https://support.confluent.io/hc/en-us/sections/360008413952-Security-Advisories-and-Security-Release-Notes) | 安全公告 | — | CVE-2026-123633 and CVE-2026-12307 NGINX Vulnerabilities Notification（無 CONFSA 編號）；有編號的最新是 CONFSA-2026-38 | 2026-11-19 | 讀得到 |
 
 ## 最近動態
 

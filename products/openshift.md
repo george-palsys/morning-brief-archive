@@ -3,15 +3,15 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-04
-- 當天狀態：有更新
+- 最後檢查：2026-12-05
+- 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.3，RHSA-2026:102895；文件 release notes 仍列到 5.0.1） | 2026-11-30 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:104055（清單最上面，MicroShift 4.21.44）；OpenShift Container Platform 最新是 RHSA-2026:103509（4.18.61）、RHSA-2026:103812（4.16.76）、RHSA-2026:104058（4.14.79）、RHSA-2026:103514（4.12.104） | 2026-12-03 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:103508（清單最上面，4.18.61，和 RHSA-2026:103509 是同一版）；另有 RHSA-2026:104055（MicroShift 4.21.44）；OpenShift Container Platform 最新是 RHSA-2026:103509（4.18.61）、RHSA-2026:103812（4.16.76）、RHSA-2026:104058（4.14.79）、RHSA-2026:103514（4.12.104） | 2026-12-03 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-021 | 2026-11-20 | 讀得到 |
 
 ## 最近動態
