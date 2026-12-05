@@ -1,0 +1,258 @@
+title: 晨報 2026-12-06
+date: '2026-12-06'
+weekday: 星期日
+type: morning-brief
+collected_at: '2026-12-06T02:25:00+08:00'
+cve_ids:
+- CVE-2026-139281
+- CVE-2026-139934
+- CVE-2026-80325
+- CVE-2026-80326
+- CVE-2026-58072
+- CVE-2026-58073
+- CVE-2026-24849
+- CVE-2026-32238
+- CVE-2026-126443
+- CVE-2026-124446
+- CVE-2026-124450
+- CVE-2026-124469
+- CVE-2026-124488
+- CVE-2026-124490
+- CVE-2026-137843
+- CVE-2026-93648
+- CVE-2026-93627
+- CVE-2026-93628
+- CVE-2026-93629
+- CVE-2026-73570
+products:
+- OpenShift
+- Rancher / RKE2
+- Vault
+- Guardium Cryptography Manager (GCM)
+- Quantum Safe Explorer (QSE)
+- JBCS httpd
+- WebSphere Liberty
+- CI/CD
+- Bob
+- NeuVector
+- Instana
+- NKP
+- Coverity
+tags:
+- Chrome
+- ECDSA P-256
+- 憑證鏈
+- PQC
+- OpenAI
+- Anthropic
+- AWS Credential Daemon
+- Gemini API
+- CRI-O
+- 主權 AI
+- OpenShift
+- RHCOS
+- Linux kernel
+- CVE-2026-139281
+- CISA KEV
+- Azure API Management
+- PingIDM
+- Veeam
+- OpenEMR
+- Zimbra
+- 數聯資安
+- 台積電
+- FBI
+- ARTEX
+- AI agent
+- 阿里雲
+- prompt injection
+- Apollo Research
+- F5
+- Zenity
+spec_version: 4
+products_checked: 26
+products_updated: []
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: knowledge
+  title: 'Chrome 2027-03-15 起不信任 P-256 CA'
+  summary: 'Chrome 預定 2027-03-15 起，憑證鏈上只要有一張 CA 憑證的金鑰是 ECDSA P-256 就不信任，網站自己的金鑰不算。11 月新簽發的 TLS 憑證有 27.5% 出自這類 CA。先把對外網站的整條憑證鏈逐張檢查。'
+  facts:
+  - label: Chrome 開始不信任的日期
+    value: '2027-03-15'
+    source: https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html
+  - label: 11 月新簽發憑證受影響的比例
+    value: '27.5%'
+    source: https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html
+  - label: 受影響的憑證張數
+    value: '1.732 億張'
+    source: https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html
+  - label: 建議啟用的金鑰交換
+    value: 'X25519MLKEM768'
+    source: https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html
+display:
+  products: []
+  knowledge:
+  - short: 'Chrome 不信任 P-256 CA'
+    keyword: 'P256CA'
+    date: 2026-12-05
+    figures:
+    - label: '開始日期'
+      value: '2027-03-15'
+    - label: '11 月新憑證受影響'
+      value: '27.5%'
+    caveat: '只讀了 The Hacker News 的報導，Google 的公告原文沒有打開；適用的 Chrome 版本、企業例外與既有憑證怎麼算，公告沒有寫；27.5% 是一個月新簽發憑證的下限估計。'
+  - short: 'AWS credsd 開源'
+    keyword: 'CREDSD'
+    date: 2026-12-04
+    caveat: 'AWS CLI 的整合是 preview；只讀了文章前六成，沙箱設定範例沒有讀；不在我們代理的產品裡。'
+  - short: 'Gemini 中途換系統指示'
+    keyword: 'GEMINI'
+    date: 2026-12-03
+    caveat: 'preview；程式碼範例與文章最後一段沒有讀；和我們的產品線沒有直接關係。'
+  - short: 'CRI-O 停止容器還原'
+    keyword: 'CRIO'
+    date: 2026-12-04
+    caveat: '建立 checkpoint 仍然支援；OpenShift 各版本的對應處理今天沒有另外查 Red Hat 的文件。'
+  - short: '主權 AI 四個問題'
+    keyword: 'SOVAI'
+    date: 2026-12-04
+    caveat: '是合作夥伴 Codvo 自己的經驗，不是 Red Hat 的產品文件；RSS 寫 2026-12-04，頁面資料寫 2026-11-04 發布、2026-12-04 修改；只讀了前半。'
+  cve:
+  - short: 'kernel 繞過：修補進度'
+    keyword: 'CONNTRAK'
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-139281
+    cvss:
+    - score: 9.1
+      version: '3.1'
+      source: 'Red Hat'
+    exploited: unknown
+    exploited_detail: '今天讀到的 Red Hat 資料沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: '只有一部分，共五張 errata；今天多了 RHSA-2026:108700 與 RHSA-2026:108721。RHEL 9、10 與 OpenShift 的 RHCOS 還沒有。'
+    related: true
+    caveat: '五張 errata 的內容沒有打開；Canonical 的分數今天沒有重新查。'
+  - short: 'APIM、PingIDM 列入 KEV'
+    keyword: 'PINGIDM'
+    date: 2026-12-04
+    cve_ids:
+    - CVE-2026-139934
+    - CVE-2026-80325
+    - CVE-2026-80326
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-139934）'
+    - score: 9.3
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-80325）'
+    - score: 9.3
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-80326）'
+    exploited: confirmed
+    exploited_detail: 'CISA 在 2026-12-04 把三個都列入 KEV，到期日 2026-12-07。'
+    patch: released
+    patch_detail: 'Azure API Management 是平台端修正，沒有可下載的更新，曾經曝露的要輪替憑證與 secret；PingIDM 的修正版本，報導沒有寫。'
+    related: false
+    caveat: 'Microsoft 與 Ping Identity 的公告沒有打開；報導沒有寫 CVSS 的版本，也沒有寫 PingIDM 受影響的版本範圍。'
+  - short: 'Veeam SPC 與 OpenEMR'
+    keyword: 'VEEAM'
+    date: 2026-12-05
+    cve_ids:
+    - CVE-2026-58072
+    - CVE-2026-58073
+    cvss:
+    - score: 9.0
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-58072）'
+    - score: 9.5
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-58073）'
+    exploited: confirmed
+    exploited_detail: '加拿大網路安全中心示警已遭利用；Veeam 的兩個在歐盟的 KEV 目錄，不在 CISA KEV。'
+    patch: released
+    patch_detail: 'Veeam Service Provider Console 9.3.0.35057；OpenEMR 8.5.0。'
+    related: false
+    caveat: 'OpenEMR 另外八個漏洞的編號與分數見該則；各家公告與 VulnCheck 的原文沒有打開；報導沒有寫 CVSS 的版本。'
+  - short: 'Zimbra 五個未修補'
+    keyword: 'ZIMBRA'
+    date: 2026-12-02
+    cve_ids:
+    - CVE-2026-137843
+    - CVE-2026-93648
+    - CVE-2026-93627
+    - CVE-2026-93628
+    - CVE-2026-93629
+    cvss:
+    - score: 9.3
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-93648）'
+    - score: 8.1
+      version: null
+      source: 'The Hacker News 轉述（CVE-2026-137843）'
+    - score: 5.3
+      version: null
+      source: 'The Hacker News 轉述（三個行事曆漏洞各 5.3）'
+    exploited: poc
+    exploited_detail: '概念驗證程式已經公開；報導寫目前沒有利用這些漏洞的攻擊通報。'
+    patch: none
+    patch_detail: '這五個沒有公開的修補；Zimbra 10.1.22 只修內含的 NGINX。'
+    related: false
+    caveat: '日期是從報導的 Wednesday 換算的；Rapid7 的報告與 Zimbra 的 release notes 沒有打開；報導沒有寫 CVSS 的版本。'
+  taiwan:
+  - short: '數聯資安登錄興櫃'
+    keyword: 'ISSDU'
+    kind: 其他
+    date: 2026-12-01
+    figures:
+    - label: '2025 年營收'
+      value: '9.48 億元'
+    - label: '年增'
+      value: '28%'
+    - label: '每股盈餘'
+      value: '5.11 元'
+    caveat: '日期是登錄興櫃的日子；只讀了 iThome 的報導，法說會資料沒有打開；報導沒有寫它代理哪些廠牌。'
+  - short: '台積電加碼亞利桑那'
+    keyword: 'TSMC'
+    kind: 其他
+    date: 2026-12-04
+    figures:
+    - label: '這次加碼'
+      value: '1,000 億美元'
+    - label: '累計'
+      value: '2,650 億美元'
+    caveat: '只讀了 TechCrunch 的報導，台積電的新聞稿沒有打開；投入的年份與製程，報導沒有寫。'
+  ai:
+  - short: 'OpenAI、Anthropic 聲明'
+    keyword: 'CRYPTO'
+    date: 2026-12-05
+    caveat: '12-02 到 12-05 那則的後續；聲明沒有說是哪一種演算法、弱到什麼程度；美國政府的公告沒有打開。'
+  - short: 'FBI 警告自主 AI 攻擊'
+    keyword: 'ARTEX'
+    date: 2026-12-05
+    figures:
+    - label: '曝露的 ARTEX 主控台'
+      value: '8,427 個'
+    - label: '下架之後才出現'
+      value: '7,596 個'
+    caveat: '只讀了 The Hacker News 的報導，FBI 的公告原文沒有打開；主控台的數字包含研究人員與紅隊，不全是攻擊者。'
+  - short: '阿里雲對 agent 下指令'
+    keyword: 'ALIYUN'
+    date: 2026-12-04
+    caveat: '是一位開發者在自己機器上的結果，另一位使用者無法重現；沒有 agent 真的回傳資料的證據；阿里雲沒有發安全公告。'
+  - short: 'Apollo 與 OpenAI 爭議'
+    keyword: 'APOLLO'
+    date: 2026-12-04
+    caveat: '雙方各執一詞；Meinke 與 Chen 的貼文、Nightingale 的備忘錄沒有打開。'
+  - short: 'F5 收購 Zenity'
+    keyword: 'ZENITY'
+    date: 2026-12-04
+    figures:
+    - label: '收購金額'
+      value: '約 7 億美元'
+    caveat: '交易預計 2027 會計年度第二季完成；F5 的新聞稿沒有打開；台灣的代理與銷售方式沒有寫。'
+  ai_summary: '兩家 AI 公司說明密碼學發現；三則 AI agent 的安全事件。'
