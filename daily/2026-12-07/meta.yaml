@@ -1,0 +1,170 @@
+title: 晨報 2026-12-07
+date: '2026-12-07'
+weekday: 星期一
+type: morning-brief
+collected_at: '2026-12-07T02:30:00+08:00'
+cve_ids:
+- CVE-2026-139281
+- CVE-2026-85259
+products:
+- OpenShift
+- Rancher / RKE2
+- Vault
+- CI/CD
+- Coverity
+- Black Duck SCA
+- AppScan
+tags:
+- OpenShift
+- RHCOS
+- Linux kernel
+- CVE-2026-139281
+- RHSB-2026-016
+- Gemini CLI
+- GitHub Actions
+- NIST CSF 2.0
+- 半導體
+- RFC 10102
+- RPKI
+- BGP
+- Varlock
+- Cloudflare
+- Agent Anomaly Detection
+- GitHub
+- CodeQL
+- 數產署
+- Taiwan Tongues
+- 宏碁智醫
+- Anthropic
+- OpenAI
+- pretraining loss
+- MedGemma 2
+- MI6
+- YouTube
+spec_version: 4
+products_checked: 26
+products_updated: []
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: cve
+  title: 'kernel 漏洞：OpenShift 仍未修補'
+  summary: 'CVE-2026-139281（Red Hat 評 9.1）今天多了六張 RHEL errata，RHEL 10 與 9.6、9.2 延長支援版本已有修補；OpenShift 的 RHCOS 仍未修補。先確認 OpenShift 節點有沒有直接對外。'
+  facts:
+  - label: Red Hat 的 CVSS 3.1 分數
+    value: '9.1'
+    source: https://access.redhat.com/security/cve/CVE-2026-139281
+  - label: 已發布的修補 errata
+    value: '11 張'
+    source: https://access.redhat.com/security/cve/CVE-2026-139281
+  - label: 今天新增的 errata
+    value: '6 張'
+    source: https://access.redhat.com/security/cve/CVE-2026-139281
+  - label: OpenShift 的修補
+    value: '還沒有'
+    source: https://access.redhat.com/security/cve/CVE-2026-139281
+display:
+  products: []
+  knowledge:
+  - short: 'NIST 半導體 CSF Profile'
+    keyword: 'CSFSEMI'
+    date: 2026-12-01
+    figures:
+    - label: '意見徵求截止'
+      value: '2027-03-04'
+    caveat: '是第二版公開草案，還不是定稿；草案本身（PDF）沒有打開；和我們代理的產品沒有單一產品的直接關係。'
+  - short: 'RFC 10102：RPKI 與 BGP'
+    keyword: 'RFC10102'
+    date: 2026-11-30
+    caveat: '是給自己跑 BGP 的網路單位看的；RFC 只讀了部分章節；和我們的產品線沒有直接關係。'
+  - short: 'Varlock 加入 Cloudflare'
+    keyword: 'VARLOCK'
+    date: 2026-12-02
+    caveat: '不在我們代理的產品裡；設定檔範例沒有讀到，Varlock 的文件與 GitHub 沒有打開。'
+  - short: 'Google 偵測 token 濫用'
+    keyword: 'TOKEN'
+    date: 2026-12-03
+    figures:
+    - label: 'recall'
+      value: '29% → 76%'
+    - label: 'precision'
+      value: '94% → 98%'
+    caveat: 'Private Preview；數字是 Google 自己的測試結果；和我們的產品線沒有直接關係。'
+  - short: 'AI 程式碼分層檢查'
+    keyword: 'CODEQL'
+    date: 2026-12-02
+    caveat: '是 GitHub 自己的做法與產品說法，不是中立的比較；文章最後一段沒有讀完。'
+  cve:
+  - short: 'kernel 繞過：修補進度'
+    keyword: 'CONNTRAK'
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-139281
+    cvss:
+    - score: 9.1
+      version: '3.1'
+      source: 'Red Hat'
+    exploited: unknown
+    exploited_detail: '今天讀到的 Red Hat 資料沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: '只有一部分，共十一張 errata，今天多了六張（RHEL 10 與 RHEL 9.6、9.2 的延長支援版本）。OpenShift 的 RHCOS 還沒有。'
+    related: true
+    caveat: '十一張 errata 的內容沒有打開；RHEL 9 主線有沒有修補無法確認；Canonical 的分數今天沒有重新查。'
+  - short: 'Gemini CLI workflow 漏洞'
+    keyword: 'GEMINI'
+    date: 2026-12-04
+    cve_ids:
+    - CVE-2026-85259
+    cvss:
+    - score: 10.0
+      version: null
+      source: 'SecurityWeek 轉述'
+    exploited: none_seen
+    exploited_detail: '報導引述 SOCRadar，目前沒有實際攻擊的通報；不在 CISA KEV。'
+    patch: released
+    patch_detail: '修正在 2026 年 5 月釋出；複製到自己專案裡的範例 workflow 要自己更新。'
+    related: false
+    caveat: '只讀了 SecurityWeek 每週彙整裡的這一段，Google 的公告與 SOCRadar 的文章沒有打開；報導沒有寫 CVSS 的版本與確切的版本號。'
+  taiwan:
+  - short: '數產署語音資料集爭議'
+    keyword: 'TONGUES'
+    kind: 政策
+    date: 2026-12-05
+    caveat: '只讀了 iThome 的報導，數產署的說明原文與 Hugging Face 的頁面沒有打開。'
+  - short: '智德萬、宏碁智醫合作'
+    keyword: 'LIGER'
+    kind: 新功能
+    date: 2026-12-03
+    figures:
+    - label: '臨床使用'
+      value: '超過 8,000 例'
+    - label: '導入院所'
+      value: '超過 600 家'
+    caveat: '只是合作備忘錄；只讀了 iThome 報導的前半，兩家公司的新聞稿沒有打開。'
+  ai:
+  - short: 'Anthropic 回應開發上限'
+    keyword: 'LOSS'
+    date: 2026-12-04
+    figures:
+    - label: '今年多數模型的運算量'
+      value: '低於 1e26 FLOPs'
+    caveat: '是 Anthropic 自己的立場文件，數字都是它自己量的；中間兩節只讀了部分；沒有任何共同承諾成立。'
+  - short: 'Google MedGemma 2'
+    keyword: 'MEDGEMMA'
+    date: 2026-12-04
+    figures:
+    - label: '下載次數'
+      value: '超過 1,000 萬次'
+    - label: '行動版記憶體'
+      value: '4 到 5GB'
+    caveat: '只讀了 iThome 的報導，Google 的公告與模型頁沒有打開；授權條款報導沒有寫；不應直接當成臨床決策的依據。'
+  - short: 'MI6 局長警告 AI 風險'
+    keyword: 'MI6'
+    date: 2026-12-05
+    caveat: '是政策層級的表態，沒有新的技術事實；演講全文沒有打開；沒有說是哪一種密碼學。'
+  - short: 'YouTube 排除 AI 音樂分潤'
+    keyword: 'YOUTUBE'
+    date: 2026-12-05
+    caveat: '沒有下架、也沒有提到廣告收入；「完全由 AI 產生」怎麼認定，報導沒有寫；YouTube 的公告沒有打開。'
+  ai_summary: 'Anthropic 回應開發上限；MedGemma 2、MI6、YouTube 分潤。'
