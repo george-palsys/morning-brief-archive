@@ -1,0 +1,237 @@
+title: 晨報 2026-12-08
+date: '2026-12-08'
+weekday: 星期二
+type: morning-brief
+collected_at: '2026-12-08T02:25:00+08:00'
+cve_ids:
+- CVE-2026-139281
+- CVE-2026-145693
+- CVE-2026-125690
+- CVE-2026-129817
+- CVE-2026-108144
+- CVE-2026-114938
+products:
+- OpenShift
+- JBoss EAP
+- Rancher / RKE2
+- NKP
+- CI/CD
+tags:
+- OpenShift
+- JBoss EAP
+- AMQ Broker
+- CVE-2026-114938
+- RHCOS
+- Linux kernel
+- CVE-2026-139281
+- Microsoft Exchange Server
+- Outlook Web Access
+- CVE-2026-145693
+- TeamViewer
+- Apache Submarine
+- Veeam Backup & Replication
+- single-node OpenShift
+- ArtexPot
+- MCP
+- RFC 10076
+- IPv6
+- CNCF
+- 台灣人壽
+- PayNow
+- 數字科技
+- GitHub Copilot Fusion
+- 美國司法部
+- Cohere
+- AB 1609
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- JBoss EAP
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: cve
+  title: 'Exchange 零時差：已被利用、未修補'
+  summary: 'Exchange Server 的 OWA 零時差漏洞 CVE-2026-145693（CVSS 9.3）已被利用、還沒有修補，先重新啟用 5 月的暫時防護。另外 CVE-2026-139281 共十五張 errata，OpenShift 的 RHCOS 仍未修補。'
+  facts:
+  - label: 報導寫的 CVSS 分數
+    value: '9.3'
+    source: https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html
+  - label: 攻擊現況
+    value: '已被利用'
+    source: https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/
+  - label: Exchange 的修補
+    value: '還沒有修補'
+    source: https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html
+  - label: kernel 漏洞的修補 errata
+    value: '十五張'
+    source: https://access.redhat.com/security/cve/CVE-2026-139281
+display:
+  products:
+  - short: 'OpenShift 映像 errata'
+    keyword: 'AMQOPR'
+    date: 2026-12-07
+    figures:
+    - label: '映像 errata'
+      value: '十張'
+    - label: 'Critical'
+      value: '兩張'
+    caveat: '兩張 Critical 是 AMQ Broker operator 的映像，不是 OpenShift 的 z-stream；十張 errata 的內文沒有逐張打開；CVE-2026-139281 仍沒有 OpenShift 的修補。'
+  - short: 'JBoss EAP 映像 errata'
+    keyword: 'EAPIMG'
+    date: 2026-12-07
+    figures:
+    - label: '映像 errata'
+      value: '兩張'
+    caveat: 'EAP 版本沒有變，是容器映像重新建置；兩張有沒有連帶處理 CVE-2026-114938 無法確認；Customer Portal 的 release notes 內文需要訂閱，沒有讀。'
+  knowledge:
+  - short: 'SNO 不適合當 hub'
+    keyword: 'SNOHUB'
+    date: 2026-12-03
+    caveat: '是 Red Hat 部落格文章的建議；中間談資源餘裕的一段沒有細讀，參考設計沒有打開。'
+  - short: 'ArtexPot 反制 AI 蜜罐'
+    keyword: 'ARTEXPOT'
+    date: 2026-12-07
+    figures:
+    - label: '成功率'
+      value: '92%'
+    caveat: '只讀了 iThome 的報導，NebuSec 的原文與 repository 沒有打開；和我們的產品線沒有直接關係。'
+  - short: 'MCP 伺服器修 32 項漏洞'
+    keyword: 'MCP270'
+    date: 2026-12-07
+    figures:
+    - label: '修補的漏洞'
+      value: '32 項'
+    caveat: '只讀了 iThome 的報導，MCP 參考伺服器的 release notes 與各項漏洞的公告沒有打開。'
+  - short: 'RFC 10076：IPv6 選址'
+    keyword: 'RFC10076'
+    caveat: 'RFC 只讀了部分章節，第 4、5 節與安全性考量沒有讀；只標到月份，沒有寫是哪一天發布；和我們的產品線沒有直接關係。'
+  - short: 'CNCF：AI harness 評估'
+    keyword: 'HARNESS'
+    date: 2026-12-07
+    caveat: '是 CNCF 部落格的文章；最後一段沒有讀完，評估表的完整結果沒有打開。'
+  cve:
+  - short: 'kernel 繞過：修補進度'
+    keyword: 'CONNTRAK'
+    date: 2026-11-30
+    cve_ids:
+    - CVE-2026-139281
+    cvss:
+    - score: 9.1
+      version: '3.1'
+      source: 'Red Hat'
+    exploited: unknown
+    exploited_detail: '今天讀到的 Red Hat 資料沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: '只有一部分，共十五張 errata，今天多了四張（都是 RHEL 的延長支援版本）。OpenShift 的 RHCOS 還沒有。'
+    related: true
+    caveat: '十五張 errata 的內容沒有打開；Canonical 與 Debian 的頁面今天沒有重新查。'
+  - short: 'Exchange OWA 零時差'
+    keyword: 'EXCHANGE'
+    date: 2026-12-07
+    cve_ids:
+    - CVE-2026-145693
+    cvss:
+    - score: 9.3
+      version: null
+      source: 'The Hacker News、SecurityWeek 轉述'
+    exploited: confirmed
+    exploited_detail: 'Microsoft 表示已偵測到利用；沒有說受害者與攻擊者是誰。今天不在 CISA KEV。'
+    patch: pending
+    patch_detail: 'Microsoft 表示會發布安全更新，沒有給日期；目前只有暫時的緩解措施。'
+    related: false
+    caveat: '只讀了兩篇報導，Microsoft 的安全公告與 Exchange 團隊的說明沒有打開；報導沒有寫 CVSS 的版本。'
+  - short: 'TeamViewer 遠端執行'
+    keyword: 'TEAMVIEW'
+    date: 2026-12-07
+    cve_ids:
+    - CVE-2026-125690
+    cvss:
+    - score: 10.0
+      version: null
+      source: 'The Hacker News 轉述'
+    exploited: none_seen
+    exploited_detail: 'TeamViewer 表示目前沒有跡象顯示已被利用；不在 CISA KEV。'
+    patch: released
+    patch_detail: '更新到最新版；沒辦法立刻更新的，原廠建議先停掉受影響裝置上的 TeamViewer。'
+    related: false
+    caveat: '只讀了 The Hacker News 的報導，TeamViewer 的安全公告沒有打開；報導沒有寫 CVSS 的版本。'
+  - short: 'Apache Submarine 不修'
+    keyword: 'SUBMARIN'
+    date: 2026-12-07
+    cve_ids:
+    - CVE-2026-129817
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'The Hacker News 轉述'
+    exploited: unknown
+    exploited_detail: '報導沒有提到這個漏洞有實際攻擊；不在 CISA KEV。'
+    patch: none
+    patch_detail: '專案在 2024 年 7 月已經退役，不會有修補；建議限制連線、稽核 API 紀錄、評估改用其他方案。'
+    related: false
+    caveat: '只讀了 The Hacker News 的報導，Apache 的公告沒有打開；報導沒有寫 CVSS 的版本。'
+  - short: 'Veeam B&R 24 個漏洞'
+    keyword: 'VEEAM'
+    date: 2026-12-07
+    cve_ids:
+    - CVE-2026-108144
+    cvss:
+    - score: 9.5
+      version: null
+      source: 'iThome 轉述'
+    exploited: unknown
+    exploited_detail: '報導沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: 'Veeam Backup & Replication 13.1.2 與 12.3.2 P4。'
+    related: false
+    caveat: '只讀了 iThome 的報導，Veeam 的安全公告沒有打開；其他 23 個漏洞的編號與分數報導沒有逐一列出。'
+  taiwan:
+  - short: '台灣人壽 54 萬筆個資'
+    keyword: 'TWLIFE'
+    kind: 個資
+    date: 2026-12-07
+    figures:
+    - label: '初估受影響資料'
+      value: '54 萬筆'
+    caveat: '筆數是初估；只讀了 iThome 的報導，中信金控的重大訊息與台灣人壽的公告沒有打開。'
+  - short: '台灣永生／PayNow 個資'
+    keyword: 'PAYNOW'
+    kind: 個資
+    date: 2026-12-07
+    caveat: '只讀了 iThome 的報導，永笙-KY 的重大訊息沒有打開。'
+  - short: '數字科技異常流量'
+    keyword: 'TRAFFIC'
+    kind: 入侵
+    date: 2026-12-07
+    caveat: '有沒有資料被讀取還在清查；只讀了 iThome 的報導，數字科技的重大訊息沒有打開。'
+  ai:
+  - short: 'Copilot Fusion 推出'
+    keyword: 'FUSION'
+    date: 2026-12-07
+    caveat: '數字是 GitHub 自己引用的，排行榜沒有打開；文章中間談路由細節的部分只讀了一部分。'
+  - short: '美司法部 AI 防護指引'
+    keyword: 'DOJ'
+    date: 2026-12-07
+    caveat: '只讀了 SecurityWeek 的報導，司法部的備忘錄沒有打開。'
+  - short: 'Cohere Transcribe 2'
+    keyword: 'COHERE'
+    date: 2026-12-07
+    figures:
+    - label: 'Transcribe 2'
+      value: '20 億參數'
+    - label: 'Nano 版'
+      value: '4.5 億參數'
+    caveat: '只讀了 TechCrunch 的報導，Cohere 的公告、模型頁與 OpenASR 排行榜沒有打開。'
+  - short: '加州真人客服權法案'
+    keyword: 'AB1609'
+    date: 2026-12-07
+    figures:
+    - label: '適用門檻（年營收）'
+      value: '5 億美元'
+    - label: '接通真人'
+      value: '15 分鐘'
+    caveat: '只讀了 iThome 的報導，法案原文沒有打開；對台灣的客戶沒有拘束力。'
+  ai_summary: 'Copilot Fusion 上線；美司法部指引、Cohere 語音、加州客服法'

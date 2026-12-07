@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-07
-- 當天狀態：無更新
+- 最後檢查：2026-12-08
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -13,12 +13,17 @@
 | [Red Hat JBoss EAP 8.1 文件首頁（含 Release Notes）](https://docs.redhat.com/en/documentation/red_hat_jboss_enterprise_application_platform/8.1) | 新版本 | — | 8.1 Update 9.1（選單仍有 8.2-Beta，未 GA） | 頁面沒有日期 | 讀得到 |
 | [Release notes for Red Hat JBoss EAP 8.1](https://docs.redhat.com/en/documentation/red_hat_jboss_enterprise_application_platform/8.1/html-single/release_notes_for_red_hat_jboss_enterprise_application_platform_8.1/index) | 新版本 | — | 8.1 Update 9.1（依文件首頁清單；本頁無各次 Update 清單） | 2026-11-11 | 讀得到 |
 | [JBoss EAP 8.1 各次 Update 的 release notes(Red Hat Customer Portal)](https://access.redhat.com/articles/7149700) | 新版本 | — | JBoss Enterprise Application Platform 8.1 Update 9.1 Release Notes | 2026-11-11 | 已轉址到 https://access.redhat.com/kb/7149700，內容需要登入 |
-| [Red Hat Product Errata，以產品 JBoss Enterprise Application Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHEA-2026:100770 | 2026-11-20 | 讀得到 |
+| [Red Hat Product Errata，以產品 JBoss Enterprise Application Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:109463（另有 RHBA-2026:109462） | 2026-12-07 | 讀得到 |
 | [JBoss EAP 8 Supported Configurations](https://access.redhat.com/kb/6961381) | 生命週期 | — | Updated on September 23, 2026 at 2:03 PM | 2026-09-23 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-08
+
+- 修補：兩張容器映像 errata（2026-12-07）：RHBA-2026:109462（EAP 8.1 for RHEL 9 映像，為處理 RHSA-2026:106120，列 35 個 CVE）與 RHBA-2026:109463（EAP 7.4 ELS on RHEL 8 映像，為處理 RHSA-2026:106698，列 51 個 CVE），EAP 版本沒有變，仍是 8.1 Update 9.1。來源：https://access.redhat.com/errata/RHBA-2026:109462 、https://access.redhat.com/errata/RHBA-2026:109463 → [當天產品動態](../daily/2026-12-08/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：兩張列出的 CVE 裡沒有 CVE-2026-114938，Red Hat 的 CVE 資料仍把 eap74-els-openjdk17-openshift-rhel8 與 eap81-openjdk17-builder-openshift-rhel9 映像列為受影響，這兩張有沒有連帶更新 OpenJDK 無法確認；RHSA-2026:106120 與 RHSA-2026:106698 沒有打開；Customer Portal 的 release notes 文章內文需要訂閱，沒有讀。
 
 ### 2026-11-21
 

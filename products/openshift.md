@@ -3,20 +3,25 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-07
-- 當天狀態：無更新
+- 最後檢查：2026-12-08
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.3，RHSA-2026:102895；文件 release notes 仍列到 5.0.1） | 2026-11-30 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:103508（清單最上面，4.18.61，和 RHSA-2026:103509 是同一版）；另有 RHSA-2026:104055（MicroShift 4.21.44）；OpenShift Container Platform 最新是 RHSA-2026:103509（4.18.61）、RHSA-2026:103812（4.16.76）、RHSA-2026:104058（4.14.79）、RHSA-2026:103514（4.12.104） | 2026-12-03 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:109527（清單最上面，AMQ Broker 7.13.7.OPR.1.GA 的映像，不是 OpenShift 的 z-stream）；OpenShift Container Platform 最新的 z-stream errata 仍是 RHSA-2026:103509（4.18.61）、RHSA-2026:103812（4.16.76）、RHSA-2026:104058（4.14.79）、RHSA-2026:103514（4.12.104）；另有 RHSA-2026:104055（MicroShift 4.21.44） | 2026-12-07 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-021 | 2026-11-20 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-08
+
+- 安全公告：2026-12-07 有十張映像 errata，沒有新的 z-stream。兩張 Critical 是 AMQ Broker operator 的映像：RHSA-2026:109372（AMQ Broker 7.14.2.OPR.1.GA，32 個 CVE）與 RHSA-2026:109527（AMQ Broker 7.13.7.OPR.1.GA，76 個 CVE），都列有 CVE-2026-114938。RHBA-2026:109526（RHEL-8 based Middleware Containers 映像，59 個 CVE，含 CVE-2026-114938）。七張 extras 的 RHBA：RHBA-2026:109237（4.12 dpdk-base）、RHBA-2026:109238（4.20 dpdk-base）、RHBA-2026:109341（4.14 latency tests）、RHBA-2026:109342（5.0 latency tests）、RHBA-2026:109513（4.19 NUMA resources operator）、RHBA-2026:109514（4.19 Node Resource Topology aware Scheduler）、RHBA-2026:109524（4.21 NUMA resources operator）。來源：https://access.redhat.com/errata/RHSA-2026:109372 ；https://access.redhat.com/errata/RHSA-2026:109527 ；https://access.redhat.com/errata/RHBA-2026:109526 → [當天產品動態](../daily/2026-12-08/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：十張 errata 只讀了標題、嚴重度、發布時間與 CVE 清單，內文沒有逐張打開；兩張 RHSA 的其他 CVE 沒有逐一查分數。CVE-2026-139281 仍沒有 OpenShift 的修補 errata。同一天的 OpenShift Virtualization、Red Hat Trusted Artifact Signer、multicluster engine 映像 errata 沒有算成 OpenShift 的更新。
 
 ### 2026-12-04
 
