@@ -1,0 +1,318 @@
+title: 晨報 2026-12-09
+date: '2026-12-09'
+weekday: 星期三
+type: morning-brief
+collected_at: '2026-12-09T02:17:00+08:00'
+cve_ids:
+- CVE-2026-145693
+- CVE-2026-120171
+- CVE-2026-120164
+- CVE-2026-136858
+- CVE-2026-118148
+- CVE-2026-123780
+- CVE-2026-109795
+- CVE-2026-40477
+- CVE-2026-120166
+- CVE-2026-120172
+- CVE-2026-91403
+- CVE-2026-120665
+- CVE-2026-120667
+- CVE-2026-5121
+- CVE-2026-50645
+- CVE-2026-9322
+- CVE-2026-9171
+- CVE-2026-9320
+- CVE-2026-8646
+- CVE-2026-34182
+- CVE-2026-139281
+- CVE-2026-143532
+- CVE-2026-146462
+- CVE-2026-146463
+products:
+- Vault
+- MQ
+- Instana
+- CI/CD
+- JBoss EAP
+- OpenShift
+- Quantum Safe Explorer (QSE)
+- Guardium Cryptography Manager (GCM)
+- WebSphere Liberty
+- Rancher / RKE2
+tags:
+- Vault
+- HashiCorp
+- HCSEC-2026-64
+- Terraform
+- MQ
+- Instana
+- CVE-2026-5121
+- libarchive
+- Sonatype Nexus Repository
+- JBoss EAP
+- OpenShift
+- CVE-2026-139281
+- Microsoft Exchange Server
+- CVE-2026-145693
+- CISA KEV
+- SAP
+- TeamCity
+- Active Directory
+- OpenSSL
+- ML-KEM
+- AWS KMS
+- 後量子密碼
+- CNCF
+- Linux kernel
+- CVE-2026-143532
+- Apereo CAS
+- SGLang
+- 金管會
+- 簡訊 OTP
+- NHI
+- TWCERT/CC
+- Interoperable Context
+- Nano Banana 3
+- Nvidia
+spec_version: 4
+products_checked: 26
+products_updated:
+- Vault
+- MQ
+- Instana
+- CI/CD
+- JBoss EAP
+- OpenShift
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- Sonatype Nexus Repository
+attention:
+  section: products
+  title: 'HashiCorp CI 疑遭入侵，暫停自動升級'
+  summary: 'HashiCorp 公告 CI 系統出現疑似惡意活動（HCSEC-2026-64），簽章與發布用的憑證是否被存取還在調查。這幾天不要升級或重新下載 Vault，Terraform 先關自動升級。另外 Instana 自建版有 CVSS 9.8 的公告。'
+  facts:
+  - label: 公告編號
+    value: 'HCSEC-2026-64'
+    source: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+  - label: 公告日期
+    value: 'December 7, 2026'
+    source: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+  - label: 發現異常的日期
+    value: '12 月 5 日'
+    source: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+  - label: Vault 目前最新版本
+    value: '2.2.2'
+    source: https://discuss.hashicorp.com/c/security/52
+display:
+  products:
+  - short: 'HashiCorp CI 疑遭入侵'
+    keyword: 'HCSEC64'
+    date: 2026-12-07
+    figures:
+    - label: '入侵指標 IP'
+      value: '3 個'
+    - label: '入侵指標網域'
+      value: '2 個'
+    caveat: '原廠仍在調查，目前沒有證據顯示已發布的版本受影響；沒有 CVE 編號；新聞媒體的後續報導沒有採用。'
+  - short: 'MQ 三則安全公告'
+    keyword: 'MQ1208'
+    date: 2026-12-08
+    figures:
+    - label: 'Liberty 的 CVE'
+      value: '5 個'
+    - label: 'OpenSSL 的 CVE'
+      value: '15 個'
+    caveat: '公告網頁轉到 IBM 登入頁，沒有登入，修正版本沒有讀到；OpenSSL 那一則只影響 IBM i 上的 Advanced Message Security。'
+  - short: 'Instana libarchive 9.8'
+    keyword: 'INSTANA'
+    date: 2026-12-08
+    figures:
+    - label: 'CVSS'
+      value: '9.8'
+    - label: '修正版'
+      value: 'build 1.0.329'
+    caveat: '分數是 libarchive 本身的評分；Instana 在什麼情況下會處理外來的 ISO9660 映像檔，公告沒有寫。'
+  - short: 'Nexus Repository 3.99.1'
+    keyword: 'NEXUS'
+    date: 2026-12-08
+    figures:
+    - label: '問題修正'
+      value: '三項'
+    caveat: '沒有列安全性修正；舊版本線 11 個修補版的內容沒有打開。'
+  - short: 'JBoss EAP 映像 errata'
+    keyword: 'EAPIMG'
+    date: 2026-12-08
+    figures:
+    - label: '映像 errata'
+      value: '三張'
+    caveat: 'EAP 版本沒有變，是容器映像重新建置；8.2 仍是 beta；兩張的 CVE 只看了數量；Customer Portal 的 release notes 需要訂閱，沒有讀。'
+  - short: 'OpenShift 4.19 工具映像'
+    keyword: 'NUMAMG'
+    date: 2026-12-07
+    figures:
+    - label: 'kernel 漏洞的 errata'
+      value: '17 張'
+    caveat: '沒有新的 z-stream；CVE-2026-139281 仍沒有 OpenShift 的修補；兩張新的 RHEL errata 內文沒有打開。'
+  knowledge:
+  - short: 'AWS KMS 支援 ML-KEM'
+    keyword: 'MLKEM'
+    date: 2026-12-07
+    caveat: '只讀了文章前半，談存取控制的後半沒有讀。'
+  - short: 'runtime 放哪一層'
+    keyword: 'RUNTIME'
+    date: 2026-12-08
+    caveat: '是 CNCF 部落格的文章；第二、三種做法目前不是 Red Hat 或 IBM 官方映像的供應方式；Brewlet 的專案頁沒有打開。'
+  - short: 'AI 代理自動合併框架'
+    keyword: 'AUTONOMY'
+    date: 2026-12-08
+    caveat: '是 Red Hat 部落格文章的建議，不是產品功能；和我們的產品線沒有直接關係。'
+  - short: 'kernel 搶 TCP port'
+    keyword: 'PORTHIJK'
+    date: 2026-12-08
+    figures:
+    - label: 'CVE 公告信件'
+      value: '2,310 則'
+    - label: '前兩週的倍數'
+      value: '4.4 倍'
+    caveat: '只讀了 The Hacker News 的報導；RHCOS 與 SUSE 的 kernel 何時帶到修正今天沒有查。'
+  - short: 'LLM 輔助入侵 CAS'
+    keyword: 'CAS'
+    date: 2026-12-07
+    figures:
+    - label: 'TOTP 種子'
+      value: '約 9,000 組'
+    caveat: '只讀了 The Hacker News 的報導，CrowdStrike 的原始報告沒有打開；和我們的產品線沒有直接關係。'
+  - short: 'SGLang 1.0'
+    keyword: 'SGLANG'
+    date: 2026-12-08
+    caveat: '只讀了 iThome 的報導，release notes 沒有打開；和我們的產品線沒有直接關係。'
+  cve:
+  - short: 'Exchange 列入 KEV'
+    keyword: 'EXCHANGE'
+    date: 2026-12-07
+    cve_ids:
+    - CVE-2026-145693
+    cvss:
+    - score: 9.3
+      version: null
+      source: 'The Hacker News 轉述'
+    exploited: confirmed
+    exploited_detail: 'CISA 在 2026-12-07 列入 KEV，到期日 2026-12-10；攻擊細節沒有公開。'
+    patch: pending
+    patch_detail: '還沒有正式修補，只有緊急緩解措施；對 Internet Explorer 與 Edge 的 IE 模式無效。'
+    related: false
+    caveat: '只讀了 The Hacker News 的報導與 CISA KEV 清單，Microsoft 的公告沒有打開；報導沒有寫 CVSS 的版本。'
+  - short: 'SAP 12 月修補日'
+    keyword: 'SAP'
+    date: 2026-12-08
+    cve_ids:
+    - CVE-2026-120171
+    - CVE-2026-120164
+    - CVE-2026-109795
+    - CVE-2026-40477
+    - CVE-2026-120166
+    - CVE-2026-120172
+    - CVE-2026-91403
+    cvss:
+    - score: 10.0
+      version: '3.1'
+      source: 'iThome、SecurityWeek 轉述'
+    exploited: unknown
+    exploited_detail: '讀到的部分沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: '隨 12 月修補日發布；CVE-2026-109795 套用前要先做手動步驟。'
+    related: false
+    caveat: '兩篇報導的公告數量算法不同；SAP 的安全公告沒有打開，受影響版本沒有讀到。'
+  - short: 'TeamCity 冒充建置代理'
+    keyword: 'TEAMCITY'
+    date: 2026-12-08
+    cve_ids:
+    - CVE-2026-136858
+    cvss:
+    - score: 9.1
+      version: null
+      source: 'iThome 轉述'
+    exploited: confirmed
+    exploited_detail: 'watchTowr 在誘捕系統上看到嘗試利用；有沒有成功入侵的案例，報導沒有寫。不在 CISA KEV。'
+    patch: released
+    patch_detail: '2026.1.7、2026.2.3、2026.3；2021.2 以上另有安全修補外掛。'
+    related: false
+    caveat: '只讀了 iThome 的報導，JetBrains 的公告與 watchTowr 的文章沒有打開；TeamCity 不在我們 CI/CD 的 12 個工具裡。'
+  - short: 'AD DS 提權 PoC 公開'
+    keyword: 'ADDS'
+    date: 2026-12-08
+    cve_ids:
+    - CVE-2026-118148
+    cvss:
+    - score: 8.8
+      version: null
+      source: 'iThome 轉述'
+    exploited: poc
+    exploited_detail: 'GitHub 上有公開的概念驗證程式，沒有示範到取得 SYSTEM；報導沒有提到實際攻擊。'
+    patch: released
+    patch_detail: 'Microsoft 2026-11-10 的例行更新。'
+    related: false
+    caveat: '只讀了 iThome 的報導；報導副標題的編號與標題不一致，以標題與內文為準。'
+  - short: 'OpenSSL 4.1.1'
+    keyword: 'OPENSSL'
+    date: 2026-12-01
+    cve_ids:
+    - CVE-2026-123780
+    - CVE-2026-120665
+    - CVE-2026-120667
+    cvss:
+    - score: 7.5
+      version: null
+      source: 'iThome 轉述'
+    exploited: unknown
+    exploited_detail: '報導沒有提到實際攻擊；不在 CISA KEV。'
+    patch: released
+    patch_detail: 'OpenSSL 4.1.1，其他分支也有對應的修正。'
+    related: false
+    caveat: '只讀了 iThome 的報導，OpenSSL 的公告沒有打開；各分支的修正版號報導寫法不一致，沒有列。'
+  taiwan:
+  - short: '金管會四大資安重點'
+    keyword: 'FSC'
+    kind: 政策
+    date: 2026-12-08
+    figures:
+    - label: '年底前自評'
+      value: '14 項'
+    caveat: '只讀了 iThome 的報導，金管會的新聞稿與自評項目沒有打開；和產品線的對應是我們的解讀。'
+  - short: '機關電子公布欄系統漏洞'
+    keyword: 'TVN'
+    kind: 漏洞
+    date: 2026-12-07
+    figures:
+    - label: 'CVSS 3.1'
+      value: '9.8'
+    caveat: '修補程式要向廠商索取，公告沒有寫修補後的版本號。'
+  ai:
+  - short: 'AI 代理共用情境標準'
+    keyword: 'CONTEXT'
+    date: 2026-12-08
+    caveat: '還沒有公布規格與時程；只讀了 iThome 的報導。'
+  - short: '英國 DWP 遭入侵'
+    keyword: 'DWP'
+    date: 2026-12-08
+    figures:
+    - label: '支援電話的員工'
+      value: '1,400 名'
+    caveat: '攻擊者怎麼用 AI，報導沒有寫；只讀了 iThome 的報導。'
+  - short: 'Nano Banana 3'
+    keyword: 'BANANA3'
+    date: 2026-12-08
+    caveat: '功能與數字是 Google 自己的說法。'
+  - short: 'Nvidia GPU 轉賣起訴'
+    keyword: 'GPU'
+    date: 2026-12-08
+    figures:
+    - label: '設備金額'
+      value: '$2.5 billion'
+    caveat: '是起訴，還沒有判決；只讀了 TechCrunch 的報導，起訴書沒有打開。'
+  - short: '紐時告 SpaceXAI'
+    keyword: 'NYT'
+    date: 2026-12-08
+    caveat: '只讀了 TechCrunch 報導的前段，訴狀沒有打開。'
+  ai_summary: 'AI 代理共用標準、英國 DWP 遭入侵、Nano Banana 3'
