@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-08
-- 當天狀態：無更新
+- 最後檢查：2026-12-09
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -15,11 +15,16 @@
 | [Standard Edition release notes(Self-Hosted)](https://www.ibm.com/docs/en/instana-observability/standard/1.0.329?topic=releases-standard-edition-release-notes) | 新版本 | — | 1.15.1 | 2026-10-20 | 讀得到 |
 | [Instana Security and compliance](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-security-compliance) | 安全公告 | — | 頁面 Last Updated 2026-08-27 | 2026-08-27 | 讀得到 |
 | [Deprecated and removed features](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-deprecated-removed-features) | 生命週期 | — | 頁面 Last Updated 2026-11-05 | 2026-11-05 | 讀得到 |
-| [IBM Security Bulletins（查詢名稱 Instana）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7298440 | 2026-11-27 | 讀得到 |
+| [IBM Security Bulletins（查詢名稱 Instana）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7299558 | 2026-12-08 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-09
+
+- 安全公告：「Security Bulletin: Multiple vulnerabilities in IBM Observability with Instana (OnPrem)」（node/7299558，2026-12-08）。libarchive 的 CVE-2026-5121（zisofs 區塊指標配置的 32 位元整數溢位，特製 ISO9660 映像可造成 heap buffer overflow；CWE-190；CVSS 9.8，CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H，來源 CISA ADP）。受影響 Build 1.0.285 到 1.0.327，build 1.0.329 修正，沒有替代的緩解方法。來源：https://www.ibm.com/support/pages/node/7299558 → [當天產品動態](../daily/2026-12-09/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：Instana 在什麼情況下會處理外來的 ISO9660 映像檔，公告沒有寫。
 
 ### 2026-11-28
 

@@ -3,14 +3,14 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Black Duck
-- 最後檢查：2026-12-08
+- 最後檢查：2026-12-09
 - 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [Polaris release notes（會列出支援的 Coverity 版本與變更）](https://docs.blackduck.com/r/polaris/black-duck-polaris-platform/polaris-release-notes.html) | 新版本 | — | December 2026（頁面 Last Updated 12/04/2026） | 2026-12-04 | 讀得到 |
+| [Polaris release notes（會列出支援的 Coverity 版本與變更）](https://docs.blackduck.com/r/polaris/black-duck-polaris-platform/polaris-release-notes.html) | 新版本 | — | December 2026（頁面 Last Updated 12/07/2026） | 2026-12-07 | 讀得到 |
 | [Black Duck News Releases](https://news.blackduck.com/) | 新版本 | — | Dec 4, 2026：Black Duck Named a Leader in the 2026 Gartner® Magic Quadrant™ for Application Security Testing for Ninth Consecutive Year | 2026-12-04 | 讀得到 |
 | [Coverity Connect CVE-2026-1496 安全公告（作為公告管道的範例）](https://www.blackduck.com/blog/coverity-connect-cve-2026-1496-security-advisory.html) | 安全公告 | — | Coverity Connect CVE-2026-1496 security advisory（March 26, 2026） | 2026-03-26 | 讀得到 |
 | [Coverity Release Notes（地端版，docs.blackduck.com）](https://docs.blackduck.com/r/coverity/latest/coverity-documentation/coverity-2026.9.1-release-notes.html) | 新版本 | — | Coverity 2026.9.1 | 2026-11-24 | 讀得到 |

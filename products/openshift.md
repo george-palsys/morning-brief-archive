@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-08
+- 最後檢查：2026-12-09
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,17 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.3，RHSA-2026:102895；文件 release notes 仍列到 5.0.1） | 2026-11-30 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:109527（清單最上面，AMQ Broker 7.13.7.OPR.1.GA 的映像，不是 OpenShift 的 z-stream）；OpenShift Container Platform 最新的 z-stream errata 仍是 RHSA-2026:103509（4.18.61）、RHSA-2026:103812（4.16.76）、RHSA-2026:104058（4.14.79）、RHSA-2026:103514（4.12.104）；另有 RHSA-2026:104055（MicroShift 4.21.44） | 2026-12-07 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:109838（清單最上面，4.19 的 numaresources-must-gather 映像，不是 z-stream）；OpenShift Container Platform 最新的 z-stream errata 仍是 RHSA-2026:103509（4.18.61）、RHSA-2026:103812（4.16.76）、RHSA-2026:104058（4.14.79）、RHSA-2026:103514（4.12.104）；另有 RHSA-2026:104055（MicroShift 4.21.44） | 2026-12-07 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-021 | 2026-11-20 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-09
+
+- 修補：RHBA-2026:109838「OpenShift Container Platform 4.19 NUMA resources must-gather extras update」（2026-12-07），numaresources-must-gather 映像，沒有列 CVE。沒有新的 z-stream，最新仍是 5.0.3、4.22.24、4.21.44、4.20.48、4.19.57、4.18.61、4.16.76、4.14.79、4.12.104。CVE-2026-139281 仍沒有 OpenShift 的修補 errata，RHCOS 仍列為受影響；RHEL 多了 RHSA-2026:109343 與 RHSA-2026:109533，共 17 張。來源：https://access.redhat.com/errata/RHBA-2026:109838 ；https://access.redhat.com/security/cve/CVE-2026-139281 → [當天產品動態](../daily/2026-12-09/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：RHSA-2026:109343 與 RHSA-2026:109533 只讀了 CVE 頁面上的清單，內文沒有打開。
 
 ### 2026-12-08
 
