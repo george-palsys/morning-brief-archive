@@ -1,0 +1,319 @@
+title: 晨報 2026-12-10
+date: '2026-12-10'
+weekday: 星期四
+type: morning-brief
+collected_at: '2026-12-10T02:10:00+08:00'
+cve_ids:
+- CVE-2026-126533
+- CVE-2026-141373
+- CVE-2026-124275
+- CVE-2026-133354
+- CVE-2026-139281
+- CVE-2026-148490
+- CVE-2026-148491
+- CVE-2026-148492
+- CVE-2026-148493
+- CVE-2026-148494
+- CVE-2026-148495
+- CVE-2026-148496
+- CVE-2026-148497
+- CVE-2026-148498
+- CVE-2026-148499
+- CVE-2026-148500
+- CVE-2026-148501
+- CVE-2026-148502
+- CVE-2026-148503
+- CVE-2026-148504
+- CVE-2026-148505
+- CVE-2026-148506
+- CVE-2026-148507
+- CVE-2026-142748
+- CVE-2026-145693
+- CVE-2026-135312
+- CVE-2026-20961
+- CVE-2026-139934
+- CVE-2026-131530
+- CVE-2026-145717
+- CVE-2026-144435
+- CVE-2026-126124
+- CVE-2026-12744
+- CVE-2026-12745
+- CVE-2026-148140
+- CVE-2026-148486
+products:
+- OpenShift
+- Vault
+- CI/CD
+- Guardium Cryptography Manager (GCM)
+- Quantum Safe Explorer (QSE)
+tags:
+- OpenShift
+- CVE-2026-126533
+- CVE-2026-141373
+- CVE-2026-133354
+- OLM
+- Vault
+- HashiCorp
+- HCSEC-2026-64
+- HCP Terraform
+- Jenkins
+- Git client Plugin
+- Azure DevOps
+- Sonatype Nexus Repository
+- NemesIIS
+- CVE-2026-142748
+- ASP.NET
+- Patch Tuesday
+- Microsoft Exchange Server
+- Cisco Secure Email Gateway
+- F5 BIG-IP
+- Ivanti
+- CISA KEV
+- ECDSA P-256
+- 後量子密碼
+- 密碼敏捷性
+- ENISA
+- gVisor
+- Red Hat AI
+- gh secure
+- TWCERT/CC
+- HiCOS
+- Anthropic
+- Gemini
+- Eclipse AI Registry
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- Vault
+- CI/CD
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- Jenkins
+- Azure DevOps
+- Sonatype Nexus Repository
+attention:
+  section: products
+  title: 'OpenShift 九條版本線安全更新'
+  summary: 'Red Hat 在 2026-12-08 一次發布 OpenShift 九條版本線的安全更新，裡面有三個 CVSS 9.9 的漏洞，其中兩個是低權限使用者可以把叢集元件的高權限 token 騙到自己的端點。'
+  facts:
+  - label: 發布日期
+    value: '2026-12-08'
+    source: https://access.redhat.com/errata/RHSA-2026:108005
+  - label: 安全更新 errata
+    value: '九張'
+    source: https://access.redhat.com/errata/RHSA-2026:108005
+  - label: CVE-2026-126533 的 CVSS
+    value: '9.9'
+    source: https://access.redhat.com/security/cve/CVE-2026-126533
+  - label: CVE-2026-141373 的 CVSS
+    value: '9.9'
+    source: https://access.redhat.com/security/cve/CVE-2026-141373
+display:
+  products:
+  - short: 'OpenShift 三個 9.9'
+    keyword: 'OCP1208'
+    date: 2026-12-08
+    figures:
+    - label: '版本線'
+      value: '九條'
+    - label: 'CVSS'
+      value: '9.9'
+    caveat: '九張 errata 讀的是機器可讀版本，errata 網頁與 remediation guidance 沒有打開；CVE-2026-133354 在 4.x 是否受影響無法確認。'
+  - short: 'Vault 安裝檔已驗證'
+    keyword: 'HCSEC64'
+    date: 2026-12-09
+    caveat: '「暫時不要自動升級」原廠還沒有說解除；Vault 的 credential engine 還在調查範圍內；沒有 CVE 編號。'
+  - short: 'Jenkins 外掛 18 個 CVE'
+    keyword: 'JENKINS'
+    date: 2026-12-09
+    figures:
+    - label: '外掛'
+      value: '12 個'
+    - label: 'CVE'
+      value: '18 個'
+    caveat: '都是外掛的問題，沒有 Jenkins 本體的漏洞；唯一的 High 是 Git client Plugin，修正版 6.7.2。'
+  - short: 'Azure DevOps Patch 10'
+    keyword: 'AZDO'
+    date: 2026-12-08
+    caveat: '裝完要重新設定 Search，驗證才會生效；修的安全性問題對應哪些 CVE，release notes 這一段沒有列。'
+  - short: 'Nexus 3.98.4、3.98.5'
+    keyword: 'NEXUS'
+    date: 2026-12-09
+    caveat: 'Sonatype 沒有給 CVE 編號，也沒有寫嚴重度；最新的版本線仍是 3.99.1。'
+  knowledge:
+  - short: '瀏覽器不信任 P-256 CA'
+    keyword: 'P256'
+    date: 2026-12-07
+    caveat: '只讀了 iThome 的報導，Google 與微軟的原始公告沒有打開。'
+  - short: 'ENISA 成 CVE 根機構'
+    keyword: 'ENISA'
+    date: 2026-12-09
+    caveat: '只讀了 iThome 的報導，CVE 計畫與 ENISA 的公告沒有打開；和我們的產品線沒有直接關係。'
+  - short: '密碼敏捷性三步驟'
+    keyword: 'AGILITY'
+    date: 2026-12-09
+    caveat: '是 Red Hat 部落格的文章；文中的演算法對照表是圖片，沒有讀到。'
+  - short: 'gVisor 沙箱逃逸'
+    keyword: 'GVISOR'
+    date: 2026-12-09
+    figures:
+    - label: '串接的漏洞'
+      value: '四個'
+    caveat: '只讀了 The Hacker News 的報導，Xint 的原始文章與 gVisor 的 release notes 沒有打開。'
+  - short: 'Red Hat AI gateway'
+    keyword: 'AIGW'
+    date: 2026-12-09
+    caveat: '多數功能還是 Technology Preview；只讀了文章的前三分之二。'
+  - short: 'gh secure'
+    keyword: 'GHSECURE'
+    date: 2026-12-08
+    figures:
+    - label: '安全設定'
+      value: '五項'
+    caveat: '只讀了文章前半，Dependabot、CodeQL 與常見問題三節沒有讀。'
+  cve:
+  - short: 'ASP.NET NemesIIS'
+    keyword: 'NEMESIIS'
+    date: 2026-12-09
+    cve_ids:
+    - CVE-2026-142748
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'The Hacker News 轉述'
+    exploited: confirmed
+    exploited_detail: 'Previdian 看到 126 次嘗試利用，來自 16 個 IP，還沒有確認成功的案例；CISA KEV 到期日 2026-12-12。'
+    patch: released
+    patch_detail: 'Microsoft 2026 年 12 月的例行更新。'
+    kev:
+    - cve_id: CVE-2026-142748
+      product: 'Microsoft .NET Framework'
+      due: 2026-12-12
+    related: false
+    caveat: '只讀了 The Hacker News 的報導與 CISA KEV 清單，Microsoft 的公告與 Searchlight Cyber 的文章沒有打開；報導沒有寫 CVSS 的版本。'
+  - short: '微軟 12 月修 1,329 個'
+    keyword: 'PATCHTUE'
+    date: 2026-12-09
+    cve_ids:
+    - CVE-2026-145693
+    - CVE-2026-135312
+    - CVE-2026-20961
+    - CVE-2026-139934
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'The Hacker News、SecurityWeek 轉述'
+    exploited: none_seen
+    exploited_detail: '這一批新修的漏洞修補當時沒有已知的攻擊；Exchange 的 CVE-2026-145693 之前就在 CISA KEV 裡。'
+    patch: released
+    patch_detail: '12 月的例行更新；Exchange 的 CVE-2026-145693 仍只有緩解措施。'
+    related: false
+    caveat: '只讀了兩篇報導，Microsoft 的更新指南沒有打開；9.8 是 CVE-2026-139934 的分數，11 月中已修補。'
+  - short: 'Cisco 郵件閘道 root'
+    keyword: 'CISCOESA'
+    date: 2026-12-09
+    cve_ids:
+    - CVE-2026-131530
+    cvss:
+    - score: 6.5
+      version: null
+      source: 'Cisco 安全公告'
+    exploited: confirmed
+    exploited_detail: 'Cisco PSIRT 表示已知 2026 年 12 月有實際的攻擊；CISA KEV 到期日 2026-12-12。'
+    patch: released
+    patch_detail: 'Anti-Spam 引擎 3.13.3-118 或之後的版本；沒有替代的緩解方法。'
+    kev:
+    - cve_id: CVE-2026-131530
+      product: 'Cisco Secure Email Gateway'
+      due: 2026-12-12
+    related: false
+    caveat: 'CVSS 基本分數 6.5，但 Cisco 把安全影響等級定為 Critical，看分數會低估。'
+  - short: 'F5 BIG-IP APM'
+    keyword: 'F5APM'
+    date: 2026-12-09
+    cve_ids:
+    - CVE-2026-145717
+    - CVE-2026-144435
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '列入 CISA KEV，到期日 2026-12-12；CVE-2026-144435 的到期日是 2026-12-23。'
+    patch: unknown
+    patch_detail: 'CISA 寫依原廠指示套用緩解措施；修正版本要看 F5 的公告，沒有讀到。'
+    kev:
+    - cve_id: CVE-2026-145717
+      product: 'F5 BIG-IP APM'
+      due: 2026-12-12
+    - cve_id: CVE-2026-144435
+      product: 'F5 AI Guardrails and Red Team'
+      due: 2026-12-23
+    related: false
+    caveat: '只有 CISA KEV 清單的描述，F5 的公告讀不到內文；版本與 CVSS 分數無法確認。'
+  - short: 'Ivanti ITSM CVSS 10'
+    keyword: 'IVANTI'
+    date: 2026-12-09
+    cve_ids:
+    - CVE-2026-126124
+    - CVE-2026-12744
+    - CVE-2026-12745
+    cvss:
+    - score: 10.0
+      version: null
+      source: 'SecurityWeek 轉述'
+    exploited: unknown
+    exploited_detail: '誘捕系統看到一次疑似的嘗試利用，分不出是不是打這個漏洞；Ivanti 說沒有被利用的證據。不在 CISA KEV。'
+    patch: released
+    patch_detail: 'ITSM 2026.3.1.3；地端的 2025.3、2025.4、2026.1、2026.2 另有 2026 年 11 月的安全更新。'
+    related: false
+    caveat: '只讀了 SecurityWeek 的報導，Ivanti 的公告沒有打開；報導沒有寫 CVSS 的版本。'
+  taiwan:
+  - short: 'HiCOS 指令注入漏洞'
+    keyword: 'HICOS'
+    kind: 漏洞
+    date: 2026-12-09
+    figures:
+    - label: 'CVSS 3.1'
+      value: '8.8'
+    - label: '修正版'
+      value: '3.2.9'
+    caveat: '3.2.5 之前的版本是否受影響，公告沒有寫；公告沒有提到是否已有實際攻擊。'
+  - short: 'CI-T10 會議攝影機'
+    keyword: 'TVN'
+    kind: 漏洞
+    date: 2026-12-09
+    figures:
+    - label: 'CVSS 3.1'
+      value: '9.8'
+    caveat: '解決方法不是更新韌體，而是手動開啟 ONVIF 的身分驗證；公告沒有提到是否已有實際攻擊。'
+  ai:
+  - short: 'Claude 禁研究破密'
+    keyword: 'CLAUDE'
+    date: 2026-12-09
+    caveat: '只讀了 iThome 的報導，Anthropic 的政策原文沒有打開。'
+  - short: '微軟 AI 安全白皮書'
+    keyword: 'MSAI'
+    date: 2026-12-09
+    figures:
+    - label: '建議'
+      value: '五項'
+    caveat: '是美國的政策倡議，還不是法律；只讀了 iThome 的報導。'
+  - short: 'Gemini minis 子代理'
+    keyword: 'MINIS'
+    date: 2026-12-09
+    caveat: '報導沒有寫價格與上線日期；只讀了 TechCrunch 的報導。'
+  - short: 'Gemini 4 Argon 終止'
+    keyword: 'ARGON'
+    date: 2026-12-09
+    figures:
+    - label: '終止日'
+      value: '12 月 15 日'
+    caveat: '只讀了 iThome 的報導，Google 的公告沒有打開。'
+  - short: 'Eclipse AI Registry'
+    keyword: 'REGISTRY'
+    date: 2026-12-09
+    figures:
+    - label: '收錄元件'
+      value: '超過 1,500 個'
+    caveat: '目前是測試版；Eclipse 基金會不統一判定元件是否安全。'
+  ai_summary: 'Claude 禁研究破密、微軟 AI 白皮書、Gemini minis'

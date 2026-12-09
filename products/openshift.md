@@ -3,20 +3,25 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-09
+- 最後檢查：2026-12-10
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.3，RHSA-2026:102895；文件 release notes 仍列到 5.0.1） | 2026-11-30 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:109838（清單最上面，4.19 的 numaresources-must-gather 映像，不是 z-stream）；OpenShift Container Platform 最新的 z-stream errata 仍是 RHSA-2026:103509（4.18.61）、RHSA-2026:103812（4.16.76）、RHSA-2026:104058（4.14.79）、RHSA-2026:103514（4.12.104）；另有 RHSA-2026:104055（MicroShift 4.21.44） | 2026-12-07 | 讀得到 |
+| [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.4，RHSA-2026:108005；文件 release notes 仍列到 5.0.1） | 2026-12-08 | 已轉址 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:111510（清單最上面，2026-12-09，4.21 的 CNF IBU extras，不是 z-stream）；OpenShift Container Platform 最新的 z-stream errata 是 2026-12-08 的 RHSA-2026:108005（5.0.4）、RHSA-2026:108659（4.22.25）、RHSA-2026:108660（4.21.45）、RHSA-2026:108661（4.20.49）、RHSA-2026:108662（4.19.58）、RHSA-2026:110671（4.18.62）、RHSA-2026:110673（4.16.77）、RHSA-2026:110672（4.14.80）、RHSA-2026:110674（4.12.105） | 2026-12-09 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-021 | 2026-11-20 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-10
+
+- 安全公告：2026-12-08 發布九張安全更新 errata，Red Hat 嚴重度都是 Important：RHSA-2026:108005（5.0.4）、RHSA-2026:108659（4.22.25）、RHSA-2026:108660（4.21.45）、RHSA-2026:108661（4.20.49）、RHSA-2026:108662（4.19.58）、RHSA-2026:110671（4.18.62）、RHSA-2026:110673（4.16.77）、RHSA-2026:110672（4.14.80）、RHSA-2026:110674（4.12.105）。九張都有 CVE-2026-126533（CVSS 9.9，CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H；k8s.io/client-go 的 metadata client 沒有檢查路徑片段，惡意的 owner reference 可讓 kube-controller-manager 的垃圾回收器把高權限 service account token 送到攻擊者的端點；緩解：限制 kube-controller-manager 對外連線只到 API server）、CVE-2026-141373（CVSS 9.9，同一根因，在 OLM 的 catalog-operator；緩解：限制 openshift-operator-lifecycle-manager namespace 對外連線只到 API server）、CVE-2026-124275（CVSS 7.6，kube-apiserver 的 JSONPath 競爭條件，需要能建立或修改 CRD，除了更新沒有緩解方法）。5.0.4 另列 CVE-2026-133354（CVSS 9.9，OLMv0 角色聚合讓 namespace edit 或 admin 的租戶取得 operator 自訂資源的聚合權限，某些情境可提升到 cluster-admin；既有叢集要照 remediation guidance 設定 OLMConfig）。CVE-2026-139281 仍沒有 OpenShift 的修補 errata，RHEL 的 errata 仍是 17 張。來源：https://access.redhat.com/errata/RHSA-2026:108005 ；https://access.redhat.com/security/cve/CVE-2026-126533 ；https://access.redhat.com/security/cve/CVE-2026-141373 ；https://access.redhat.com/security/cve/CVE-2026-124275 ；https://access.redhat.com/security/cve/CVE-2026-133354 → [當天產品動態](../daily/2026-12-10/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：九張 errata 讀的是機器可讀版本（CSAF），errata 網頁與 remediation guidance 沒有打開；CVE-2026-133354 在 4.x 是否受影響無法確認；同期另有 21 張工具映像與周邊元件的 errata 沒有逐一打開。
 
 ### 2026-12-09
 
