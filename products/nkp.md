@@ -4,19 +4,24 @@
 
 - 全名：Nutanix Kubernetes Platform
 - 原廠：Nutanix
-- 最後檢查：2026-12-10
-- 當天狀態：無更新
+- 最後檢查：2026-12-11
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [Nutanix Community Product Updates（NKP 各版公告）](https://next.nutanix.com/product-updates) | 新版本 | — | Nutanix Kubernetes Platform (NKP) 2.19 | 2026-10-20 | 讀得到 |
-| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | #0068、#0057（清單日期 #0068 是 2026-12-08、#0057 是 2026-12-07；最新編號是 #0068；清單上這兩筆都沒有列 NKP） | 2026-12-08 | 讀得到 |
+| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | #0062（Critical，Dec 09, 2026，受影響產品寫 All Products，CVE-2026-98432）；清單上最新編號仍是 #0068（2026-12-08） | 2026-12-09 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-11
+
+- 安全公告：Nutanix 安全公告 #0062（Critical，Dec 09, 2026），受影響產品欄寫「All Products」，標題「Investigation and Breakfix Guidance for CVE-2026-98432 “TCP Ghost”」。NKP 版本沒有變，仍是 2.19。來源：https://portal.nutanix.com/page/security/security-advisories/list → [當天產品動態](../daily/2026-12-11/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：公告的 PDF 沒有讀，只讀了清單上的編號、嚴重度、日期、受影響產品與標題；NKP 受影響的版本與處置方式無法確認。
 
 ### 2026-12-04
 

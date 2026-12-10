@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-10
-- 當天狀態：無更新
+- 最後檢查：2026-12-11
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -13,12 +13,17 @@
 | [Red Hat JBoss EAP 8.1 文件首頁（含 Release Notes）](https://docs.redhat.com/en/documentation/red_hat_jboss_enterprise_application_platform/8.1) | 新版本 | — | 8.1 Update 9.1（選單仍有 8.2-Beta，未 GA） | 頁面沒有日期 | 讀得到 |
 | [Release notes for Red Hat JBoss EAP 8.1](https://docs.redhat.com/en/documentation/red_hat_jboss_enterprise_application_platform/8.1/html-single/release_notes_for_red_hat_jboss_enterprise_application_platform_8.1/index) | 新版本 | — | 8.1 Update 9.1（依文件首頁清單；本頁無各次 Update 清單） | 2026-11-11 | 讀得到 |
 | [JBoss EAP 8.1 各次 Update 的 release notes(Red Hat Customer Portal)](https://access.redhat.com/articles/7149700) | 新版本 | — | JBoss Enterprise Application Platform 8.1 Update 9.1 Release Notes | 2026-11-11 | 已轉址到 https://access.redhat.com/kb/7149700，內容需要登入 |
-| [Red Hat Product Errata，以產品 JBoss Enterprise Application Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:110626（另有 RHBA-2026:110625、RHBA-2026:110620） | 2026-12-08 | 讀得到 |
+| [Red Hat Product Errata，以產品 JBoss Enterprise Application Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:112924 | 2026-12-10 | 讀得到 |
 | [JBoss EAP 8 Supported Configurations](https://access.redhat.com/kb/6961381) | 生命週期 | — | Updated on September 23, 2026 at 2:03 PM | 2026-09-23 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-11
+
+- 修補：容器映像 errata RHBA-2026:112924（2026-12-10），EAP 8.1 for RHEL 9 映像的錯誤修正更新。EAP 版本沒有變，仍是 8.1 Update 9.1；文件站版本選單上 8.2 仍標示 beta。來源：https://access.redhat.com/errata/RHBA-2026:112924 → [當天產品動態](../daily/2026-12-11/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：這張 errata 對應哪些修正沒有逐項讀；Customer Portal 的 release notes 文章需要訂閱，沒有讀。
 
 ### 2026-12-09
 

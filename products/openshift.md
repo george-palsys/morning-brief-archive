@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-10
+- 最後檢查：2026-12-11
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,18 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.4，RHSA-2026:108005；文件 release notes 仍列到 5.0.1） | 2026-12-08 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:111510（清單最上面，2026-12-09，4.21 的 CNF IBU extras，不是 z-stream）；OpenShift Container Platform 最新的 z-stream errata 是 2026-12-08 的 RHSA-2026:108005（5.0.4）、RHSA-2026:108659（4.22.25）、RHSA-2026:108660（4.21.45）、RHSA-2026:108661（4.20.49）、RHSA-2026:108662（4.19.58）、RHSA-2026:110671（4.18.62）、RHSA-2026:110673（4.16.77）、RHSA-2026:110672（4.14.80）、RHSA-2026:110674（4.12.105） | 2026-12-09 | 讀得到 |
-| [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-021 | 2026-11-20 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:113076（清單最上面，2026-12-10，4.22 的 openperouter-operator extras，不是 z-stream）；OpenShift Container Platform 最新的 z-stream errata 是 2026-12-10 的 RHSA-2026:106666（4.15.72）、RHSA-2026:106684（4.13.74）；2026-12-08 的是 RHSA-2026:108005（5.0.4）、RHSA-2026:108659（4.22.25）、RHSA-2026:108660（4.21.45）、RHSA-2026:108661（4.20.49）、RHSA-2026:108662（4.19.58）、RHSA-2026:110671（4.18.62）、RHSA-2026:110673（4.16.77）、RHSA-2026:110672（4.14.80）、RHSA-2026:110674（4.12.105） | 2026-12-10 | 讀得到 |
+| [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-022（Updated December 10, 2026） | 2026-12-10 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-11
+
+- 安全公告：Red Hat 安全通報 RHSB-2026-022「OLMv0 role aggregation privilege escalation - Operator Lifecycle Manager Classic (CVE-2026-133354)」（Updated December 10, 2026；漏洞公開日 2026-12-08）。Important，CVSS 9.9（CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H）。受影響：OpenShift Container Platform 5 與 4、ROSA、ARO（HCP 與 Classic），只有 OLMv0。已確認有提權路徑的 operator：Red Hat Advanced Cluster Security (RHACS)、cert-manager Operator for Red Hat OpenShift、OpenShift Virtualization、Cluster Observability Operator、External Secrets Operator、Migration Toolkit for Virtualization、Self Node Remediation Operator。5.0 已在 RHSA-2026:108005（5.0.4）修正；OpenShift 4 標示 Affected，修補還沒出。既有叢集要套用 `OLMConfig`（apiVersion `operators.coreos.com/v1`、名稱 `cluster`、`spec.features.roleAggregation.disable: true`），套用前先檢查 RoleBinding。來源：https://access.redhat.com/security/vulnerabilities/RHSB-2026-022 → [當天產品動態](../daily/2026-12-11/products.md)
+- 安全公告：2026-12-10 發布 4.15.72 與 4.13.74 的安全更新。4.15.72：RHSA-2026:106666（Critical，37 個 CVE；Critical 的原因是 CVE-2026-114406，ca-certificates 不再信任 eMudhra 的一張中繼 CA，CVSS 6.8；另有 CVE-2026-45445 9.1、CVE-2026-99999 8.8、CVE-2026-4892 8.8、CVE-2026-13321 8.6、CVE-2026-94300 8.1、CVE-2026-45447 8.1、CVE-2026-99284 7.8）、RHSA-2026:106665（Important；CVE-2026-39821 8.2、CVE-2026-33814 7.5、CVE-2026-35469 6.5）、RHSA-2026:106668（Important）、RHBA-2026:106670。4.13.74：RHSA-2026:106684（Important，20 個 CVE；CVE-2026-4892 8.8、CVE-2026-13321 8.6、CVE-2026-94300 8.1、CVE-2026-99284 7.8、CVE-2026-97417 7.5、CVE-2026-97313 7.5、CVE-2026-96888 7.5）、RHSA-2026:106685、RHBA-2026:106687。來源：https://access.redhat.com/errata/RHSA-2026:106666 ；https://access.redhat.com/errata/RHSA-2026:106684 → [當天產品動態](../daily/2026-12-11/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：RHSA-2026:106668 與 RHSA-2026:106685 的機器可讀版本回 404，內容沒有讀到；OpenShift 4 的 CVE-2026-133354 修補何時發布，RHSB-2026-022 沒有寫日期。
 
 ### 2026-12-10
 

@@ -1,0 +1,404 @@
+title: 晨報 2026-12-11
+date: '2026-12-11'
+weekday: 星期五
+type: morning-brief
+collected_at: '2026-12-11T02:10:00+08:00'
+cve_ids:
+- CVE-2026-133354
+- CVE-2026-114406
+- CVE-2026-45445
+- CVE-2026-99999
+- CVE-2026-4892
+- CVE-2026-13321
+- CVE-2026-94300
+- CVE-2026-45447
+- CVE-2026-99284
+- CVE-2026-39821
+- CVE-2026-33814
+- CVE-2026-35469
+- CVE-2026-97417
+- CVE-2026-97313
+- CVE-2026-96888
+- CVE-2025-56005
+- CVE-2025-68121
+- CVE-2026-33937
+- CVE-2026-22732
+- CVE-2026-32635
+- CVE-2026-23949
+- CVE-2026-24842
+- CVE-2026-98432
+- CVE-2026-109113
+- CVE-2026-137111
+- CVE-2026-137112
+- CVE-2026-1006
+- CVE-2026-13349
+- CVE-2026-100167
+- CVE-2026-144707
+- CVE-2026-92884
+- CVE-2026-137740
+- CVE-2026-141365
+- CVE-2026-145260
+- CVE-2026-141181
+- CVE-2026-77299
+- CVE-2026-78659
+- CVE-2026-147577
+- CVE-2026-136858
+- CVE-2026-0342
+- CVE-2026-52910
+- CVE-2026-23871
+- CVE-2026-137827
+- CVE-2026-130807
+- CVE-2026-119618
+- CVE-2026-143204
+- CVE-2026-143466
+- CVE-2026-143532
+- CVE-2026-149137
+- CVE-2026-142383
+- CVE-2026-149138
+- CVE-2026-142748
+- CVE-2026-149363
+- CVE-2026-149364
+- CVE-2026-145693
+products:
+- OpenShift
+- Concert
+- NKP
+- JBoss EAP
+- CI/CD
+- JBCS httpd
+tags:
+- OpenShift
+- RHSB-2026-022
+- CVE-2026-133354
+- OLM
+- OLMConfig
+- Concert
+- CVE-2025-56005
+- NKP
+- Nutanix
+- TCP Ghost
+- JBoss EAP
+- GitLab
+- GitHub Actions
+- Argo CD
+- Flux
+- Helm
+- Sonatype Nexus Repository
+- OpenShift GitOps
+- Apache HTTP Server
+- mod_http2
+- CVE-2026-137827
+- JBCS httpd
+- Linux kernel
+- Use-After-Rebirth
+- Fortinet
+- FortiManager
+- CVE-2026-147577
+- NemesIIS
+- CVE-2026-142748
+- CISA KEV
+- Linkerd
+- Cloudflare
+- Lightwell
+- TWCERT/CC
+- 資安院
+- 特權帳號管理
+- Microsoft Exchange Server
+- OpenAI
+- OpenRouter
+- Gemini
+- SynthID
+- Meta
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- Concert
+- NKP
+- JBoss EAP
+- CI/CD
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- GitLab
+- GitHub Actions
+- Argo CD
+- OpenShift GitOps
+- Flux
+- Sonatype Nexus Repository
+attention:
+  section: products
+  title: 'OpenShift 4 的 CVSS 9.9 還沒修補'
+  summary: 'Red Hat 的 RHSB-2026-022 確認 CVE-2026-133354（CVSS 9.9）也影響 OpenShift 4，4.x 的修補還沒出；有 namespace edit 或 admin 權限的租戶可能提升到 cluster-admin；5.0.4 的既有叢集還要另外套 OLMConfig。'
+  facts:
+  - label: 通報更新日
+    value: '2026-12-10'
+    source: https://access.redhat.com/security/vulnerabilities/RHSB-2026-022
+  - label: CVE-2026-133354 的 CVSS
+    value: '9.9'
+    source: https://access.redhat.com/security/vulnerabilities/RHSB-2026-022
+  - label: OpenShift 4 的修補
+    value: '還沒有 errata'
+    source: https://access.redhat.com/security/vulnerabilities/RHSB-2026-022
+  - label: 已確認有提權路徑的 operator
+    value: '7 個'
+    source: https://access.redhat.com/security/vulnerabilities/RHSB-2026-022
+display:
+  products:
+  - short: 'OpenShift 4 也中 9.9'
+    keyword: 'RHSB022'
+    date: 2026-12-10
+    figures:
+    - label: 'CVSS'
+      value: '9.9'
+    - label: '受影響 operator'
+      value: '7 個'
+    caveat: 'OpenShift 4 的修補還沒出；RHSA-2026:106668 與 RHSA-2026:106685 的機器可讀版本回 404，只從 errata 清單確認。'
+  - short: 'Concert 兩張安全公告'
+    keyword: 'CONCERT'
+    date: 2026-12-10
+    figures:
+    - label: 'CVE'
+      value: '85 個'
+    - label: 'CVSS'
+      value: '9.8'
+    caveat: '3.1.0.4 的 release notes 還沒出現在文件站；85 個 CVE 沒有逐一查。'
+  - short: 'NKP 公告 #0062'
+    keyword: 'NKP0062'
+    date: 2026-12-09
+    caveat: '只讀到清單上的標題，公告的 PDF 沒有讀；NKP 實際受不受影響還不知道。'
+  - short: 'EAP 8.1 映像更新'
+    keyword: 'EAPIMG'
+    date: 2026-12-10
+    caveat: 'EAP 版本沒有變；這張 errata 對應哪些修正沒有逐項讀。'
+  - short: 'GitLab 30 項安全修正'
+    keyword: 'GITLAB'
+    date: 2026-12-09
+    figures:
+    - label: '安全修正'
+      value: '30 項'
+    - label: '最高 CVSS'
+      value: '8.5'
+    caveat: '30 項沒有逐項寫出，只寫有記到 CVE 編號與 CVSS 的。'
+  - short: 'runner v2.339.0'
+    keyword: 'RUNNER'
+    date: 2026-12-10
+    caveat: '只和自架 runner 的客戶有關；release notes 沒有寫安全修正。'
+  - short: 'Argo CD 升 Helm 4.3.3'
+    keyword: 'ARGOCD'
+    date: 2026-12-10
+    caveat: 'values.schema.json 用外部 $ref 的 chart 升級後會同步失敗；v3.5.12 與 v3.4.18 只確認版本號與日期。'
+  - short: 'Flux v2.10.2'
+    keyword: 'FLUX'
+    date: 2026-12-10
+    figures:
+    - label: '安全公告'
+      value: '三個'
+    caveat: 'Helm $ref 的行為改變是從 Argo CD 的說明推過來的提醒，不是 Flux 原廠的說法。'
+  - short: 'Nexus 3.99.2'
+    keyword: 'NEXUS'
+    date: 2026-12-10
+    figures:
+    - label: '修正'
+      value: '三項'
+    caveat: 'release notes 沒有寫這一版有安全修正。'
+  - short: 'GitOps 三張安全更新'
+    keyword: 'GITOPS'
+    date: 2026-12-10
+    figures:
+    - label: 'CVSS'
+      value: '7.5'
+    caveat: '有沒有帶到上游 Argo CD 的 Helm $ref 行為改變，errata 沒有寫，無法確認。'
+  knowledge:
+  - short: 'Linkerd 分層 anchor'
+    keyword: 'LINKERD'
+    date: 2026-12-10
+    caveat: '後半段的實作指令沒有讀完；和我們的產品線沒有直接關係。'
+  - short: 'Cloudflare 擋雲端 API'
+    keyword: 'CWS'
+    date: 2026-12-10
+    caveat: '還是 beta；政策的寫法與定價沒有讀。'
+  - short: 'security-audit skill'
+    keyword: 'AUDIT'
+    date: 2026-12-09
+    caveat: '新版的功能清單與使用方式只讀了開頭。'
+  - short: 'Lightwell 補千個漏洞'
+    keyword: 'LIGHTWEL'
+    date: 2026-12-10
+    figures:
+    - label: '漏洞'
+      value: '1,000 多個'
+    caveat: '是 Red Hat 部落格的文章；Lightwell 的產品細節與授權方式沒有讀。'
+  cve:
+  - short: 'Apache mod_http2'
+    keyword: 'MODHTTP2'
+    date: 2026-12-10
+    cve_ids:
+    - CVE-2026-137827
+    - CVE-2026-130807
+    cvss:
+    - score: 9.8
+      version: '3.1'
+      source: 'Red Hat CVE 頁面'
+    exploited: none_seen
+    exploited_detail: '報導寫目前沒有已知的攻擊程式或實際攻擊。'
+    patch: released
+    patch_detail: '上游 2.4.72 已修；Red Hat 的 RHEL 與 JBCS httpd 還沒有修補的 errata。'
+    related: true
+    caveat: '要同時啟用 HTTP/2 與會觸發反向 DNS 查詢的設定才會中；Apache 的官方公告頁沒有打開；IBM HTTP Server 有沒有受影響今天沒有查。'
+  - short: 'Linux TCP/IP 提權'
+    keyword: 'UAR'
+    date: 2026-12-10
+    cve_ids:
+    - CVE-2026-143204
+    - CVE-2026-143466
+    cvss:
+    - score: 7.8
+      version: '3.1'
+      source: 'Red Hat CVE 頁面'
+    exploited: none_seen
+    exploited_detail: '報導寫沒有已知的實際攻擊，但攻擊程式已公開。'
+    patch: released
+    patch_detail: '上游與 Debian 已修；Red Hat 的 RHEL 與 OpenShift 還沒有修補的 errata。'
+    related: true
+    caveat: '容器逃逸是研究人員宣稱，還沒有被獨立驗證；Red Hat 的嚴重度欄位與說明文字不一致。'
+  - short: 'FortiManager 遠端執行'
+    keyword: 'FORTIMGR'
+    date: 2026-12-10
+    cve_ids:
+    - CVE-2026-147577
+    - CVE-2026-149137
+    - CVE-2026-142383
+    - CVE-2026-149138
+    cvss:
+    - score: 9.6
+      version: null
+      source: 'SecurityWeek 轉述'
+    exploited: confirmed
+    exploited_detail: '已在實際攻擊中被用在 FortiManager 上；CISA KEV 到期日 2026-12-13。'
+    patch: released
+    patch_detail: 'FortiManager 與 FortiAnalyzer 8.0.3 與 7.6.9。'
+    kev:
+    - cve_id: CVE-2026-147577
+      product: 'Fortinet FortiAnalyzer and FortiManager'
+      due: 2026-12-13
+    related: false
+    caveat: '只讀了 SecurityWeek 的報導與 CISA KEV 清單，Fortinet 的公告 FG-IR-26-290 沒有打開；報導沒有寫 CVSS 的版本。'
+  - short: 'NemesIIS 攻擊量大增'
+    keyword: 'NEMESIIS'
+    date: 2026-12-10
+    cve_ids:
+    - CVE-2026-142748
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'The Hacker News 轉述'
+    exploited: confirmed
+    exploited_detail: 'Previdian 看到 12,390 次以上的嘗試利用，來自 773 個 IP；已有確認被入侵的案例；CISA KEV 到期日 2026-12-12。'
+    patch: released
+    patch_detail: 'Microsoft 2026 年 12 月的例行更新；Windows Server 2012 與 2012 R2 沒有修補。'
+    kev:
+    - cve_id: CVE-2026-142748
+      product: 'Microsoft .NET Framework'
+      due: 2026-12-12
+    related: false
+    caveat: '只裝修補不夠，machine key 要更換；各家資安公司的原始報告沒有打開。'
+  - short: 'Linux BPF 列入 KEV'
+    keyword: 'BPF'
+    date: 2026-12-10
+    cve_ids:
+    - CVE-2026-52910
+    cvss:
+    - score: 7.8
+      version: null
+      source: 'SecurityWeek 轉述'
+    exploited: confirmed
+    exploited_detail: '10 月有人在 LLM 輔助的攻擊裡嘗試利用，看起來沒有成功；CISA KEV 到期日 2026-12-12。'
+    patch: released
+    patch_detail: '上游已修正；Red Hat 與 SUSE 的狀態今天沒有查。'
+    kev:
+    - cve_id: CVE-2026-52910
+      product: 'Linux Kernel'
+      due: 2026-12-12
+    related: false
+    caveat: '報導沒有列出受影響的 kernel 版本範圍；NVD 與 CrowdStrike 的報告沒有打開。'
+  taiwan:
+  - short: '資安院 NemesIIS 呼籲'
+    keyword: 'NEMESIIS'
+    kind: 漏洞
+    date: 2026-12-10
+    figures:
+    - label: 'CVSS 3.1'
+      value: '9.8'
+    caveat: 'Windows Server 2012 與 2012 R2 沒有修補；iThome 那一篇只讀了標題與摘要。'
+  - short: '中菲特權帳號系統漏洞'
+    keyword: 'TVN'
+    kind: 漏洞
+    date: 2026-12-10
+    figures:
+    - label: 'CVSS 3.1'
+      value: '8.8'
+    - label: '修正版'
+      value: '5.0.0.0'
+    caveat: '公告沒有提到是否已有實際攻擊。'
+  - short: '衛福部醫療資安布局'
+    keyword: 'MOHW'
+    kind: 政策
+    date: 2026-12-10
+    figures:
+    - label: 'BCP 假設'
+      value: '中斷四週'
+    caveat: '目前沒有列入醫院評鑑的強制項目；衛福部的原始文件沒有找。'
+  - short: '台灣 559 台 Exchange'
+    keyword: 'EXCHANGE'
+    kind: 漏洞
+    date: 2026-12-10
+    figures:
+    - label: '全球'
+      value: '34,836 台'
+    - label: '台灣'
+      value: '559 台'
+    caveat: 'Microsoft 還沒有修補，只有緩解措施；Shadowserver 的原始資料沒有打開。'
+  - short: '技鋼 AI 算力中心'
+    keyword: 'GAIFA'
+    kind: 新功能
+    date: 2026-12-10
+    figures:
+    - label: 'GPU'
+      value: '144 顆'
+    caveat: '報導沒有寫支援哪些平台；只讀了 iThome 的報導。'
+  ai:
+  - short: 'ChatGPT 用電用水'
+    keyword: 'ENERGY'
+    date: 2026-12-09
+    figures:
+    - label: '平均'
+      value: '2.9 Wh'
+    - label: '中位數'
+      value: '0.33 Wh'
+    caveat: '是廠商自己的數字，不含訓練，也不含 API；研究的完整方法沒有讀。'
+  - short: 'OpenRouter 年度報告'
+    keyword: 'OPENRTR'
+    date: 2026-12-10
+    figures:
+    - label: 'agent 占 token'
+      value: '79%'
+    - label: '價格'
+      value: '降 84%'
+    caveat: '是 OpenRouter 一個平台的數字；報告原文沒有打開。'
+  - short: 'AI Ultra 接第三方 agent'
+    keyword: 'ULTRA'
+    date: 2026-12-09
+    figures:
+    - label: 'agent'
+      value: '七個'
+    caveat: '試行到 2027-01-09；額度另外計算。'
+  - short: 'SynthID Detector 更新'
+    keyword: 'SYNTHID'
+    date: 2026-12-10
+    caveat: '只能驗出有加浮水印或內容憑證的圖片。'
+  - short: 'Meta Muse AI 臺灣上線'
+    keyword: 'MUSE'
+    date: 2026-12-10
+    caveat: '只讀了 iThome 的報導，Meta 的官方公告沒有打開。'
+  ai_summary: 'ChatGPT 用電用水、OpenRouter 年度報告、Muse AI 臺灣上線'
