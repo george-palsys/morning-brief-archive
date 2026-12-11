@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-11
-- 當天狀態：有更新
+- 最後檢查：2026-12-12
+- 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
 
@@ -32,16 +32,16 @@
 ## 各工具當天狀態
 
 - Jenkins：無更新
-- GitLab：有更新
-- GitHub Actions：有更新
+- GitLab：無更新
+- GitHub Actions：無更新
 - Azure DevOps：無更新
 - Tekton：無更新
 - OpenShift Pipelines：無更新
-- Argo CD：有更新
-- OpenShift GitOps：有更新
-- Flux：有更新
+- Argo CD：無更新
+- OpenShift GitOps：無更新
+- Flux：無更新
 - Harbor：無更新
-- Sonatype Nexus Repository：有更新
+- Sonatype Nexus Repository：無更新
 - JFrog Artifactory：無更新
 
 ## 最近動態

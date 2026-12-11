@@ -1,0 +1,351 @@
+title: 晨報 2026-12-12
+date: '2026-12-12'
+weekday: 星期六
+type: morning-brief
+collected_at: '2026-12-12T02:10:00+08:00'
+cve_ids:
+- CVE-2026-123633
+- CVE-2026-123634
+- CVE-2026-123007
+- CVE-2026-113425
+- CVE-2026-111497
+- CVE-2026-98432
+- CVE-2026-114938
+- CVE-2026-114939
+- CVE-2026-114940
+- CVE-2026-114941
+- CVE-2026-114942
+- CVE-2026-97631
+- CVE-2026-133354
+- CVE-2026-105519
+- CVE-2026-145717
+- CVE-2026-145705
+- CVE-2026-142748
+- CVE-2026-141110
+- CVE-2026-141111
+- CVE-2026-141112
+- CVE-2026-141113
+- CVE-2026-141122
+- CVE-2026-141123
+- CVE-2026-0342
+- CVE-2026-111182
+- CVE-2026-111186
+- CVE-2026-111189
+- CVE-2026-120505
+- CVE-2026-120506
+- CVE-2026-140097
+products:
+- Turbonomic
+- NKP
+- JBoss EAP
+- Palsys One
+tags:
+- Turbonomic
+- NGINX
+- CVE-2026-123633
+- NKP
+- Nutanix
+- CVE-2026-111497
+- TCP Ghost
+- JBoss EAP
+- Palsys One
+- HCL AppScan on Cloud
+- IAST
+- Microsoft IIS
+- CVE-2026-105519
+- IIS2Bleed
+- NemesIIS
+- Citrix NetScaler
+- CVE-2026-141110
+- PAN-OS
+- CVE-2026-0342
+- orjson
+- Vite
+- CVE-2026-140097
+- CISA KEV
+- Cloudflare
+- OpenTelemetry
+- Migration Toolkit for Virtualization
+- Infire
+- TWCERT/CC
+- 康和證券
+- 資安會報
+- 後量子密碼
+- Vapor Panda
+- ARTEX
+- 國科會
+- Anthropic
+- OpenAI
+- GPT-6 Cyber
+- Mozilla
+- MAI Code 2.1
+- Gemini
+- NeptuneMemory
+spec_version: 4
+products_checked: 26
+products_updated:
+- Turbonomic
+- NKP
+- JBoss EAP
+- Palsys One
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: products
+  title: 'Turbonomic 的 NGINX 漏洞要套 8.21.5.1'
+  summary: 'IBM 在 2026-12-10 發布 Turbonomic 的安全公告：NGINX 四個 CVE（CVSS 都是 8.1）影響 On-Prem 8.0.0 到 8.21.5，所有現有安裝都在範圍內；要先升到 8.21.5 再套 8.21.5.1 修補，離線環境用 8.21.5.1 的 ISO 更新。'
+  facts:
+  - label: 公告日
+    value: '2026-12-10'
+    source: https://www.ibm.com/support/pages/node/7300048
+  - label: 四個 CVE 的 CVSS
+    value: '8.1'
+    source: https://www.ibm.com/support/pages/node/7300048
+  - label: 受影響版本
+    value: 'On-Prem 8.0.0 到 8.21.5'
+    source: https://www.ibm.com/support/pages/node/7300048
+  - label: 修正
+    value: '8.21.5.1 修補'
+    source: https://www.ibm.com/support/pages/node/7300048
+display:
+  products:
+  - short: 'Turbonomic NGINX 修補'
+    keyword: 'TURBO'
+    date: 2026-12-10
+    figures:
+    - label: 'CVSS'
+      value: '8.1'
+    - label: '修補'
+      value: '8.21.5.1'
+    caveat: '要先升到 8.21.5 才能套 8.21.5.1；離線更新的步驟今天沒有實際執行。'
+  - short: 'NKP 公告 #0061、#0062'
+    keyword: 'NKP0061'
+    date: 2026-12-11
+    figures:
+    - label: '#0061 CVSS 4.0'
+      value: '9.2'
+    - label: '#0062 CVSS 3.1'
+      value: '9.8'
+    caveat: 'PDF 轉文字後表格欄位有錯位，NKP 那一列以原 PDF 為準；#0062 的修正版還沒公布。'
+  - short: 'EAP 映像帶進 openssl'
+    keyword: 'EAPIMG'
+    date: 2026-12-11
+    figures:
+    - label: 'errata'
+      value: '三張'
+    caveat: 'EAP 版本沒有變；RHSA-2026:111466 修了哪些 CVE 沒有打開看；8.2 有沒有正式 GA 無法確認。'
+  - short: 'ASoC IAST agent 更新'
+    keyword: 'ASOC'
+    date: 2026-12-10
+    figures:
+    - label: 'agent'
+      value: '四個'
+    caveat: 'Java 與 .NET agent 修了哪些漏洞，頁面沒有寫。'
+  knowledge:
+  - short: 'Cloudflare 重發憑證'
+    keyword: 'P384'
+    date: 2026-12-11
+    figures:
+    - label: '代管憑證重發'
+      value: '2027-01-15'
+    - label: '自備憑證期限'
+      value: '2027-02-23'
+    caveat: 'P-384 不是後量子，只是過渡；文章後半段沒有讀完，openssl 指令今天沒有實際執行。'
+  - short: 'OTel 追蹤 agent 流程'
+    keyword: 'OTEL'
+    date: 2026-12-11
+    caveat: '屬性名稱是作者自訂的，不是正式的語意慣例；文章後半段沒有讀完，範例沒有實際執行。'
+  - short: 'MTV 5 支援 Hyper-V'
+    keyword: 'MTV5'
+    date: 2026-12-11
+    caveat: 'Hyper-V 只支援冷遷移；MTV 5 的 release notes 與支援的 OpenShift 版本沒有查。'
+  - short: 'Cloudflare 開源 Infire'
+    keyword: 'INFIRE'
+    date: 2026-12-11
+    caveat: '官方定位是參考實作；效能數字沒有讀，授權條款沒有查。'
+  cve:
+  - short: 'IIS 頻外修補'
+    keyword: 'IISOOB'
+    date: 2026-12-11
+    figures:
+    - label: '符合條件的主機'
+      value: '72,000 台'
+    cve_ids:
+    - CVE-2026-105519
+    - CVE-2026-145705
+    - CVE-2026-142748
+    cvss:
+    - score: 8.1
+      version: null
+      source: 'The Hacker News 轉述'
+    - score: 8.1
+      version: '3.1'
+      source: 'TWCERT/CC 公告'
+    exploited: confirmed
+    exploited_detail: '已被利用；CISA KEV 到期日 2026-12-13。'
+    patch: released
+    patch_detail: '12 月 10 日的頻外更新；IIS2Bleed 與 NemesIIS 在 12 月 8 日的例行更新。'
+    kev:
+    - cve_id: CVE-2026-105519
+      product: 'Microsoft Windows'
+      due: 2026-12-13
+    related: false
+    caveat: '要用 ASP.NET 的 Forms authentication 加上設定檔存取限制才會中；Microsoft 的公告沒有打開。'
+  - short: 'NetScaler 六個重大漏洞'
+    keyword: 'NETSCALR'
+    date: 2026-12-11
+    figures:
+    - label: '重大漏洞'
+      value: '六個'
+    cve_ids:
+    - CVE-2026-141110
+    - CVE-2026-141111
+    - CVE-2026-141112
+    - CVE-2026-141113
+    - CVE-2026-141122
+    - CVE-2026-141123
+    cvss:
+    - score: 9.4
+      version: null
+      source: 'The Hacker News 轉述'
+    exploited: none_seen
+    exploited_detail: '報導寫目前沒有已知的攻擊。'
+    patch: released
+    patch_detail: 'NetScaler ADC 與 Gateway 14.1-73.64、13.1-64.43；NetScaler Console 14.1-74.36。'
+    related: false
+    caveat: '只讀了 The Hacker News 的報導，Citrix 的安全公告沒有打開。'
+  - short: 'PAN-OS SAML 漏洞'
+    keyword: 'PANSAML'
+    date: 2026-12-11
+    cve_ids:
+    - CVE-2026-0342
+    cvss:
+    - score: 8.3
+      version: null
+      source: 'SecurityWeek 轉述'
+    exploited: confirmed
+    exploited_detail: '已經看到嘗試利用；CISA KEV 到期日 2026-12-24。'
+    patch: hotfix
+    patch_detail: '12 月 9 日先出一批修補，其餘 hotfix 預定 12 月 16 日。'
+    kev:
+    - cve_id: CVE-2026-0342
+      product: 'Palo Alto Networks PAN-OS'
+      due: 2026-12-24
+    related: false
+    caveat: '要設定 SAML Authentication Profile 才在範圍內；每條線的修正版號報導沒有列，原廠公告沒有打開。'
+  - short: 'orjson 漏洞未修補'
+    keyword: 'ORJSON'
+    date: 2026-12-10
+    figures:
+    - label: '每月下載'
+      value: '2.38 億次'
+    cve_ids:
+    - CVE-2026-111182
+    - CVE-2026-111186
+    - CVE-2026-111189
+    - CVE-2026-120505
+    - CVE-2026-120506
+    cvss: []
+    exploited: unknown
+    exploited_detail: '報導沒有提到實際攻擊。'
+    patch: none
+    patch_detail: '目前沒有修正版；Trail of Bits 建議改用標準函式庫的 json 或 pydantic_core。'
+    related: false
+    caveat: '報導沒有寫 CVSS 分數；CERT/CC 與 Trail of Bits 兩邊的 CVE 紀錄對不起來，原文都沒有打開。'
+  - short: 'Vite 漏洞被利用'
+    keyword: 'VITE'
+    date: 2026-12-11
+    cve_ids:
+    - CVE-2026-140097
+    cvss:
+    - score: 9.1
+      version: null
+      source: 'The Hacker News 轉述'
+    exploited: confirmed
+    exploited_detail: 'Unit 42 觀察到實際的攻擊，目標是暴露在網路上的 Vite 開發伺服器。'
+    patch: released
+    patch_detail: '報導寫 Vite 上個月已經發布修正，沒有寫修正版號。'
+    related: false
+    caveat: '受影響版本與修正版號報導沒有列；Unit 42 的原文與 Vite 的公告沒有打開。'
+  taiwan:
+  - short: 'TWCERT IIS 三漏洞'
+    keyword: 'TWCERT'
+    kind: 漏洞
+    date: 2026-12-11
+    figures:
+    - label: '漏洞'
+      value: '三個'
+    - label: '已被利用'
+      value: '兩個'
+    caveat: '建議措施只讀了第一項；Microsoft 的原始公告沒有打開。'
+  - short: '康和證券系統遭存取'
+    keyword: '6016'
+    kind: 入侵
+    date: 2026-12-11
+    caveat: '攻擊手法與受影響的資料範圍都沒有公布；好樂迪與睿禾金碳兩篇只讀了標題與摘要。'
+  - short: '資安會報：情資與 PQC'
+    keyword: 'NICS'
+    kind: 政策
+    date: 2026-12-11
+    figures:
+    - label: 'AI 檢測工具'
+      value: '4 家'
+    - label: 'PQC 文件'
+      value: '12 月底前'
+    caveat: '報導前半段沒有讀完；行政院、數發部的新聞稿與金管會的建議都沒有打開。'
+  - short: 'Vapor Panda 用 ARTEX'
+    keyword: 'ARTEX'
+    kind: 入侵
+    date: 2026-12-11
+    figures:
+    - label: '受害組織'
+      value: '約 290 個'
+    - label: '國家及地區'
+      value: '近 60 個'
+    caveat: '受害的臺灣組織與入侵手法報導沒有寫；CrowdStrike 的原始報告沒有打開。'
+  - short: '國科會遭駭重建系統'
+    keyword: 'NSTC'
+    kind: 入侵
+    date: 2026-12-11
+    caveat: '攻擊手法與判斷資料未外洩的依據，國科會都還沒有說明。'
+  ai:
+  - short: 'Anthropic 風險報告'
+    keyword: 'MODEL7'
+    date: 2026-12-10
+    figures:
+    - label: '進步速度'
+      value: '2.17 倍'
+    - label: '調派人力'
+      value: '超過 100 名'
+    caveat: '數字是 Anthropic 自己的估計；報告原文沒有打開，只讀了 iThome 的報導。'
+  - short: 'GPT-6 找 Firefox bug'
+    keyword: 'FIREFOX'
+    date: 2026-12-11
+    figures:
+    - label: 'bug'
+      value: '146 個'
+    - label: '高嚴重度'
+      value: '17 個'
+    caveat: '是 OpenAI 的客戶案例頁，數字沒有第三方驗證；案例頁沒有讀完。'
+  - short: 'MAI Code 2.1 評測'
+    keyword: 'MAICODE'
+    date: 2026-12-10
+    figures:
+    - label: '指數'
+      value: '53 分'
+    - label: '任務費用'
+      value: '0.52 美元'
+    caveat: '費用是用前一版的優惠價算的，2027 年 5 月 17 日起加倍；Artificial Analysis 的原始頁面沒有打開。'
+  - short: 'Chrome 自動套用 skill'
+    keyword: 'SKILLS'
+    date: 2026-12-10
+    caveat: '企業版能不能用政策關掉，報導沒有寫；Google 的官方部落格沒有打開。'
+  - short: 'AWS NeptuneMemory 開源'
+    keyword: 'NEPTUNE'
+    date: 2026-12-10
+    figures:
+    - label: 'token'
+      value: '八十分之一'
+    caveat: '要用 AWS 的 Neptune，離線環境用不了；數字是 AWS 自己的測試。'
+  ai_summary: 'Anthropic 研發風險報告、GPT-6 找 Firefox 漏洞、MAI Code 2.1'

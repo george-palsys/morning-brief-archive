@@ -3,19 +3,24 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Palsys（底層為 HCL AppScan 雲端掃描）
-- 最後檢查：2026-12-11
-- 當天狀態：無更新
+- 最後檢查：2026-12-12
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on November 29, 2026 | 2026-11-29 | 讀得到 |
+| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 10, 2026 | 2026-12-10 | 讀得到 |
 | [What's new in HCL AppScan 360°（頁面會提到 AppScan on Cloud 的整合更新）](https://help.hcl-software.com/appscan/360/2.2.0/360_whats_new.html) | 新版本 | — | 2.2.0 | 頁面沒有日期 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-12
+
+- 新版本：HCL AppScan on Cloud「New on December 10, 2026」：IAST PHP agent（1.3.5）在 Ubuntu 上支援 PHP 8.5.x；IAST Node.js agent（1.15.11）可以透過 proxy 連到 AppScan on Cloud（`HTTP_PROXY`、`HTTPS_PROXY`，或 `IAST_PROXY_HOST` 與 `IAST_PROXY_PORT`）；IAST Java agent（1.23.6）與 IAST .NET agent（1.17.6）是安全性更新。來源：https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html → [當天產品動態](../daily/2026-12-12/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：Java 與 .NET agent 修了哪些漏洞，頁面沒有寫；各 agent 自己的 release notes 沒有打開。
 
 ### 2026-11-29
 
