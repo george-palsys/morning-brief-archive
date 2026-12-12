@@ -4,7 +4,7 @@
 
 - 全名：Nutanix Kubernetes Platform
 - 原廠：Nutanix
-- 最後檢查：2026-12-12
+- 最後檢查：2026-12-13
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -12,11 +12,16 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [Nutanix Community Product Updates（NKP 各版公告）](https://next.nutanix.com/product-updates) | 新版本 | — | Nutanix Kubernetes Platform (NKP) 2.19 | 2026-10-20 | 讀得到 |
-| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | #0061（Critical，Dec 11, 2026，Version 1.5，CVE-2026-111497）；同日 #0063（Dec 11, 2026）、#0064（Dec 10, 2026） | 2026-12-11 | 讀得到 |
+| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | #0066（Critical，Dec 12, 2026，Version 1.1，CVE-2026-123007、CVE-2026-123633）；另有 #0069（Dec 11, 2026，新公告，CVE-2026-139281）、#0060（Dec 11, 2026，Version 1.5） | 2026-12-12 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-13
+
+- 安全公告：Nutanix 新發 #0069（Critical，Published December 11, 2026，Version 1.0；CVE-2026-139281 ConntrackFrag6，Linux 核心 Netfilter 的 IPv6 分段重組問題，可繞過有狀態防火牆）。NKP 2.18、2.19 受影響，Workaround 寫「Under investigation, Block IPv6」，修正寫「Fix Version and Release Date Pending」；頁首寫 CVSS 3.1: 9.8，摘要內文寫 9.1。#0066（CVE-2026-123007、CVE-2026-123633）修訂到 Version 1.1：加上 Foundation Central 與 NAI 的修正版，NKP 2.17.x、2.18.x、2.19.x 仍受影響，Workaround 改成「No Workaround Available」。#0060 修訂到 Version 1.5，修訂內容沒有提到 NKP。#0067（High）清單沒有列 NKP。NKP 版本仍是 2.19。來源：https://download.nutanix.com/alerts/Security_Advisory_0069.pdf → [當天產品動態](../daily/2026-12-13/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：PDF 的表格轉成文字後欄位對應有一部分不能確定：#0066 與 #0060 裡 NKP 那一列的修正欄判讀為「Fix Version and Release Date Pending」，依據是修訂紀錄沒有提到 NKP；#0066 的表格另外出現 NKP 2.16.x，是受影響還是 EOM 註記無法確定；#0067 的 PDF 沒有讀。
 
 ### 2026-12-12
 

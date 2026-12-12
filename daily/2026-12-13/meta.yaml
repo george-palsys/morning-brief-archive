@@ -1,0 +1,305 @@
+title: 晨報 2026-12-13
+date: '2026-12-13'
+weekday: 星期日
+type: morning-brief
+collected_at: '2026-12-13T02:10:00+08:00'
+cve_ids:
+- CVE-2026-139281
+- CVE-2026-127925
+- CVE-2026-123146
+- CVE-2026-124957
+- CVE-2026-123633
+- CVE-2026-123634
+- CVE-2026-123007
+- CVE-2026-113425
+- CVE-2026-91403
+- CVE-2026-114820
+- CVE-2026-114406
+- CVE-2026-111943
+- CVE-2026-137827
+- CVE-2026-140097
+- CVE-2026-105519
+- CVE-2026-142748
+- CVE-2024-23497
+products:
+- OpenShift
+- Turbonomic
+- Vault
+- NKP
+tags:
+- OpenShift
+- RHSB-2026-022
+- OLMConfig
+- Turbonomic
+- IBM Concert Optimize
+- NGINX
+- CVE-2026-123633
+- Vault
+- HashiCorp
+- HCSEC-2026-64
+- HCP Terraform
+- NKP
+- Nutanix
+- CVE-2026-139281
+- ConntrackFrag6
+- Apache HTTP Server
+- mod_http2
+- CVE-2026-137827
+- JBCS httpd
+- NemesIIS
+- CVE-2026-142748
+- ARTEX
+- GitHub
+- Nx Console
+- Intel
+- Etherscape
+- SR-IOV
+- CISA KEV
+- Red Hat
+- Ansible Automation Platform
+- Hugging Face
+- 後量子密碼
+- ML-DSA
+- Kueue
+- Karpenter
+- OpenTelemetry
+- Prometheus
+- 奧義智慧
+- XecIR
+- 國科會
+- 算力中心
+- 環境部
+- ETS
+- OpenAI
+- GPT-6.3 Astra
+- Anthropic
+- Encode
+- SB 27
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- Turbonomic
+- Vault
+- NKP
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: products
+  title: 'NKP 新公告 #0069，修正版還沒公布'
+  summary: 'Nutanix 在 December 11, 2026 新發安全公告 #0069（CVE-2026-139281）：Linux 核心的 IPv6 分段重組問題可繞過有狀態防火牆，NKP 2.18、2.19 受影響，修正版還沒公布；可先在外圍防火牆擋外部 IPv6 流量。'
+  facts:
+  - label: 發布日
+    value: 'December 11, 2026'
+    source: https://download.nutanix.com/alerts/Security_Advisory_0069.pdf
+  - label: 受影響
+    value: 'NKP 2.18、NKP 2.19'
+    source: https://download.nutanix.com/alerts/Security_Advisory_0069.pdf
+  - label: 修正
+    value: 'Fix Version and Release Date Pending'
+    source: https://download.nutanix.com/alerts/Security_Advisory_0069.pdf
+  - label: 下次更新
+    value: 'December 17, 2026'
+    source: https://download.nutanix.com/alerts/Security_Advisory_0069.pdf
+display:
+  products:
+  - short: 'RHSB-2026-022 再修訂'
+    keyword: 'RHSB022'
+    date: 2026-12-11
+    figures:
+    - label: '受影響'
+      value: 'OpenShift Container Platform 5 與 4'
+    - label: 'Operator'
+      value: '九個'
+    caveat: '修正版沒有日期；九篇 KCS 文章沒有逐篇打開，緩解設定今天沒有實際套用。'
+  - short: 'Turbonomic 公告修訂'
+    keyword: 'TURBO'
+    date: 2026-12-12
+    figures:
+    - label: 'Concert Optimize'
+      value: '3.0.0 - 3.0.4'
+    - label: '修補'
+      value: '8.21.5.1'
+    caveat: '修正方式與昨天相同；今天沒有實際執行修補。'
+  - short: 'HCSEC-2026-64 更新'
+    keyword: 'HCSEC64'
+    date: 2026-12-11
+    figures:
+    - label: '更新時間'
+      value: 'Dec 11, 2026 18:25 UTC'
+    - label: 'Vault 版本'
+      value: '2.2.2'
+    caveat: '自行安裝的 Vault 寫不受影響；被存取的資料範圍公告沒有說明。'
+  - short: 'NKP 新公告 #0069'
+    keyword: 'NKP0069'
+    date: 2026-12-11
+    figures:
+    - label: '受影響'
+      value: 'NKP 2.18、NKP 2.19'
+    - label: '下次更新'
+      value: 'December 17, 2026'
+    caveat: 'NKP 的修正版都還沒公布；#0069 的 CVSS 頁首寫 9.8、內文寫 9.1；PDF 表格欄位對應有一部分不能確定。'
+  knowledge:
+  - short: 'Red Hat 四層修補流程'
+    keyword: 'REMEDY'
+    date: 2026-12-11
+    figures:
+    - label: '階段'
+      value: '四層'
+    caveat: '原廠的做法介紹，帶有產品推廣；Lightwell 不是我們代理的產品。'
+  - short: 'HF Hub SSH 後量子'
+    keyword: 'PQSSH'
+    date: 2026-12-08
+    figures:
+    - label: '更換時間'
+      value: '2026-12-09 09:00 UTC'
+    - label: '舊用戶端'
+      value: 'OpenSSH 比 10.6 舊'
+    caveat: 'CI 的設定段落與新的 known_hosts 內容沒有讀完。'
+  - short: 'Kueue 等 Karpenter 容量'
+    keyword: 'KUEUE'
+    date: 2026-12-08
+    figures:
+    - label: 'Kueue'
+      value: 'v0.21'
+    - label: 'Karpenter'
+      value: 'v1.14'
+    caveat: 'alpha 功能；今天沒有實際安裝測試。'
+  - short: '遙測資料的零信任'
+    keyword: 'ZTTELEM'
+    date: 2026-12-09
+    figures:
+    - label: '攻擊路徑'
+      value: '三條'
+    caveat: '整理自研討會演講；演講錄影與參考設定沒有打開。'
+  cve:
+  - short: 'mod_http2 後續'
+    keyword: 'MODH2'
+    date: 2026-12-11
+    figures:
+    - label: '2026-12-11 的 errata'
+      value: '十一份'
+    - label: 'JBCS 最新 errata'
+      value: 'RHSA-2026:106969'
+    cve_ids:
+    - CVE-2026-137827
+    cvss:
+    - score: 9.8
+      version: '3.1'
+      source: 'Red Hat'
+    exploited: unknown
+    exploited_detail: 'Red Hat 的頁面沒有寫已經被利用。'
+    patch: pending
+    patch_detail: 'RHEL 8、9、10 已有修補；JBCS httpd 還沒有對應的 errata。'
+    related: true
+    caveat: '要同時啟用 HTTP/2 與反向 DNS 查詢的設定才會中；KCS 7150986 沒有打開。'
+  - short: 'NemesIIS 與 ARTEX'
+    keyword: 'NEMESIIS'
+    date: 2026-12-12
+    figures:
+    - label: '受害伺服器'
+      value: '3,374 台'
+    - label: '再次被打'
+      value: '5 到 15 分鐘內'
+    cve_ids:
+    - CVE-2026-142748
+    - CVE-2026-105519
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '已被大量利用；Huntress 統計 3,374 台伺服器受害。'
+    patch: released
+    patch_detail: '12 月 8 日的 .NET Framework 更新；被偷走 machine key 的伺服器還要更換金鑰。'
+    related: false
+    caveat: '只有媒體報導；Microsoft 的分析原文沒有打開，搜尋 Vault token 有沒有成功 Microsoft 沒有說。'
+  - short: 'GitHub 事件更新'
+    keyword: 'GHINC'
+    date: 2026-12-10
+    figures:
+    - label: '被複製的 repository'
+      value: '約 4,300 個'
+    - label: '偵測時間'
+      value: '約 85 分鐘'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '已發生的入侵事件，起因是惡意的 VS Code 擴充套件。'
+    patch: none
+    patch_detail: '不是產品漏洞，沒有修補；相關憑證已在 5 月輪替。'
+    related: false
+    caveat: '不是產品漏洞；文章後半的改善措施沒有讀完。'
+  - short: 'Intel Etherscape'
+    keyword: 'ETHSCAPE'
+    date: 2026-12-11
+    figures:
+    - label: '後續找到的漏洞'
+      value: '超過 25 個'
+    cve_ids:
+    - CVE-2024-23497
+    cvss: []
+    exploited: none_seen
+    exploited_detail: '研究團隊展示的手法，報導沒有寫有實際的攻擊。'
+    patch: unknown
+    patch_detail: 'CVE-2024-23497 在 2024 年 8 月已修；其餘漏洞的修補狀況報導沒有逐一列出。'
+    related: false
+    caveat: '只有媒體報導；Intel 的安全公告與完整漏洞清單今天沒有找到。'
+  taiwan:
+  - short: '奧義推 AI 鑑識服務'
+    keyword: 'XECIR'
+    kind: 其他
+    date: 2026-12-11
+    figures:
+    - label: '既有 EDR 客戶'
+      value: '約 2 到 3 小時'
+    - label: '事件應變案件'
+      value: '約 20 件增加到 60 件'
+    caveat: '數字是業者自己的說法；奧義智慧的新聞稿沒有打開。'
+  - short: '沙崙算力中心動土'
+    keyword: 'SHALUN'
+    kind: 政策
+    date: 2026-12-11
+    figures:
+    - label: '電力規劃'
+      value: '120MW'
+    - label: '算力目標'
+      value: '480 PFLOPS'
+    caveat: 'GPU 的數量與型號還沒有公布；國科會的新聞稿沒有打開。'
+  - short: '環境部 ETS 試行'
+    keyword: 'ETS'
+    kind: 政策
+    date: 2026-12-12
+    figures:
+    - label: '試行期間'
+      value: '2027 與 2028 兩年'
+    - label: '工廠'
+      value: '約 127 座'
+    caveat: '正式上路的時間還沒有公布；環境部的新聞稿沒有打開。'
+  ai:
+  - short: 'GPT-6.3 Astra 發表'
+    keyword: 'ASTRA63'
+    date: 2026-12-11
+    figures:
+    - label: 'Terminal-Bench 4.1'
+      value: '67.3%'
+    - label: 'API 速度'
+      value: '快了 25%'
+    caveat: '成績是 OpenAI 自己公布的，沒有第三方驗證；system card 沒有打開。'
+  - short: '前員工推加州 SB 27'
+    keyword: 'SB27'
+    date: 2026-12-12
+    figures:
+    - label: '2 月'
+      value: '約佔 1%'
+    - label: '8 月'
+      value: '約佔 26%'
+    caveat: '只有媒體報導；數字是當事人的說法，SB 27 的條文沒有讀。'
+  - short: 'OpenAI 營收放慢'
+    keyword: 'OAIREV'
+    date: 2026-12-12
+    figures:
+    - label: '企業產品'
+      value: '少 42%'
+    - label: '年化營收'
+      value: '$50 billion'
+    caveat: '只有媒體報導，引用 The Wall Street Journal；OpenAI 沒有證實。'
+  ai_summary: 'GPT-6.3 Astra 發表、加州 SB 27、OpenAI 營收放慢'

@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-12
-- 當天狀態：無更新
+- 最後檢查：2026-12-13
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -12,11 +12,16 @@
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.4，RHSA-2026:108005；文件 release notes 仍列到 5.0.1） | 2026-12-08 | 已轉址 |
 | [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:113076（清單最上面，2026-12-10，4.22 的 openperouter-operator extras，不是 z-stream）；OpenShift Container Platform 最新的 z-stream errata 是 2026-12-10 的 RHSA-2026:106666（4.15.72）、RHSA-2026:106684（4.13.74）；2026-12-08 的是 RHSA-2026:108005（5.0.4）、RHSA-2026:108659（4.22.25）、RHSA-2026:108660（4.21.45）、RHSA-2026:108661（4.20.49）、RHSA-2026:108662（4.19.58）、RHSA-2026:110671（4.18.62）、RHSA-2026:110673（4.16.77）、RHSA-2026:110672（4.14.80）、RHSA-2026:110674（4.12.105） | 2026-12-10 | 讀得到 |
-| [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-022（Updated December 10, 2026） | 2026-12-10 | 讀得到 |
+| [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-022（Updated December 11, 2026） | 2026-12-11 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-13
+
+- 安全公告：RHSB-2026-022 修訂（Updated December 11, 2026, 19:04）。直接受影響的是 Red Hat OpenShift Container Platform 5 與 4；代管服務（OpenShift Dedicated、ROSA、ARO）今天的頁面寫不受影響，和 2026-12-11 讀到的不同。新增九個 Operator 的對照表（RHACS 是 CVE-2026-127925、OpenShift Virtualization SSP 是 CVE-2026-123146、Migration Toolkit for Virtualization 是 CVE-2026-124957，另有 Cluster Observability Operator、Self Node Remediation、Fence Agents Remediation、Machine Deletion Remediation、Storage-Based Remediation、Kiali）。緩解是套用 OLMConfig，把 `spec.features.roleAggregation.disable` 設成 `true`；只做更新不會修好既有叢集。頁面沒有 errata 編號，OpenShift 4 的修正日期沒有寫。來源：https://access.redhat.com/security/vulnerabilities/RHSB-2026-022 → [當天產品動態](../daily/2026-12-13/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：九篇 KCS 文章沒有逐篇打開；OLMConfig 緩解今天沒有實際套用；OpenShift 4 與 5 修正版的 errata 編號與日期頁面沒有寫。
 
 ### 2026-12-11
 
