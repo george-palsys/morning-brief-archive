@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-13
-- 當天狀態：無更新
+- 最後檢查：2026-12-14
+- 當天狀態：無法確認
 
 ## 各來源目前看到的最新一筆
 
@@ -27,7 +27,8 @@
 | [goharbor/harbor Releases](https://github.com/goharbor/harbor/releases) | 新版本 | Harbor | v2.15.5（另有 v2.16.0） | 2026-11-12 | 讀得到 |
 | [goharbor/harbor Security Advisories](https://github.com/goharbor/harbor/security/advisories) | 安全公告 | Harbor | GHSA-x955-mxjx-g5cj（依發布日排序的第一筆，2026-10-28；先前記的是 GHSA-w5fq-xrhj-j7g2） | 2026-10-28 | 讀得到 |
 | [Sonatype Nexus Repository Release Notes](https://help.sonatype.com/en/release-notes.html) | 新版本 | Sonatype Nexus Repository | 3.99.2 | 2026-12-10 | 讀得到 |
-| [Artifactory Release Notes](https://docs.jfrog.com/releases/docs/artifactory-release-notes) | 新版本 | JFrog Artifactory | Self-managed 7.173.27（SaaS 7.182.0，頁面沒有讀到日期） | 2026-11-24 | 讀得到 |
+| [JFrog Release Notes（入口頁）](https://docs.jfrog.com/release-info/docs/get-started-with-release-notes) | 新版本 | JFrog Artifactory | Self-managed 7.173.27（2026-12-13 在舊頁面最後一次讀到；2026-12-14 起新的入口頁沒有版本清單，Self-Managed 發行說明要登入） | 2026-11-24 | 頁面沒有可比對的清單 |
+| [JFrog Security Advisories](https://docs.jfrog.com/release-info/docs/jfrog-security-advisories) | 安全公告 | JFrog Artifactory | CVE-2026-82329 | 2026-08-28 | 讀得到 |
 
 ## 各工具當天狀態
 
@@ -42,11 +43,15 @@
 - Flux：無更新
 - Harbor：無更新
 - Sonatype Nexus Repository：無更新
-- JFrog Artifactory：無更新
+- JFrog Artifactory：無法確認（Self-Managed 的發行說明改成要登入才看得到）
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-14
+
+- 無法確認：JFrog Artifactory 的發行說明改版，原本的網址 https://docs.jfrog.com/releases/docs/artifactory-release-notes 轉到新的入口頁 https://docs.jfrog.com/release-info/docs/get-started-with-release-notes ，Self-Managed 的版本資訊搬到要登入的 Authenticated Release Notes，公開頁面看不到版號，沒有嘗試登入；最後一次讀到的是 2026-12-13 的 Self-managed 7.173.27。其餘 11 個工具無更新。新增 JFrog Security Advisories 當安全公告來源，今天第一次讀，最上面一筆是 CVE-2026-82329（28 Aug 2026），只建立基準。 → [當天產品動態](../daily/2026-12-14/products.md)
 
 ### 2026-12-11
 
