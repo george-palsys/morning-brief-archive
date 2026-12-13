@@ -1,0 +1,209 @@
+title: 晨報 2026-12-14
+date: '2026-12-14'
+weekday: 星期一
+type: morning-brief
+collected_at: '2026-12-14T02:10:00+08:00'
+cve_ids:
+- CVE-2026-82329
+- CVE-2026-137827
+- CVE-2026-3854
+- CVE-2026-140097
+- CVE-2026-0342
+products:
+- CI/CD
+tags:
+- JFrog Artifactory
+- CI/CD
+- Ledger
+- Taproot
+- ShadowWraith
+- Storm-2453
+- Secret Blizzard
+- StormBamboo
+- Volexity
+- Sliver
+- 捷克內政部
+- CISA KEV
+- Red Hat AI
+- data registry
+- KWOK
+- Kubernetes
+- Cloudflare Artifacts
+- Durable Objects
+- GitHub
+- bug bounty
+- Tracebit
+- 誘捕
+- 安碁資訊
+- AI Red Teaming
+- Gemini Transcribe
+- GitHub Desktop
+- Copilot
+- Mercor
+spec_version: 4
+products_checked: 26
+products_updated: []
+products_unconfirmed:
+- Software Risk Manager (SRM)
+- CI/CD
+cicd_tools_updated: []
+attention:
+  section: cve
+  title: '釣魚信用了台灣政府的郵件帳號'
+  summary: 'StormBamboo 用尼泊爾與西藏水災當誘餌寄釣魚信；Volexity 說 3 月到 9 月至少五波攻擊用了台灣政府的電子郵件帳號。提醒公部門客戶：政府網域寄來的信也可能是釣魚信。'
+  facts:
+  - label: 報導日期
+    value: 'Dec 13, 2026'
+    source: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+  - label: 攻擊期間
+    value: '3 月 26 日到 9 月 2 日'
+    source: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+  - label: 8 月這一波的收件對象
+    value: '200 多個'
+    source: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+  - label: 攻擊波數
+    value: '至少五波'
+    source: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+display:
+  products: []
+  knowledge:
+  - short: 'Red Hat AI 資料登記'
+    keyword: 'DATAREG'
+    date: 2026-12-11
+    figures:
+    - label: '狀態'
+      value: 'Technical Preview'
+    caveat: 'Technical Preview，不適用正式環境；產品文件沒有打開。'
+  - short: 'KWOK 模擬大型叢集'
+    keyword: 'KWOK'
+    date: 2026-12-10
+    figures:
+    - label: 'Apple 的模擬'
+      value: '5k nodes、50k pods'
+    - label: '記憶體'
+      value: '不到 100 MB'
+    caveat: '使用案例的整理，數字是各家自己的說法；只能測控制平面。'
+  - short: 'Artifacts 4,000 萬 repo'
+    keyword: 'ARTIFACT'
+    date: 2026-12-10
+    figures:
+    - label: 'repository'
+      value: '超過 40 million'
+    - label: '每天新建'
+      value: '超過 500,000 個'
+    caveat: '原廠自己公布的數字，沒有第三方驗證；文章沒有逐段讀完。'
+  - short: 'GitHub 漏洞獎勵回顧'
+    keyword: 'BOUNTY'
+    date: 2026-12-09
+    figures:
+    - label: '2026 年獎金'
+      value: '$967,280'
+    - label: '通報量'
+      value: '增加 119%'
+    caveat: '只讀了主要段落；CVE-2026-3854 的公告沒有打開。'
+  - short: '用小遊戲拖住 AI 攻擊'
+    keyword: 'TRACEBIT'
+    date: 2026-12-12
+    figures:
+    - label: '完成的目標'
+      value: '少了 21%'
+    - label: '完成時間'
+      value: '74.2 分鐘'
+    caveat: '廠商自己的實驗，只讀了媒體報導；Tracebit 的原始文章沒有打開。'
+  cve:
+  - short: 'Ledger 簽章亂數缺陷'
+    keyword: 'LEDGER'
+    date: 2026-12-12
+    figures:
+    - label: 'Galaxy Research'
+      value: '5.67 BTC'
+    - label: '曝光門檻'
+      value: '55 個輸入'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 'Ledger 找到大約 1 BTC 的移轉符合被利用的特徵。'
+    patch: released
+    patch_detail: '升級到 Bitcoin app 2.6.0，再把資產移到新的位址。'
+    related: false
+    caveat: '只有媒體報導，沒有 CVE 編號；Ledger 的技術報告還沒有發表。'
+  - short: 'ShadowWraith 後門'
+    keyword: 'WRAITH'
+    date: 2026-12-12
+    figures:
+    - label: '訊息金鑰'
+      value: '32 位元組 AES'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '已在實際攻擊中使用；受害數量報導沒有寫。'
+    patch: none
+    patch_detail: '不是漏洞，沒有修補可裝；用 Microsoft 公布的偵測名稱比對。'
+    related: false
+    caveat: '只有媒體報導；Microsoft 的分析原文沒有打開。不是漏洞。'
+  - short: 'StormBamboo 釣魚攻擊'
+    keyword: 'BAMBOO'
+    date: 2026-12-13
+    figures:
+    - label: '收件對象'
+      value: '200 多個'
+    - label: '攻擊'
+      value: '至少五波'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '3 月到 9 月至少五波攻擊。'
+    patch: none
+    patch_detail: '不是漏洞，沒有修補可裝；從郵件與端點管制。'
+    related: false
+    caveat: '只有媒體報導；Volexity 原文沒有打開，台灣官方沒有說明。'
+  - short: '捷克內政部斷網'
+    keyword: 'CZECH'
+    date: 2026-12-11
+    figures:
+    - label: '希臘 15 分鐘內'
+      value: '20,000 次'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '攻擊已發生；類型與攻擊者沒有確認。'
+    patch: unknown
+    patch_detail: '不適用；內政部先關閉整個網路，恢復時間報導沒有寫。'
+    related: false
+    caveat: '只有媒體報導；攻擊類型與攻擊者都沒有確認。'
+  taiwan:
+  - short: '安碁推 AI 紅隊評估'
+    keyword: 'ACSI'
+    kind: 新功能
+    date: 2026-12-13
+    figures:
+    - label: '測試項目'
+      value: '20 個'
+    - label: 'AI 應用層'
+      value: '14 項'
+    caveat: '業者的服務消息；安碁資訊的新聞稿沒有打開。'
+  ai:
+  - short: 'Gemini Transcribe 推出'
+    keyword: 'GEMTRANS'
+    date: 2026-12-10
+    figures:
+    - label: '即時轉錄 WER'
+      value: '2.6%'
+    - label: '單次錄音上限'
+      value: '8 小時'
+    caveat: '只讀了 iThome 的報導；Google 的發表文章沒有打開。'
+  - short: 'GitHub Desktop 4.0'
+    keyword: 'GHDESK4'
+    date: 2026-12-11
+    figures:
+    - label: '版本'
+      value: '4.0'
+    caveat: '只讀了 iThome 的報導；GitHub 的發表文章沒有打開。'
+  - short: 'Google 與 Mercor'
+    keyword: 'MERCOR'
+    date: 2026-12-12
+    figures:
+    - label: 'Mercor 的說法'
+      value: 'less than 1%'
+    caveat: '只有媒體報導，Google 沒有證實；Forbes 的原始報導沒有打開。'
+  ai_summary: 'Gemini Transcribe、GitHub Desktop 4.0、Google 與 Mercor'
