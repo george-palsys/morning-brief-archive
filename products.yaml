@@ -525,11 +525,17 @@ products:
         verified_on: 2026-11-19
       - tool: JFrog Artifactory
         type: release
-        title: Artifactory Release Notes
-        url: https://docs.jfrog.com/releases/docs/artifactory-release-notes
+        title: JFrog Release Notes(入口頁;Self-Managed 發行說明要登入)
+        url: https://docs.jfrog.com/release-info/docs/get-started-with-release-notes
+        status: unverified
+        note: 2026-12-14 取代 https://docs.jfrog.com/releases/docs/artifactory-release-notes(當天打開會轉到這個新網址)。JFrog 發行說明改版,新頁面打得開但沒有版號;Self-Managed 的版本資訊、已知問題與終止支援資訊搬到要登入的 Authenticated Release Notes(https://docs.jfrog.com/auth-release-info/docs/getting-started 會轉到 JFrog 登入頁),沒有登入。最後一次讀到的版號是 2026-12-13 的 Self-managed 7.173.27。狀態改成 unverified,因為公開頁面讀不到版本
+      - tool: JFrog Artifactory
+        type: security
+        title: JFrog Security Advisories
+        url: https://docs.jfrog.com/release-info/docs/jfrog-security-advisories
         status: verified
-        verified_on: 2026-11-19
-        note: 2026-11-19 演練時實際開頁確認。舊網址 jfrog.com/help/... 會轉到這裡
+        verified_on: 2026-12-14
+        note: 2026-12-14 實際開頁確認,不用登入。頁面有 JFrog 自己的 CVE 表格,當天最上面一筆是 CVE-2026-82329(28 Aug 2026)
 
   - id: 14
     name: Concert
