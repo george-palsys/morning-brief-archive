@@ -3,20 +3,25 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-14
-- 當天狀態：無更新
+- 最後檢查：2026-12-15
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.4，RHSA-2026:108005；文件 release notes 仍列到 5.0.1） | 2026-12-08 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:113076（清單最上面，2026-12-10，4.22 的 openperouter-operator extras，不是 z-stream）；OpenShift Container Platform 最新的 z-stream errata 是 2026-12-10 的 RHSA-2026:106666（4.15.72）、RHSA-2026:106684（4.13.74）；2026-12-08 的是 RHSA-2026:108005（5.0.4）、RHSA-2026:108659（4.22.25）、RHSA-2026:108660（4.21.45）、RHSA-2026:108661（4.20.49）、RHSA-2026:108662（4.19.58）、RHSA-2026:110671（4.18.62）、RHSA-2026:110673（4.16.77）、RHSA-2026:110672（4.14.80）、RHSA-2026:110674（4.12.105） | 2026-12-10 | 讀得到 |
+| [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.5，RHSA-2026:113676；文件站的 release notes 今天沒有重新讀） | 2026-12-14 | 已轉址 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:113676（5.0.5，2026-12-14）；同一天另有 RHSA-2026:113677（5.0.5 extras）、RHSA-2026:113671（4.22.26）、RHSA-2026:113672（4.22.26 extras）、RHSA-2026:113697（4.21.46 extras）、RHSA-2026:113687（4.20.50）、RHSA-2026:113701（4.19.59）；較舊的 z-stream 是 2026-12-10 的 RHSA-2026:106666（4.15.72）、RHSA-2026:106684（4.13.74），2026-12-08 的 RHSA-2026:110671（4.18.62）、RHSA-2026:110673（4.16.77）、RHSA-2026:110672（4.14.80）、RHSA-2026:110674（4.12.105） | 2026-12-14 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-022（Updated December 11, 2026） | 2026-12-11 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-15
+
+- 新版本與安全公告：Red Hat 在 2026-12-14 發布 RHSA-2026:113676（5.0.5，Important）、RHSA-2026:113677（5.0.5 extras，Moderate）、RHSA-2026:113671（4.22.26，Important）、RHSA-2026:113672（4.22.26 extras，Important）、RHSA-2026:113697（4.21.46 extras，Important）、RHSA-2026:113687（4.20.50，Important）、RHSA-2026:113701（4.19.59，Important）。RHSB-2026-022 的 CVE-2026-133354 出現在 4.22.26、4.20.50、4.19.59 的 CVE 清單裡，5.0.5 的清單裡沒有；RHSB-2026-022 的公告頁仍然沒有列 errata 編號，OLMConfig 的緩解設定仍然要套。來源：https://access.redhat.com/errata/RHSA-2026:113676 → [當天產品動態](../daily/2026-12-15/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：4.21.46 本體的公告今天在清單裡沒有看到；文件站的 release notes 今天沒有重新讀；RHSB-2026-022 公告頁的修訂時間今天沒有讀到。
 
 ### 2026-12-13
 
