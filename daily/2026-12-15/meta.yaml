@@ -1,0 +1,312 @@
+title: 晨報 2026-12-15
+date: '2026-12-15'
+weekday: 星期二
+type: morning-brief
+collected_at: '2026-12-15T02:10:00+08:00'
+cve_ids:
+- CVE-2026-133354
+- CVE-2026-116591
+- CVE-2026-139996
+- CVE-2026-140094
+- CVE-2026-19706
+- CVE-2026-33814
+- CVE-2026-78660
+- CVE-2026-84503
+- CVE-2026-56866
+- CVE-2026-78659
+- CVE-2026-94439
+- CVE-2026-94448
+- CVE-2026-97030
+- CVE-2026-114605
+- CVE-2026-42997
+- CVE-2026-78663
+- CVE-2026-78667
+- CVE-2026-78669
+- CVE-2026-94440
+- CVE-2026-97031
+- CVE-2026-97032
+- CVE-2026-35469
+- CVE-2026-39829
+- CVE-2026-8927
+- CVE-2026-8926
+- CVE-2026-11856
+- CVE-2026-9079
+- CVE-2026-82329
+- CVE-2026-137827
+- CVE-2026-142748
+- CVE-2026-140097
+- CVE-2026-0342
+products:
+- OpenShift
+- CI/CD
+- Palsys One
+tags:
+- OpenShift
+- RHSB-2026-022
+- CVE-2026-133354
+- OLMConfig
+- Tekton
+- libcurl
+- CI/CD
+- JFrog Artifactory
+- Palsys One
+- HCL AppScan on Cloud
+- SAST
+- NemesIIS
+- CVE-2026-142748
+- Artex
+- Microsoft 365
+- SoftSeal
+- zotero-mcp-server
+- MCP
+- Mailbird
+- Akira
+- CISA KEV
+- Red Hat
+- 紅隊演練
+- CNCF
+- prompt injection
+- Cloudflare
+- GitHub Copilot
+- decision models
+- 資安院
+- Claude Code
+- 尖叫測試
+- 健策精密
+- The Gentlemen
+- 盈正
+- 誠研
+- Gogolook
+- Google
+- Gemini Agent
+- Anthropic
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- CI/CD
+- Palsys One
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- Tekton
+attention:
+  section: products
+  title: 'OpenShift 四條版本線出修補版'
+  summary: 'Red Hat 在 2026-12-14 發布 OpenShift 5.0.5、4.22.26、4.20.50、4.19.59 修補版。4.22、4.20、4.19 的清單含 RHSB-2026-022 的 CVE-2026-133354，可排更新；更新後 OLMConfig 緩解仍要套。'
+  facts:
+  - label: 發布日
+    value: '2026-12-14'
+    source: https://access.redhat.com/errata/RHSA-2026:113676
+  - label: 修補版
+    value: '5.0.5、4.22.26、4.20.50、4.19.59'
+    source: https://access.redhat.com/errata/RHSA-2026:113676
+  - label: 含 CVE-2026-133354
+    value: '4.22.26、4.20.50、4.19.59'
+    source: https://access.redhat.com/errata/RHSA-2026:113676
+  - label: 安全公告
+    value: '七份'
+    source: https://access.redhat.com/errata/RHSA-2026:113676
+display:
+  products:
+  - short: 'OpenShift 四個修補版'
+    keyword: 'OCP505'
+    date: 2026-12-14
+    figures:
+    - label: '安全公告'
+      value: '七份'
+    - label: '4.20.50 的 CVE'
+      value: '17 個'
+    caveat: '4.21.46 本體的公告還沒看到；修補版今天沒有實際安裝。'
+  - short: 'Tekton LTS 修補版'
+    keyword: 'TEKTON'
+    date: 2026-12-14
+    figures:
+    - label: '修補版'
+      value: '五個版本'
+    - label: 'libcurl 的 CVE'
+      value: '四個'
+    caveat: 'JFrog Artifactory 仍無法確認；libcurl 的 CVE 沒有逐一查。'
+  - short: 'ASoC AI 分析預設開啟'
+    keyword: 'ASOC'
+    date: 2026-12-14
+    figures:
+    - label: 'Static analysis client'
+      value: '8.0.1768'
+    caveat: '`-aisast` 移除後的行為沒有測；怎麼關掉 AI 分析頁面沒有寫。'
+  knowledge:
+  - short: 'LLM 紅隊與執行期護欄'
+    keyword: 'REDTEAM'
+    date: 2026-12-14
+    figures:
+    - label: '加護欄前'
+      value: '90%'
+    - label: '加一個分類器後'
+      value: '70%'
+    caveat: '只適用文章用的小模型與那組攻擊；後半段沒有讀完。'
+  - short: '提示注入要靠平台邊界擋'
+    keyword: 'BOUNDARY'
+    date: 2026-12-14
+    figures:
+    - label: 'Granite-4.0-1B 照做'
+      value: '12 次裡有 6 次'
+    - label: '往外寄被拒絕'
+      value: '92 次'
+    caveat: '作者自己的參考架構與小模型，任務只有十幾個；沒有逐段讀完。'
+  - short: '自己寫的 DDoS 過濾程式'
+    keyword: 'PFP'
+    date: 2026-12-14
+    figures:
+    - label: '授權'
+      value: 'Apache 2.0'
+    - label: '範例程式'
+      value: '五個'
+    caveat: '原廠介紹自己的服務，只給 Magic Transit 客戶；範例與部署步驟沒有讀完。'
+  - short: 'Copilot 決策模型'
+    keyword: 'DECISION'
+    date: 2026-12-12
+    figures:
+    - label: '一次請求'
+      value: '最多 32 個問題'
+    - label: '狀態'
+      value: '公開預覽'
+    caveat: '公開預覽；價格與用量上限公告沒有寫，功能沒有實際試。'
+  - short: '資安院用 AI 找 API 弱點'
+    keyword: 'NICS'
+    date: 2026-12-14
+    figures:
+    - label: 'AI 實際處理時間'
+      value: '14 分 16 秒'
+    - label: '模型使用費'
+      value: '8.93 美元'
+    caveat: '只讀了 iThome 的報導；數字是資安院單一案例的結果。'
+  cve:
+  - short: 'NemesIIS 打進美國政府'
+    keyword: 'NEMESIIS'
+    date: 2026-12-14
+    figures:
+    - label: '美國政府單位'
+      value: '65 個'
+    - label: '受害伺服器'
+      value: '至少 3,395 台'
+    cve_ids:
+    - CVE-2026-142748
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'SecurityWeek'
+    exploited: confirmed
+    exploited_detail: '已被大量利用；CISA 在 12 月 12 日標成已用於勒索軟體攻擊。'
+    patch: released
+    patch_detail: 'Microsoft 在 12 月 8 日修補；已被入侵的伺服器還要另外清查。'
+    related: false
+    caveat: '只讀了媒體報導，數字是各家資安公司自己的統計。'
+  - short: 'M365 冒名信通過驗證'
+    keyword: 'SOFTSEAL'
+    date: 2026-12-14
+    figures:
+    - label: '被冒用的品牌'
+      value: '超過 100 個'
+    - label: '通報到修正'
+      value: 'November 9, 2026'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '行動從 2026 年 10 月開始，估計寄出數千萬封信。'
+    patch: released
+    patch_detail: 'Microsoft 在 December 6, 2026 在服務端修正。'
+    related: false
+    caveat: '只讀了媒體報導；完整的被冒用品牌名單沒有公布。'
+  - short: 'Zotero MCP 套件被劫持'
+    keyword: 'ZOTERO'
+    date: 2026-12-14
+    figures:
+    - label: '惡意版本'
+      value: '0.18.1'
+    - label: '每週下載'
+      value: '超過 10,000 次'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '惡意的 0.18.1 版已實際發布；受害人數報導沒有寫。'
+    patch: hotfix
+    patch_detail: '惡意版本已被 PyPI 隔離，安全版本是 0.18.0；還沒有修正後的新版本。'
+    related: false
+    caveat: '只讀了媒體報導；攻擊者怎麼拿到權限還不知道。'
+  - short: 'Mailbird 更新被植入'
+    keyword: 'MAILBIRD'
+    date: 2026-12-14
+    figures:
+    - label: '受影響版本'
+      value: '4.38.2'
+    - label: '修正版本'
+      value: '4.39.1'
+    cve_ids: []
+    cvss: []
+    exploited: unknown
+    exploited_detail: '惡意套件已發出；有沒有人實際利用，公司說無法確認。'
+    patch: released
+    patch_detail: '更新到 4.39.1 或之後的版本，會偵測並移除。'
+    related: false
+    caveat: '只讀了報導的前半段；怎麼被動手腳公司沒有說。'
+  - short: 'Akira 基礎設施被查扣'
+    keyword: 'AKIRA'
+    date: 2026-12-14
+    figures:
+    - label: '受害企業'
+      value: '12,000 家'
+    - label: '勒索金額'
+      value: '3.55 億歐元'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 'Akira 是實際在活動的勒索軟體集團，12,000 家企業受害。'
+    patch: unknown
+    patch_detail: '不適用，這是執法行動，不是單一漏洞。'
+    related: false
+    caveat: '只讀了報導的前半段；核心成員有沒有被捕沒有寫。'
+  taiwan:
+  - short: '資安院給資安長三建議'
+    keyword: 'SCREAM'
+    kind: 政策
+    date: 2026-12-14
+    figures:
+    - label: '恢復服務'
+      value: '30 分鐘內'
+    - label: '沒人認領就除役'
+      value: '30 天'
+    caveat: '是建議不是強制規定；資安院的原始公告沒有打開。'
+  - short: '健策重訊遭攻擊'
+    keyword: 'JENTECH'
+    kind: 入侵
+    date: 2026-12-14
+    figures:
+    - label: '重訊日期'
+      value: '12 月 11 日'
+    caveat: '是否有資料外洩公司沒有說明；與 Nvidia 事件的關係只是 Hudson Rock 的推測。'
+  - short: '三家公司資安重訊'
+    keyword: 'MOPS'
+    kind: 入侵
+    date: 2026-12-14
+    figures:
+    - label: '公司'
+      value: '三家'
+    caveat: '入侵方式重訊都沒有寫；重訊原文沒有打開。'
+  ai:
+  - short: 'Google Gemini Agent'
+    keyword: 'GEMINI'
+    date: 2026-12-14
+    figures:
+    - label: 'Gemini Live 語言'
+      value: '超過 70 種語言'
+    caveat: '只讀了媒體報導；台灣不在這一波。'
+  - short: 'Claude 使用者調查'
+    keyword: 'SURVEY'
+    date: 2026-12-13
+    figures:
+    - label: '受訪者'
+      value: '490,074 名'
+    - label: '要更安全的 AI'
+      value: '32%'
+    caveat: '只調查自家平台的使用者，Anthropic 自己說不能代表一般大眾。'
+  ai_summary: 'Gemini Agent、Anthropic 的 Claude 使用者調查'
