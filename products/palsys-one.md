@@ -3,19 +3,24 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Palsys（底層為 HCL AppScan 雲端掃描）
-- 最後檢查：2026-12-14
-- 當天狀態：無更新
+- 最後檢查：2026-12-15
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 10, 2026 | 2026-12-10 | 讀得到 |
+| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 14, 2026 | 2026-12-14 | 讀得到 |
 | [What's new in HCL AppScan 360°（頁面會提到 AppScan on Cloud 的整合更新）](https://help.hcl-software.com/appscan/360/2.2.0/360_whats_new.html) | 新版本 | — | 2.2.0 | 頁面沒有日期 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-15
+
+- 新版本：HCL AppScan on Cloud「New on December 14, 2026」：Static analysis client 更新到 8.0.1768；SAST 掃描的 AI 分析在 AppScan on Cloud 平台上改成預設開啟，`appscan queue_analysis` 的 `-aisast` 旗標不再需要、已經移除；另有規則更新。來源：https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html → [當天產品動態](../daily/2026-12-15/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：新版 client 今天沒有實際安裝，腳本帶 `-aisast` 時會出現什麼錯誤沒有測；AI 分析能不能關掉，頁面這一段沒有寫。
 
 ### 2026-12-12
 
