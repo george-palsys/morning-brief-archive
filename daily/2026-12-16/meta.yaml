@@ -1,0 +1,403 @@
+title: 晨報 2026-12-16
+date: '2026-12-16'
+weekday: 星期三
+type: morning-brief
+collected_at: '2026-12-16T02:10:00+08:00'
+cve_ids:
+- CVE-2026-132825
+- CVE-2026-99362
+- CVE-2026-11622
+- CVE-2026-33278
+- CVE-2026-64531
+- CVE-2026-80778
+- CVE-2026-6554
+- CVE-2026-80842
+- CVE-2022-49022
+- CVE-2026-78667
+- CVE-2026-80951
+- CVE-2026-97031
+- CVE-2026-97687
+- CVE-2026-97689
+- CVE-2026-21441
+- CVE-2026-47766
+- CVE-2026-114613
+- CVE-2026-39834
+- CVE-2026-94440
+- CVE-2026-84503
+- CVE-2026-33814
+- CVE-2026-92877
+- CVE-2026-136658
+- CVE-2026-82596
+- CVE-2026-56851
+- CVE-2026-59171
+- CVE-2026-151084
+- CVE-2026-128241
+- CVE-2026-137992
+- CVE-2026-142748
+- CVE-2026-145705
+- CVE-2026-141110
+- CVE-2026-0342
+- CVE-2026-105519
+- CVE-2026-142119
+- CVE-2026-123903
+products:
+- OpenShift
+- WebSphere Liberty
+- QSE
+- CI/CD
+- Black Duck SCA
+- JBoss EAP
+- Palsys One
+tags:
+- OpenShift
+- CVE-2026-132825
+- CVE-2026-99362
+- WebSphere Liberty
+- CVE-2026-92877
+- CVE-2026-136658
+- QSE
+- CI/CD
+- GitLab
+- CVE-2026-151084
+- ExifTool
+- Argo CD
+- JFrog Artifactory
+- Black Duck SCA
+- JBoss EAP
+- Palsys One
+- HCL AppScan on Cloud
+- IAST
+- Citrix NetScaler
+- CVE-2026-141110
+- NemesIIS
+- CVE-2026-142748
+- CVE-2026-105519
+- CISA KEV
+- VMware vCenter Server
+- ONLYOFFICE
+- DEUTZ SerDia
+- Bex
+- GitHub Actions
+- CNCF
+- SPIFFE
+- Gateway API
+- NGINX
+- FIDO
+- Passkey
+- P-256
+- GitHub
+- pull request artifacts
+- 國科會
+- 勞動部
+- 衛福部
+- 寶齡富錦
+- 惠民實業
+- 宏碁資訊
+- Anthropic
+- OpenAI
+- Meta
+- Skydive
+- Claude
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- WebSphere Liberty
+- QSE
+- CI/CD
+- Black Duck SCA
+- JBoss EAP
+- Palsys One
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- GitLab
+- Argo CD
+attention:
+  section: products
+  title: 'OpenShift 四個版本多了 Critical 公告'
+  summary: 'Red Hat 在 2026-12-15 對 OpenShift 5.0.5、4.22.26、4.21.46、4.19.59 再發布四份 Critical 公告，含 CVE-2026-132825（ruby，9.8）。版本號和昨天一樣，目標不用改，更新順序往前排。'
+  facts:
+  - label: 發布日
+    value: '2026-12-15'
+    source: https://access.redhat.com/errata/RHSA-2026:113695
+  - label: 版本
+    value: '5.0.5、4.22.26、4.21.46、4.19.59'
+    source: https://access.redhat.com/errata/RHSA-2026:113695
+  - label: Critical 公告
+    value: '四份'
+    source: https://access.redhat.com/errata/RHSA-2026:113695
+  - label: ruby 的 CVSS 3.1
+    value: '9.8'
+    source: https://access.redhat.com/errata/RHSA-2026:113695
+display:
+  products:
+  - short: 'OpenShift Critical 公告'
+    keyword: 'OCPCRIT'
+    date: 2026-12-15
+    figures:
+    - label: 'Critical 公告'
+      value: '四份'
+    - label: 'ruby 的 CVSS 3.1'
+      value: '9.8'
+    - label: 'nfsd 的 CVSS'
+      value: '9.4'
+    caveat: '兩個 Critical 的 CVE 在叢集裡能不能被利用，公告沒有寫；修補版沒有實際安裝。'
+  - short: 'Liberty 兩份安全公告'
+    keyword: 'LIBERTY'
+    date: 2026-12-15
+    figures:
+    - label: 'CVE-2026-92877'
+      value: '8.3'
+    - label: 'CVE-2026-136658'
+      value: '7.7'
+    - label: '修正版'
+      value: '27.0.0.1'
+    caveat: '目前只有 interim fix，沒有實際安裝；修正版預計 1Q2027。'
+  - short: 'QSE 安全公告與 2.4.0.0'
+    keyword: 'QSE240'
+    date: 2026-12-15
+    figures:
+    - label: '修正版'
+      value: '2.4.0.0'
+    - label: '頁面上的 CVE'
+      value: '216 個'
+    caveat: '文件站還沒有 2.4.0.0 的說明；CVE 只核對了三個。'
+  - short: 'GitLab Critical 修補版'
+    keyword: 'GITLAB'
+    date: 2026-12-15
+    figures:
+    - label: '修補版'
+      value: '19.6.4、19.5.11、19.4.13'
+    - label: '受影響起點'
+      value: '18.7.0'
+    caveat: '利用條件公告沒有寫細節；JFrog Artifactory 仍無法確認。'
+  - short: 'Black Duck SCA 2026.11.0'
+    keyword: 'BDSCA'
+    date: 2026-12-15
+    figures:
+    - label: '新版本'
+      value: '2026.11.0'
+    - label: '上一次讀到'
+      value: '2026.7.2'
+    caveat: '功能變動頁沒有讀到；被移除的映像檔名稱公告沒有寫。'
+  - short: 'EAP 7.4 ELS 映像更新'
+    keyword: 'EAP74'
+    date: 2026-12-15
+    figures:
+    - label: 'errata'
+      value: 'RHBA-2026:115233'
+    caveat: '只是容器映像重新建置，EAP 版本沒有變。'
+  - short: 'ASoC IAST 偵測 NemesIIS'
+    keyword: 'ASOC'
+    date: 2026-12-15
+    figures:
+    - label: 'IAST .NET agent'
+      value: '1.17.7'
+    caveat: '是偵測不是修補；agent 沒有實際安裝。'
+  knowledge:
+  - short: '建置記錄也是外流管道'
+    keyword: 'BEX'
+    date: 2026-12-15
+    figures:
+    - label: '整個過程'
+      value: '約 2.5 小時'
+    - label: '階段'
+      value: '三個階段'
+    caveat: '只讀了媒體報導；內部 CI 的風險比較是我的推論。'
+  - short: 'agent 平台要留稽核證據'
+    keyword: 'EVIDENCE'
+    date: 2026-12-15
+    figures:
+    - label: '自動結算上限'
+      value: '€6,000'
+    - label: '一律禁止'
+      value: '€50,000'
+    caveat: '虛構的示範案例；第三圈之後沒有讀完。'
+  - short: 'NGINX 三個專案別搞混'
+    keyword: 'GATEWAY'
+    date: 2026-12-14
+    figures:
+    - label: 'Ingress-NGINX 退役'
+      value: '2026 年 3 月'
+    - label: 'NGF 授權'
+      value: 'Apache 2.0'
+    caveat: '作者任職於 F5，介紹的是自家專案；後半段沒有讀完。'
+  - short: 'P-256 疑慮與 Passkey'
+    keyword: 'P256'
+    date: 2026-12-15
+    figures:
+    - label: '瀏覽器停止信任'
+      value: '2027 年 3 月'
+    caveat: '只讀了 iThome 的報導；日期要先找原廠公告核對。'
+  - short: 'PR 的 Artifacts 分頁'
+    keyword: 'PRART'
+    date: 2026-12-15
+    figures:
+    - label: '狀態'
+      value: '公開預覽'
+    - label: 'GitHub MCP Server'
+      value: 'v2.3.0'
+    caveat: '公開預覽；Enterprise Server 有沒有公告沒有寫，功能沒有實際試。'
+  cve:
+  - short: 'NetScaler 驗證繞過'
+    keyword: 'CITRIX'
+    date: 2026-12-15
+    figures:
+    - label: 'CVSS'
+      value: '9.4'
+    - label: '攻擊者活動'
+      value: '六小時'
+    cve_ids:
+    - CVE-2026-141110
+    cvss:
+    - score: 9.4
+      version: null
+      source: 'The Hacker News'
+    exploited: confirmed
+    exploited_detail: '已被實際利用，有公開的概念驗證程式。'
+    patch: released
+    patch_detail: 'Citrix 上週發布修補版，例如 14.1-73.64 與 13.1-64.43。'
+    related: false
+    caveat: '只讀了媒體報導；是否為 AI agent 是資安公司自己的判斷。'
+  - short: 'NemesIIS 出現蠕蟲'
+    keyword: 'NEMESIIS'
+    date: 2026-12-15
+    figures:
+    - label: '利用嘗試'
+      value: '超過 289,100 次'
+    - label: '來源 IP'
+      value: '3,647 個'
+    - label: '受害伺服器'
+      value: '3,395 台'
+    cve_ids:
+    - CVE-2026-142748
+    - CVE-2026-105519
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'The Hacker News'
+    exploited: confirmed
+    exploited_detail: '已被大量利用，出現會自己擴散的蠕蟲，並用於勒索軟體攻擊。'
+    patch: released
+    patch_detail: '12 月 8 日與 12 月 10 日的兩次修補都要裝；已被入侵的伺服器要另外清查。'
+    related: false
+    caveat: '只讀了媒體報導，數字是各家資安公司自己的統計。'
+  - short: 'KEV 新增 vCenter 等兩筆'
+    keyword: 'KEV'
+    date: 2026-12-15
+    figures:
+    - label: 'KEV 總數'
+      value: '1828 筆'
+    - label: '到期日'
+      value: '2026-12-18'
+    cve_ids:
+    - CVE-2026-142119
+    - CVE-2026-123903
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 'CISA 在 2026-12-15 列入 KEV；是否用於勒索軟體攻擊是 Unknown。'
+    patch: unknown
+    patch_detail: '修補版本沒有查原廠公告。'
+    kev:
+    - cve_id: CVE-2026-142119
+      product: 'ONLYOFFICE Workspace'
+      due: 2026-12-18
+    - cve_id: CVE-2026-123903
+      product: 'Broadcom VMware vCenter Server'
+      due: 2026-12-18
+    related: false
+    caveat: '只讀了 KEV 目錄；原廠公告沒有打開，受影響版本與修補版沒有查。'
+  - short: 'SerDia 更新管道被入侵'
+    keyword: 'SERDIA'
+    date: 2026-12-15
+    figures:
+    - label: '換版時間'
+      value: '1 小時 43 分'
+    - label: '受害裝置'
+      value: '超過 1,000 台'
+    cve_ids: []
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '已實際發生，數百家公司、超過 1,000 台裝置受害。'
+    patch: unknown
+    patch_detail: '報導沒有寫更新管道是否已經清乾淨。'
+    related: false
+    caveat: '只讀了 iThome 的報導；Microsoft 的原文沒有打開。'
+  taiwan:
+  - short: '智慧國家行動方案'
+    keyword: 'NSTC'
+    kind: 政策
+    date: 2026-12-15
+    figures:
+    - label: '算力目標'
+      value: '2GW'
+    - label: '帶動投資'
+      value: '1,000 億美元'
+    caveat: '只讀了 iThome 的報導；採購規格與時程報導沒有寫。'
+  - short: '勞動部 AI 用人指引'
+    keyword: 'MOL'
+    kind: 政策
+    date: 2026-12-15
+    figures:
+    - label: '風險'
+      value: '4 類風險'
+    - label: '原則'
+      value: '五項核心原則'
+    caveat: '只讀了 iThome 的報導；指引全文沒有打開。'
+  - short: '醫療資安 3 大指引'
+    keyword: 'MOHW'
+    kind: 政策
+    date: 2026-12-15
+    figures:
+    - label: '指引'
+      value: 'CIRP'
+    caveat: '只讀了 iThome 的報導；指引全文沒有打開。'
+  - short: '三家公司資安重訊'
+    keyword: 'MOPS'
+    kind: 入侵
+    date: 2026-12-15
+    figures:
+    - label: '重訊日期'
+      value: '12 月 14 日'
+    - label: '四天內'
+      value: '七家'
+    caveat: '重訊沒有寫 CVE 編號；是否有資料外洩三家都還沒有定論。'
+  ai:
+  - short: 'AI 被用於詐騙招募'
+    keyword: 'RECRUIT'
+    date: 2026-12-15
+    figures:
+    - label: '帳號'
+      value: '至少 12 個'
+    - label: '團隊'
+      value: '至少 52 人'
+    caveat: 'Anthropic 自己發布的說明；OpenAI 與 Meta 的公告沒有打開。'
+  - short: 'OpenAI 企業 AI 報告'
+    keyword: 'OPENAI'
+    date: 2026-12-15
+    figures:
+    - label: '用量差距'
+      value: '8.1 倍'
+    - label: 'agent 占比'
+      value: '76%'
+    - label: '金融與保險業'
+      value: '62%'
+    caveat: 'OpenAI 用自己的資料算的；衡量的是用量不是成效。'
+  - short: 'OpenAI Skydive'
+    keyword: 'SKYDIVE'
+    date: 2026-12-14
+    figures:
+    - label: '最快模式'
+      value: '每分鐘 300 次點擊'
+    - label: '比現有 Voice'
+      value: '17 倍'
+    caveat: '只讀了媒體報導；速度是 OpenAI 提供的數字。'
+  - short: 'Claude 主畫面小工具'
+    keyword: 'WIDGET'
+    date: 2026-12-15
+    figures:
+    - label: 'Android 版本'
+      value: 'Android 12 以上'
+    caveat: '只讀了媒體報導；功能沒有實際試。'
+  ai_summary: '詐騙招募行動、OpenAI 企業報告、Skydive、Claude 小工具'
