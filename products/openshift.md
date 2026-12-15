@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-15
+- 最後檢查：2026-12-16
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,17 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.5，RHSA-2026:113676；文件站的 release notes 今天沒有重新讀） | 2026-12-14 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:113676（5.0.5，2026-12-14）；同一天另有 RHSA-2026:113677（5.0.5 extras）、RHSA-2026:113671（4.22.26）、RHSA-2026:113672（4.22.26 extras）、RHSA-2026:113697（4.21.46 extras）、RHSA-2026:113687（4.20.50）、RHSA-2026:113701（4.19.59）；較舊的 z-stream 是 2026-12-10 的 RHSA-2026:106666（4.15.72）、RHSA-2026:106684（4.13.74），2026-12-08 的 RHSA-2026:110671（4.18.62）、RHSA-2026:110673（4.16.77）、RHSA-2026:110672（4.14.80）、RHSA-2026:110674（4.12.105） | 2026-12-14 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:113695（4.21.46，Critical，2026-12-15）；同一天另有 RHSA-2026:113675（5.0.5，Critical）、RHSA-2026:113670（4.22.26，Critical）、RHSA-2026:113700（4.19.59，Critical）、RHSA-2026:113694（4.21.46 的套件）、RHSA-2026:113669（4.22.26 的套件）、RHSA-2026:113688（4.20.50 security and extras）、RHSA-2026:113702（4.19.59 security and extras）；2026-12-14 的有 RHSA-2026:113696（4.21.46）、RHSA-2026:113676（5.0.5）、RHSA-2026:113671（4.22.26）、RHSA-2026:113687（4.20.50）、RHSA-2026:113701（4.19.59） | 2026-12-15 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-022（Updated December 11, 2026） | 2026-12-11 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-16
+
+- 安全公告：Red Hat 在 2026-12-15 發布 RHSA-2026:113675（5.0.5，Critical，39 個 CVE）、RHSA-2026:113670（4.22.26，Critical，51 個 CVE）、RHSA-2026:113695（4.21.46，Critical，7 個 CVE）、RHSA-2026:113700（4.19.59，Critical，7 個 CVE），另有 Important 的 RHSA-2026:113694、RHSA-2026:113669、RHSA-2026:113688、RHSA-2026:113702；4.21.46 本體的 RHSA-2026:113696（Important，2026-12-14）今天也看到了。Critical 的兩個 CVE 是 CVE-2026-132825（ruby，CVSS 3.1 9.8）與 CVE-2026-99362（核心 nfsd，9.4）。版本號不變。來源：https://access.redhat.com/errata/RHSA-2026:113695 → [當天產品動態](../daily/2026-12-16/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：同一個版本號的多份公告各自涵蓋哪些映像檔沒有逐一比對；兩個 Critical 的 CVE 在 OpenShift 叢集裡能不能被利用，公告沒有寫；4.20.50 今天沒有看到 Critical 的公告。
 
 ### 2026-12-15
 
