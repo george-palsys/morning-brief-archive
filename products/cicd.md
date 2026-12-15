@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-15
+- 最後檢查：2026-12-16
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -12,14 +12,14 @@
 |---|---|---|---|---|---|
 | [Jenkins LTS Changelog](https://www.jenkins.io/changelog-stable/) | 新版本 | Jenkins | 2.580.3 | 2026-11-25 | 讀得到 |
 | [Jenkins Security Advisories](https://www.jenkins.io/security/advisories/) | 安全公告 | Jenkins | Jenkins Security Advisory 2026-12-09 | 2026-12-09 | 讀得到 |
-| [GitLab Releases](https://docs.gitlab.com/releases/) | 新版本 | GitLab | GitLab 19.6.3（Patch Release 19.6.3、19.5.10、19.4.12；月度版仍為 19.6） | 2026-12-09 | 讀得到 |
+| [GitLab Releases](https://docs.gitlab.com/releases/) | 新版本 | GitLab | GitLab 19.6.4（Patch Release 19.6.4、19.5.11、19.4.13；月度版仍為 19.6） | 2026-12-15 | 讀得到 |
 | [GitHub Changelog](https://github.blog/changelog/) | 新版本 | GitHub Actions | Actions 相關最新 2026-12-02（pull_request_target enforcement begins December 2） | 2026-12-02 | 讀得到 |
 | [actions/runner Releases（自架 runner）](https://github.com/actions/runner/releases) | 新版本 | GitHub Actions | v2.339.0 | 2026-12-10 | 讀得到 |
 | [Azure DevOps Server Release Notes](https://learn.microsoft.com/en-us/azure/devops/server/release-notes/azuredevopsserver?view=azure-devops) | 新版本 | Azure DevOps | Azure DevOps Server Patch 10 | 2026-12-08 | 讀得到 |
 | [tektoncd/pipeline Releases](https://github.com/tektoncd/pipeline/releases) | 新版本 | Tekton | v1.19.0（2026-11-30）；2026-12-14 發布 LTS 修補版 v1.18.1、v1.15.7、v1.12.5、v1.9.11、v1.6.10 | 2026-12-14 | 讀得到 |
 | [tektoncd/pipeline Security Advisories](https://github.com/tektoncd/pipeline/security/advisories) | 安全公告 | Tekton | GHSA-wjxp-xrpv-xpff（最新一筆 2026-04-21） | 2026-04-21 | 讀得到 |
 | [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.24（errata 已發 1.24.4，RHEA-2026:104654；文件仍列到 1.24.3）；1.23 線 errata 已發 1.23.5（RHSA-2026:105922；文件仍列到 1.23.4） | 2026-12-01 | 已轉址 |
-| [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.6 / v3.5.12 / v3.4.18 | 2026-12-10 | 讀得到 |
+| [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.7 / v3.5.12 / v3.4.19 | 2026-12-15 | 讀得到 |
 | [argoproj/argo-cd Security Advisories](https://github.com/argoproj/argo-cd/security/advisories) | 安全公告 | Argo CD | GHSA-w7rw-fg89-2cjf | 2026-11-24 | 讀得到 |
 | [Red Hat OpenShift GitOps 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/) | 新版本 | OpenShift GitOps | 1.22 線 errata 已發 1.22.6（RHSA-2026:112670；文件還沒有列）；1.21 線 1.21.10（RHSA-2026:112679）、1.20 線 1.20.14（RHSA-2026:112664） | 2026-12-10 | 已轉址 |
 | [fluxcd/flux2 Releases](https://github.com/fluxcd/flux2/releases) | 新版本 | Flux | v2.10.2 | 2026-12-10 | 讀得到 |
@@ -33,12 +33,12 @@
 ## 各工具當天狀態
 
 - Jenkins：無更新
-- GitLab：無更新
+- GitLab：有更新
 - GitHub Actions：無更新
 - Azure DevOps：無更新
-- Tekton：有更新
+- Tekton：無更新
 - OpenShift Pipelines：無更新
-- Argo CD：無更新
+- Argo CD：有更新
 - OpenShift GitOps：無更新
 - Flux：無更新
 - Harbor：無更新
@@ -48,6 +48,11 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-16
+
+- 新版本與安全公告（GitLab、Argo CD）：GitLab 在 2026-12-15 發布 Critical Patch Release 19.6.4、19.5.11、19.4.13，修補 ExifTool 的 CVE-2026-151084（Critical；影響 CE/EE 18.7.0 起到各修補版之前）；GitLab.com 已修補，自己編譯安裝的要把 ExifTool 更新到 13.68 以後。Argo CD 在 2026-12-15 發布 v3.6.7 與 v3.4.19（修問題的版本，沒有新的安全公告）。其餘 9 個工具無更新；JFrog Artifactory 仍然無法確認（Self-Managed 的發行說明要登入）。來源：https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/ 與 https://github.com/argoproj/argo-cd/releases → [當天產品動態](../daily/2026-12-16/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：JFrog Artifactory 的 Self-Managed 版號讀不到（要登入，沒有嘗試登入）；CVE-2026-151084 在 GitLab 上要什麼條件才能執行程式碼，公告沒有寫細節。
 
 ### 2026-12-15
 
