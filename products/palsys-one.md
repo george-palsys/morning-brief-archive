@@ -3,19 +3,24 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Palsys（底層為 HCL AppScan 雲端掃描）
-- 最後檢查：2026-12-15
+- 最後檢查：2026-12-16
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 14, 2026 | 2026-12-14 | 讀得到 |
+| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 15, 2026 | 2026-12-15 | 讀得到 |
 | [What's new in HCL AppScan 360°（頁面會提到 AppScan on Cloud 的整合更新）](https://help.hcl-software.com/appscan/360/2.2.0/360_whats_new.html) | 新版本 | — | 2.2.0 | 頁面沒有日期 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-16
+
+- 新功能：HCL AppScan on Cloud「New on December 15, 2026」：IAST .NET agent（1.17.7）加入 CVE-2026-142748（NemesIIS）與 CVE-2026-145705（IIS2Bleed）的偵測規則。來源：https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html → [當天產品動態](../daily/2026-12-16/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：1.17.7 的 agent 今天沒有實際安裝，偵測效果沒有測；DAST 有沒有對應的規則，頁面這一筆沒有寫。
 
 ### 2026-12-15
 

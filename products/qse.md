@@ -4,8 +4,8 @@
 
 - 全名：IBM Quantum Safe Explorer
 - 原廠：IBM
-- 最後檢查：2026-12-15
-- 當天狀態：無更新
+- 最後檢查：2026-12-16
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -13,11 +13,16 @@
 |---|---|---|---|---|---|
 | [Quantum Safe Explorer release notes](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=release-notes) | 新版本 | — | 2.3.3.2（讀自 What's new 頁） | 2026-11-30 | 讀得到 |
 | [Security Bulletin - IBM Quantum Safe Explorer is affected by multiple vulnerabilities（作為公告管道的範例）](https://www.ibm.com/support/pages/security-bulletin-ibm-quantum-safe-explorer-affected-multiple-vulnerabilities-1) | 安全公告 | — | node/7298642 | 2026-11-30 | 讀得到 |
-| [IBM Security Bulletins 入口，以產品名 Quantum Safe Explorer 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7298642 | 2026-11-30 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 Quantum Safe Explorer 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7300655 | 2026-12-15 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-16
+
+- 安全公告：IBM 在 2026-12-15 發布 node/7300655「IBM Quantum Safe Explorer is affected by multiple vulnerabilities」，查詢清單列為 Low。受影響的是 2.2.2 到 2.3.3.2，修正版是 2.4.0.0（Passport Advantage）。頁面上不重複的 CVE 編號數到 216 個，核對過的有 CVE-2026-82596（3.3）、CVE-2026-56851（7.5）、CVE-2026-59171（5.9）。來源：https://www.ibm.com/support/pages/node/7300655 → [當天產品動態](../daily/2026-12-16/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：文件站的 What's new 頁還沒有 2.4.0.0 的說明，功能變動無法確認；216 個 CVE 只核對了三個；2.4.0.0 沒有實際下載。
 
 ### 2026-12-01
 

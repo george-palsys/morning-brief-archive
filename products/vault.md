@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：HashiCorp (IBM)
-- 最後檢查：2026-12-15
+- 最後檢查：2026-12-16
 - 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | [Vault release notes（不帶版本號，固定指向最新版）](https://developer.hashicorp.com/vault/docs/updates/release-notes) | 新版本 | — | 2.2.2 | 2026-11-11 | 讀得到 |
 | [Vault CHANGELOG(GitHub)](https://github.com/hashicorp/vault/blob/main/CHANGELOG.md) | 新版本 | — | 2.2.2 | 頁面沒有日期 | 讀得到 |
-| [HashiCorp Security Bulletins（HCSEC，Discuss 論壇 security 分類）](https://discuss.hashicorp.com/c/security/52) | 安全公告 | — | HCSEC-2026-64（Updated: December 11, 2026；HashiCorp CI 系統的安全更新，不限單一產品；Vault 專屬的最新一筆仍是 HCSEC-2026-60） | 2026-12-11 | 讀得到 |
+| [HashiCorp Security Bulletins（HCSEC，Discuss 論壇 security 分類）](https://discuss.hashicorp.com/c/security/52) | 安全公告 | — | HCSEC-2026-64（Updated: December 15, 2026；HashiCorp CI 系統的安全更新，不限單一產品；Vault 專屬的最新一筆仍是 HCSEC-2026-60） | 2026-12-15 | 讀得到 |
 | [Security at HashiCorp](https://www.hashicorp.com/en/trust/security) | 安全公告 | — | 未記錄 | 頁面沒有日期 | 頁面沒有可比對的清單 |
 | [IBM Security Bulletins 入口（IBM 也會為 Vault 發 Security Bulletin，例如 2026-11-12 那則）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7296773 | 2026-11-13 | 讀得到 |
 
