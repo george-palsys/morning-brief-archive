@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-16
+- 最後檢查：2026-12-17
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -14,14 +14,14 @@
 | [Jenkins Security Advisories](https://www.jenkins.io/security/advisories/) | 安全公告 | Jenkins | Jenkins Security Advisory 2026-12-09 | 2026-12-09 | 讀得到 |
 | [GitLab Releases](https://docs.gitlab.com/releases/) | 新版本 | GitLab | GitLab 19.6.4（Patch Release 19.6.4、19.5.11、19.4.13；月度版仍為 19.6） | 2026-12-15 | 讀得到 |
 | [GitHub Changelog](https://github.blog/changelog/) | 新版本 | GitHub Actions | Actions 相關最新 2026-12-02（pull_request_target enforcement begins December 2） | 2026-12-02 | 讀得到 |
-| [actions/runner Releases（自架 runner）](https://github.com/actions/runner/releases) | 新版本 | GitHub Actions | v2.339.0 | 2026-12-10 | 讀得到 |
+| [actions/runner Releases（自架 runner）](https://github.com/actions/runner/releases) | 新版本 | GitHub Actions | v2.339.1 | 2026-12-16 | 讀得到 |
 | [Azure DevOps Server Release Notes](https://learn.microsoft.com/en-us/azure/devops/server/release-notes/azuredevopsserver?view=azure-devops) | 新版本 | Azure DevOps | Azure DevOps Server Patch 10 | 2026-12-08 | 讀得到 |
 | [tektoncd/pipeline Releases](https://github.com/tektoncd/pipeline/releases) | 新版本 | Tekton | v1.19.0（2026-11-30）；2026-12-14 發布 LTS 修補版 v1.18.1、v1.15.7、v1.12.5、v1.9.11、v1.6.10 | 2026-12-14 | 讀得到 |
 | [tektoncd/pipeline Security Advisories](https://github.com/tektoncd/pipeline/security/advisories) | 安全公告 | Tekton | GHSA-wjxp-xrpv-xpff（最新一筆 2026-04-21） | 2026-04-21 | 讀得到 |
-| [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.24（errata 已發 1.24.4，RHEA-2026:104654；文件仍列到 1.24.3）；1.23 線 errata 已發 1.23.5（RHSA-2026:105922；文件仍列到 1.23.4） | 2026-12-01 | 已轉址 |
-| [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.7 / v3.5.12 / v3.4.19 | 2026-12-15 | 讀得到 |
-| [argoproj/argo-cd Security Advisories](https://github.com/argoproj/argo-cd/security/advisories) | 安全公告 | Argo CD | GHSA-w7rw-fg89-2cjf | 2026-11-24 | 讀得到 |
-| [Red Hat OpenShift GitOps 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/) | 新版本 | OpenShift GitOps | 1.22 線 errata 已發 1.22.6（RHSA-2026:112670；文件還沒有列）；1.21 線 1.21.10（RHSA-2026:112679）、1.20 線 1.20.14（RHSA-2026:112664） | 2026-12-10 | 已轉址 |
+| [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.25（errata 已發 1.25.0，RHEA-2026:117101；文件入口仍轉到 1.23）；1.24 線 errata 已發 1.24.4（RHEA-2026:104654）；1.23 線 errata 已發 1.23.5（RHSA-2026:105922） | 2026-12-16 | 已轉址 |
+| [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.7 / v3.5.13 / v3.4.19 | 2026-12-15 | 讀得到 |
+| [argoproj/argo-cd Security Advisories](https://github.com/argoproj/argo-cd/security/advisories) | 安全公告 | Argo CD | GHSA-32j2-vqvw-hj3m（同一天另有 GHSA-43vj-mr2c-f2gw、GHSA-fjhc-m6c2-3224、GHSA-88wr-8qw5-5gwv） | 2026-12-15 | 讀得到 |
+| [Red Hat OpenShift GitOps 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/) | 新版本 | OpenShift GitOps | 1.23 線 errata 已發 1.23.0（RHEA-2026:117123；文件入口轉到 1.23，頁面標示內容還在整理）；1.22 線 1.22.7（RHSA-2026:115665）、1.21 線 1.21.11（RHSA-2026:115664）、1.20 線 1.20.14（RHSA-2026:112664） | 2026-12-16 | 已轉址 |
 | [fluxcd/flux2 Releases](https://github.com/fluxcd/flux2/releases) | 新版本 | Flux | v2.10.2 | 2026-12-10 | 讀得到 |
 | [fluxcd/flux2 Security Advisories](https://github.com/fluxcd/flux2/security/advisories) | 安全公告 | Flux | GHSA-mwcp-qpcg-fr7c | 2026-08-11 | 讀得到 |
 | [goharbor/harbor Releases](https://github.com/goharbor/harbor/releases) | 新版本 | Harbor | v2.15.5（另有 v2.16.0） | 2026-11-12 | 讀得到 |
@@ -33,13 +33,13 @@
 ## 各工具當天狀態
 
 - Jenkins：無更新
-- GitLab：有更新
-- GitHub Actions：無更新
+- GitLab：無更新
+- GitHub Actions：有更新
 - Azure DevOps：無更新
 - Tekton：無更新
-- OpenShift Pipelines：無更新
+- OpenShift Pipelines：有更新
 - Argo CD：有更新
-- OpenShift GitOps：無更新
+- OpenShift GitOps：有更新
 - Flux：無更新
 - Harbor：無更新
 - Sonatype Nexus Repository：無更新
@@ -48,6 +48,11 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-17
+
+- 安全公告：Argo CD 在 2026-12-15 補發四份安全公告（GHSA-32j2-vqvw-hj3m 與 GHSA-43vj-mr2c-f2gw 是 Critical 9.9，可在 repo-server 執行指令；GHSA-fjhc-m6c2-3224 是 High 8.2；GHSA-88wr-8qw5-5gwv 是 High 8.7），修正版 v3.6.7、v3.5.13、v3.4.19。OpenShift GitOps：RHSA-2026:115665（v1.22.7，Critical）、RHSA-2026:115664（v1.21.11，Critical）、RHEA-2026:117123（v1.23.0）。OpenShift Pipelines：RHEA-2026:117101（1.25.0）。GitHub Actions runner v2.339.1。來源：https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m → [當天產品動態](../daily/2026-12-17/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：JFrog Artifactory 的 Self-Managed 版號要登入才看得到，今天仍無法確認；OpenShift GitOps 的新版有沒有包含 Argo CD 四份公告的修正沒有確認；OpenShift Pipelines 1.25.0 的內容沒有讀到。
 
 ### 2026-12-16
 
