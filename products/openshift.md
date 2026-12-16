@@ -3,20 +3,25 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-16
+- 最後檢查：2026-12-17
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.5，RHSA-2026:113676；文件站的 release notes 今天沒有重新讀） | 2026-12-14 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:113695（4.21.46，Critical，2026-12-15）；同一天另有 RHSA-2026:113675（5.0.5，Critical）、RHSA-2026:113670（4.22.26，Critical）、RHSA-2026:113700（4.19.59，Critical）、RHSA-2026:113694（4.21.46 的套件）、RHSA-2026:113669（4.22.26 的套件）、RHSA-2026:113688（4.20.50 security and extras）、RHSA-2026:113702（4.19.59 security and extras）；2026-12-14 的有 RHSA-2026:113696（4.21.46）、RHSA-2026:113676（5.0.5）、RHSA-2026:113671（4.22.26）、RHSA-2026:113687（4.20.50）、RHSA-2026:113701（4.19.59） | 2026-12-15 | 讀得到 |
+| [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.5，RHSA-2026:113676；文件站的 release notes 今天沒有重新讀） | 2026-12-14 | 打不開 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:115074（5.0.6，Important，2026-12-16）；同一天另有 RHSA-2026:115013（4.22.27）、RHSA-2026:115044（4.21.47）、RHSA-2026:115054（4.20.51）、RHSA-2026:115060（4.19.60） | 2026-12-16 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-022（Updated December 11, 2026） | 2026-12-11 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-17
+
+- 安全公告：Red Hat 在 2026-12-16 發布 RHSA-2026:115074（5.0.6，Important，15 個 CVE）、RHSA-2026:115013（4.22.27，Important，15 個 CVE）、RHSA-2026:115044（4.21.47，Important，4 個 CVE）、RHSA-2026:115054（4.20.51，Important，4 個 CVE）、RHSA-2026:115060（4.19.60，Important，4 個 CVE）。五份都帶核心的 CVE-2026-139120（blk-mq 競爭條件，CVSS 9.8，要能控制 NVMe/TCP target 或在路徑上；緩解方式是不載入 nvme-tcp 模組）。來源：https://access.redhat.com/errata/RHSA-2026:115074 → [當天產品動態](../daily/2026-12-17/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：各份公告涵蓋哪些映像檔沒有逐一比對；同一天的五份 RHBA 沒有逐份打開；文件站入口今天打不開（連續轉址）。
 
 ### 2026-12-16
 
