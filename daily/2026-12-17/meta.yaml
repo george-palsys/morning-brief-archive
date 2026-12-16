@@ -1,0 +1,391 @@
+title: 晨報 2026-12-17
+date: '2026-12-17'
+weekday: 星期四
+type: morning-brief
+collected_at: '2026-12-17T02:10:00+08:00'
+cve_ids:
+- CVE-2026-137827
+- CVE-2026-137661
+- CVE-2026-148670
+- CVE-2026-130807
+- CVE-2026-139120
+- CVE-2026-52910
+- CVE-2026-80909
+- CVE-2026-80971
+- CVE-2026-89619
+- CVE-2026-89652
+- CVE-2026-89801
+- CVE-2026-89803
+- CVE-2026-89899
+- CVE-2026-89968
+- CVE-2026-90000
+- CVE-2026-90001
+- CVE-2026-90230
+- CVE-2026-98853
+- CVE-2026-99567
+- CVE-2026-90003
+- CVE-2026-85111
+- CVE-2026-85108
+- CVE-2026-85731
+- CVE-2026-120017
+- CVE-2026-127507
+- CVE-2026-142383
+- CVE-2026-142748
+- CVE-2026-0342
+- CVE-2026-127506
+products:
+- JBCS httpd
+- OpenShift
+- WebSphere Application Server
+- WebSphere Liberty
+- CI/CD
+- JBoss EAP
+tags:
+- JBCS httpd
+- CVE-2026-137827
+- CVE-2026-130807
+- mod_http2
+- OpenShift
+- CVE-2026-139120
+- WebSphere Application Server
+- CVE-2026-137661
+- CVE-2026-148670
+- WebSphere Liberty
+- CVE-2026-85111
+- CVE-2026-85108
+- CI/CD
+- Argo CD
+- OpenShift GitOps
+- OpenShift Pipelines
+- GitHub Actions
+- JFrog Artifactory
+- JBoss EAP
+- SAP NetWeaver
+- CVE-2026-120017
+- Oracle Database
+- Oracle24Shell
+- CVE-2026-127507
+- Fortinet FortiWeb
+- CVE-2026-142383
+- NemesIIS
+- CVE-2026-142748
+- 趨勢科技
+- CISA KEV
+- Redis
+- GitHub
+- AI-Hulud
+- coding agent
+- Cloudflare Workers
+- OIDC
+- Kubernetes
+- Kubernetes v1.38
+- 期交所
+- 數發部
+- 玉山金控
+- Google
+- Gemini Titanium
+- Anthropic
+- Model Hardware Standard
+- Gemini Decision 2
+- Nvidia
+- Nemotron
+spec_version: 4
+products_checked: 26
+products_updated:
+- JBCS httpd
+- OpenShift
+- WebSphere Application Server
+- WebSphere Liberty
+- CI/CD
+- JBoss EAP
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- Argo CD
+- OpenShift GitOps
+- OpenShift Pipelines
+- GitHub Actions
+attention:
+  section: products
+  title: 'JBCS httpd 2.4.62 SP9 修補 Critical 漏洞'
+  summary: 'Red Hat 在 2026-12-16 發布 JBCS httpd 2.4.62 SP9（Critical），修補 mod_http2 的 CVE-2026-137827（9.8）。先查有沒有同時開 HTTP/2 與反向 DNS 查詢，有的先停用 HTTP/2，再更新到 SP9。'
+  facts:
+  - label: 發布日
+    value: '2026-12-16'
+    source: https://access.redhat.com/errata/RHSA-2026:115150
+  - label: 版本
+    value: '2.4.62 SP9'
+    source: https://access.redhat.com/errata/RHSA-2026:115150
+  - label: 公告等級
+    value: 'Critical'
+    source: https://access.redhat.com/errata/RHSA-2026:115150
+  - label: mod_http2 的 CVSS
+    value: '9.8'
+    source: https://access.redhat.com/errata/RHSA-2026:115150
+display:
+  products:
+  - short: 'JBCS httpd 2.4.62 SP9'
+    keyword: 'JBCSSP9'
+    date: 2026-12-16
+    figures:
+    - label: '版本'
+      value: '2.4.62 SP9'
+    - label: 'mod_http2 的 CVSS'
+      value: '9.8'
+    - label: 'mod_ssl 的 CVSS'
+      value: '7.5'
+    caveat: 'SP9 沒有實際安裝；文件站還沒有 SP9 的 release notes。'
+  - short: 'OpenShift 五條線新修補版'
+    keyword: 'OCPZ'
+    date: 2026-12-16
+    figures:
+    - label: '最新版本'
+      value: '5.0.6'
+    - label: '版本線'
+      value: '五條版本線'
+    - label: 'CVE-2026-139120 的 CVSS'
+      value: '9.8'
+    caveat: '各份公告涵蓋的映像檔沒有逐一比對；修補版沒有實際安裝。'
+  - short: 'WAS traditional 兩份公告'
+    keyword: 'WASND'
+    date: 2026-12-15
+    figures:
+    - label: 'CVE-2026-137661 的 CVSS 3.1'
+      value: '9.1'
+    - label: 'CVE-2026-148670 的 CVSS 3.1'
+      value: '8.7'
+    - label: 'fix pack 預計'
+      value: '1Q2027'
+    caveat: 'APAR 的手動步驟沒有打開看；interim fix 沒有實際下載。'
+  - short: 'Liberty 再兩份安全公告'
+    keyword: 'LIBERTY'
+    date: 2026-12-15
+    figures:
+    - label: 'CVE-2026-85111 的 CVSS 4.0'
+      value: '8.7'
+    - label: 'CVE-2026-85108 的 CVSS 3.1'
+      value: '7.5'
+    - label: '修正版預計'
+      value: '1Q2027'
+    caveat: 'interim fix 沒有實際下載；多個 interim fix 能否並存，公告沒有寫。'
+  - short: 'Argo CD 四份安全公告'
+    keyword: 'ARGOCD'
+    date: 2026-12-15
+    figures:
+    - label: 'Critical 的 CVSS 3.1'
+      value: '9.9'
+    - label: '公告'
+      value: '四份安全公告'
+    - label: '修正版'
+      value: 'v3.6.7、v3.5.13、v3.4.19'
+    caveat: 'OpenShift GitOps 有沒有帶進修正沒有確認；JFrog 版號讀不到。'
+  - short: 'EAP 容器映像更新'
+    keyword: 'EAPIMG'
+    date: 2026-12-16
+    figures:
+    - label: '公告'
+      value: '三份'
+    - label: 'EAP 最新版本'
+      value: '8.1 Update 9.1'
+    caveat: '三份公告的內文沒有打開，改了什麼沒有確認。'
+  knowledge:
+  - short: 'Redis 帳號被盜與簽章金鑰'
+    keyword: 'REDIS'
+    date: 2026-12-16
+    figures:
+    - label: 'commit'
+      value: '27 個 commit'
+    - label: 'repo'
+      value: '九個 repo'
+    - label: '時間'
+      value: '約 15 分鐘'
+    caveat: '只讀了媒體報導的前半段；攻擊者有沒有拿到機密還沒有定論。'
+  - short: '針對 coding agent 的蠕蟲'
+    keyword: 'AIHULUD'
+    date: 2026-12-15
+    figures:
+    - label: 'repo'
+      value: '385 個 repo'
+    - label: '帳號'
+      value: '50 個帳號'
+    caveat: '只讀了媒體報導；三個做法是我的整理，報導沒有列。'
+  - short: '憑證不經過程式的 binding'
+    keyword: 'OIDC'
+    date: 2026-12-16
+    figures:
+    - label: '狀態'
+      value: 'open beta'
+    - label: '內建支援'
+      value: 'AWS、Google Cloud、Anthropic、OpenAI'
+    caveat: '只讀了文章的前五分之一；和 Vault 的對照是我的整理。'
+  - short: 'Kubernetes v1.38 發布'
+    keyword: 'K8S138'
+    date: 2026-12-16
+    figures:
+    - label: 'enhancement'
+      value: '69 項'
+    - label: 'Stable'
+      value: '12 項'
+    - label: 'Beta'
+      value: '28 項'
+    caveat: '只讀了重點摘要的前四項；棄用項目沒有讀，發行版對應版本沒有查。'
+  cve:
+  - short: 'SAP NetWeaver SAML 繞過'
+    keyword: 'SAP'
+    date: 2026-12-16
+    figures:
+    - label: 'CVSS'
+      value: '10.0'
+    - label: '開始被利用'
+      value: '12 月第二週'
+    cve_ids:
+    - CVE-2026-120017
+    cvss:
+    - score: 10.0
+      version: null
+      source: 'The Hacker News'
+    exploited: confirmed
+    exploited_detail: 'Onapsis 在 12 月第二週偵測到利用行為；沒有公開的攻擊程式。'
+    patch: released
+    patch_detail: 'SAP 在 11 月發布修補。'
+    related: false
+    caveat: '只讀了媒體報導；受影響的版本號報導沒有列。'
+  - short: 'Oracle24Shell 資料庫漏洞'
+    keyword: 'ORACLE'
+    date: 2026-12-16
+    figures:
+    - label: 'CVSS'
+      value: '9.8'
+    - label: '存在時間'
+      value: '2002 年'
+    - label: '這次更新的 CVE'
+      value: '797 個'
+    cve_ids:
+    - CVE-2026-127507
+    - CVE-2026-127506
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'Oracle（The Hacker News 引用）'
+    exploited: none_seen
+    exploited_detail: 'Xint 說目前不知道有任何利用這個漏洞的攻擊，也沒有公開攻擊程式。'
+    patch: released
+    patch_detail: 'Oracle 12 月 15 日的更新修補：19.33 以後、23.26.4 以後，21c 用 12 月的更新。'
+    related: false
+    caveat: '只讀了媒體報導；確切的修補 build 編號不在公開公告裡。'
+  - short: 'FortiWeb 路徑穿越'
+    keyword: 'FORTIWEB'
+    date: 2026-12-16
+    figures:
+    - label: 'CVSS'
+      value: '9.8'
+    - label: '攻擊來源'
+      value: '七個來源'
+    - label: '誘捕系統被打'
+      value: '兩小時內'
+    cve_ids:
+    - CVE-2026-142383
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'SecurityWeek'
+    exploited: confirmed
+    exploited_detail: 'Lava 在 12 月 15 日與 16 日記錄到七個來源的攻擊；有公開的概念驗證程式。'
+    patch: released
+    patch_detail: 'Fortinet 在 12 月 9 日宣布修補，版本號報導沒有列。'
+    related: false
+    caveat: '只讀了媒體報導；受影響與修正的版本號報導沒有列。'
+  - short: '趨勢科技夥伴入口網站外洩'
+    keyword: 'NEMESIIS'
+    date: 2026-12-15
+    figures:
+    - label: '清查的資產'
+      value: '超過 50,000 個'
+    - label: '受害伺服器'
+      value: '3,722 台'
+    - label: '受害組織'
+      value: '約 3,354 個'
+    cve_ids:
+    - CVE-2026-142748
+    cvss: []
+    exploited: confirmed
+    exploited_detail: '已被大量利用；趨勢科技一台 IIS 伺服器被偷走夥伴入口網站的資料。'
+    patch: released
+    patch_detail: 'Microsoft 在 12 月 8 日發布修補。'
+    related: false
+    caveat: '只讀了媒體報導；受影響人數與台灣夥伴是否受影響，公告沒有寫。'
+  taiwan:
+  - short: '期貨商資安檢查機制修訂'
+    keyword: 'TAIFEX'
+    kind: 政策
+    date: 2026-12-10
+    figures:
+    - label: '公告日'
+      value: '12 月 10 日'
+    - label: '異地備援擴大生效'
+      value: '116 年 12 月底'
+    caveat: '只讀了 iThome 的報導；修正條文沒有打開。'
+  - short: '智慧政府五年計畫'
+    keyword: 'MODA'
+    kind: 政策
+    date: 2026-12-16
+    figures:
+    - label: '合作部會'
+      value: '16 個部會'
+    - label: 'TryAI 機關'
+      value: '超過 30 個機關'
+    - label: 'AI Bots'
+      value: '逾 470 個'
+    caveat: '只讀了 iThome 的報導；導入機關與時程還沒公布。'
+  - short: '玉山金控 AI 與 IT 整合'
+    keyword: 'ESUN'
+    kind: 其他
+    date: 2026-12-16
+    figures:
+    - label: '大項'
+      value: '14 個大項'
+    - label: '子項'
+      value: '約 130 個子項'
+    - label: 'IT 人員'
+      value: '約 800 人'
+    caveat: '只讀了 iThome 報導的前五分之四；玉山用了哪些產品報導沒有寫。'
+  ai:
+  - short: 'Gemini Titanium 資安模型'
+    keyword: 'TITANIUM'
+    date: 2026-12-16
+    figures:
+    - label: '先前不知道的漏洞'
+      value: '140 個'
+    - label: '已驗證漏洞'
+      value: '5 倍'
+    - label: '修補較佳的案例'
+      value: '超過 97%'
+    caveat: '數字是 Google 自己提供的；只讀了文章的前六分之一。'
+  - short: 'Model Hardware Standard'
+    keyword: 'MHS'
+    date: 2026-12-16
+    figures:
+    - label: '狀態'
+      value: 'research preview'
+    caveat: 'Anthropic 自己的公告；授權與安全限制的技術細節沒有寫。'
+  - short: 'Gemini Decision 2'
+    keyword: 'DECISION'
+    date: 2026-12-16
+    figures:
+    - label: '單次請求'
+      value: '最多 1,000 道'
+    - label: '延遲'
+      value: '120 至 170 毫秒'
+    - label: '每百萬輸入詞元'
+      value: '0.1 美元'
+    caveat: '只讀了 iThome 的報導；數字是 Google 公布的。'
+  - short: 'Nvidia 開放權重決策模型'
+    keyword: 'NEMOTRON'
+    date: 2026-12-15
+    figures:
+    - label: '參數'
+      value: '80 億參數'
+    - label: '決策模型占請求'
+      value: '四分之一'
+    caveat: '只讀了媒體報導；需要多少 GPU 報導沒有寫。'
+  ai_summary: 'Model Hardware Standard、Gemini Decision 2、Nvidia 決策模型'
