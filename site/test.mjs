@@ -721,7 +721,11 @@ test('preview homepage links eight story titles to their actual rendered anchors
  const signalFlow = home.split('class="mb-signal-flow"')[1].split('<aside class="radars"')[0];
  assert.equal((signalFlow.split('<aside class="metric-panel metric-panel--stack"')[0].match(/class="mb-news-card"/g)||[]).length,2);
  assert.match(signalFlow, /<\/aside><ul class="mb-news-list mb-news-continuation">/);
- assert.doesNotMatch(home, /class="mb-jump"/);
+ assert.match(home, /<a class="mb-jump" href="#product-watch">產品監測 ↓<\/a>/);
+ assert.doesNotMatch(home, /\{link\(/);
+ assert.doesNotMatch(home, /\$<a/);
+ assert.match(home, /class="sub-link"[^>]*>閱讀 [\s\S]*?內容/);
+ assert.match(home, /id="product-watch"/);
  const visualCss = fs.readFileSync(new URL('./assets/visuals/visual.css', import.meta.url), 'utf8');
  assert.match(visualCss, /\.metric-panel--wide\{display:none\}\s*@media\(min-width:1024px\)\{\s*\.metric-panel--wide\{display:flex\}\s*\.metric-panel--stack\{display:none\}/);
  assert.match(visualCss, /@media\(max-width:640px\)\{[^@]+\.overview-stats\{grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
