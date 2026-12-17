@@ -3,19 +3,24 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Palsys（底層為 HCL AppScan 雲端掃描）
-- 最後檢查：2026-12-17
-- 當天狀態：無更新
+- 最後檢查：2026-12-18
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 15, 2026 | 2026-12-15 | 讀得到 |
+| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 17, 2026 | 2026-12-17 | 讀得到 |
 | [What's new in HCL AppScan 360°（頁面會提到 AppScan on Cloud 的整合更新）](https://help.hcl-software.com/appscan/360/2.2.0/360_whats_new.html) | 新版本 | — | 2.2.0 | 頁面沒有日期 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-18
+
+- 新功能：HCL AppScan on Cloud「New on December 17, 2026」：Dynamic analysis engine 更新到 10.13.1；Vulnerable Component database 更新到 1.15，多 53 個 CVE 的檢查；新增偵測 Ruby2Shell（CVE-2026-132825）的侵入式 DAST 測試，Complete 與 Invasive 政策預設開啟，自訂政策要自己打開。來源：https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html → [當天產品動態](../daily/2026-12-18/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：今天沒有實際跑掃描，Ruby2Shell 測試的效果與對目標系統的影響沒有測；SAST 與 IAST 有沒有對應的規則，頁面這一筆沒有寫。
 
 ### 2026-12-16
 
