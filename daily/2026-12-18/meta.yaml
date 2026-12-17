@@ -1,0 +1,416 @@
+title: 晨報 2026-12-18
+date: '2026-12-18'
+weekday: 星期五
+type: morning-brief
+collected_at: '2026-12-18T02:10:00+08:00'
+cve_ids:
+- CVE-2026-144836
+- CVE-2026-133354
+- CVE-2026-144837
+- CVE-2026-144838
+- CVE-2026-52910
+- CVE-2026-52929
+- CVE-2026-81003
+- CVE-2026-89480
+- CVE-2026-90011
+- CVE-2026-99362
+- CVE-2026-99567
+- CVE-2026-139281
+- CVE-2026-140094
+- CVE-2026-19706
+- CVE-2026-33814
+- CVE-2026-39821
+- CVE-2026-39830
+- CVE-2026-66138
+- CVE-2026-82976
+- CVE-2025-47907
+- CVE-2026-78669
+- CVE-2026-97687
+- CVE-2026-97689
+- CVE-2026-151698
+- CVE-2026-116591
+- CVE-2026-116587
+- CVE-2026-46600
+- CVE-2026-78661
+- CVE-2026-84445
+- CVE-2024-37152
+- CVE-2026-132825
+- CVE-2024-38474
+- CVE-2026-145930
+- CVE-2026-131524
+- CVE-2026-0342
+- CVE-2026-151070
+- CVE-2026-150630
+- CVE-2026-151113
+- CVE-2026-150691
+- CVE-2026-128988
+- CVE-2024-8928
+- CVE-2024-0646
+- CVE-2023-45648
+- CVE-2026-41225
+- CVE-2026-142383
+- CVE-2026-145705
+- CVE-2026-120017
+- CVE-2026-58072
+- CVE-2026-58073
+- CVE-2026-86934
+- CVE-2025-29927
+- CVE-2025-4576
+- CVE-2025-4388
+- CVE-2025-46337
+- CVE-2022-0342
+- CVE-2022-32793
+- CVE-2022-26771
+- CVE-2024-3157
+- CVE-2025-54249
+- CVE-2025-4123
+- CVE-2024-25608
+products:
+- Rancher / RKE2
+- OpenShift
+- CI/CD
+- Palsys One
+tags:
+- Rancher / RKE2
+- Rancher
+- Fleet
+- CVE-2026-144836
+- CVE-2026-144837
+- CVE-2026-144838
+- RKE2
+- OpenShift
+- CVE-2026-139281
+- CVE-2026-99362
+- CVE-2026-133354
+- CI/CD
+- OpenShift Pipelines
+- CVE-2026-151698
+- JFrog Artifactory
+- Palsys One
+- HCL AppScan on Cloud
+- Ruby2Shell
+- CVE-2026-132825
+- Cisco ASA
+- Cisco FTD
+- CVE-2026-131524
+- PHP
+- CVE-2026-151070
+- Dirty Wrap
+- CVE-2026-145930
+- Linux kernel
+- kTLS
+- CISA KEV
+- Argo CD
+- CVE-2024-37152
+- Apache HTTP Server
+- CVE-2024-38474
+- Apache Tomcat
+- CVE-2023-45648
+- F5 BIG-IP
+- CVE-2026-41225
+- IBM Bob
+- OpenShift AI
+- skill rotsquatting
+- AI agent
+- Spring Boot
+- OpenTelemetry
+- Micrometer
+- 本週回顧
+- 本週動手題
+- 宏碁資訊
+- 科科科技-KY
+- TWNIC
+- 臺北榮總
+- IBM
+- 後量子密碼
+- Anthropic
+- Sign in with Claude
+- Google
+- Gemini Live Duplex 1
+spec_version: 4
+products_checked: 26
+products_updated:
+- Rancher / RKE2
+- OpenShift
+- CI/CD
+- Palsys One
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- OpenShift Pipelines
+attention:
+  section: products
+  title: 'Rancher Fleet 三個漏洞，一個 Critical'
+  summary: 'Rancher 公布三個 Fleet 的漏洞，其中 CVE-2026-144836（Critical）讓一般的 Rancher 使用者拿到 local 叢集的管理權。修正版是 v2.15.5、v2.14.9、v2.13.13、v2.12.17；v2.16 線要等 v2.16.1。'
+  facts:
+  - label: 公告日
+    value: '16 December 2026'
+    source: https://ranchermanager.docs.rancher.com/reference-guides/rancher-security/security-advisories-and-cves
+  - label: CVE-2026-144836 的 CVSS 4.0
+    value: '9.4'
+    source: https://ranchermanager.docs.rancher.com/reference-guides/rancher-security/security-advisories-and-cves
+  - label: v2.15 線修正版
+    value: 'v2.15.5'
+    source: https://ranchermanager.docs.rancher.com/reference-guides/rancher-security/security-advisories-and-cves
+  - label: v2.12 線修正版
+    value: 'v2.12.17'
+    source: https://ranchermanager.docs.rancher.com/reference-guides/rancher-security/security-advisories-and-cves
+display:
+  products:
+  - short: 'Rancher Fleet 三個漏洞'
+    keyword: 'FLEET'
+    date: 2026-12-16
+    figures:
+    - label: 'CVE-2026-144836 的 CVSS 4.0'
+      value: '9.4'
+    - label: '漏洞'
+      value: '三個 Fleet 的漏洞'
+    - label: 'v2.15 線修正版'
+      value: 'v2.15.5'
+    caveat: 'v2.16.1 讀的時候還沒有發布；沒有實際升級或重現。'
+  - short: 'OpenShift 4.12.106 等'
+    keyword: 'OCP412'
+    date: 2026-12-17
+    figures:
+    - label: 'CVE-2026-99362 的 CVSS'
+      value: '9.4'
+    - label: 'CVE-2026-139281 的 CVSS'
+      value: '9.1'
+    - label: '版本'
+      value: '4.12.106'
+    caveat: '只影響 4.12、4.14、4.18；這三條線的支援階段沒有查。'
+  - short: 'Pipelines 1.24.5'
+    keyword: 'PIPELINE'
+    date: 2026-12-17
+    figures:
+    - label: 'CVE-2026-133354 的 CVSS'
+      value: '9.9'
+    - label: 'CVE-2026-151698 的 CVSS'
+      value: '8.5'
+    - label: '版本'
+      value: '1.24.5'
+    caveat: 'CVE-2026-151698 的細節沒有讀到；JFrog 版號讀不到。'
+  - short: 'ASoC 偵測 Ruby2Shell'
+    keyword: 'ASOC'
+    date: 2026-12-17
+    figures:
+    - label: 'DAST 引擎'
+      value: '10.13.1'
+    - label: '新增檢查'
+      value: '53 個 CVE'
+    caveat: '是偵測不是修補；侵入式測試的影響沒有測。'
+  knowledge:
+  - short: 'IBM Bob 接自己的模型'
+    keyword: 'BOB'
+    date: 2026-12-17
+    figures:
+    - label: '閘道管的事'
+      value: '訂閱、API key、流量限制'
+    caveat: '沒有實際部署；離線安裝的步驟文章沒有寫。'
+  - short: 'Skill rotsquatting'
+    keyword: 'SKILL'
+    date: 2026-12-17
+    figures:
+    - label: '48 小時下載'
+      value: '超過 200,000 次'
+    - label: '懸空的引用'
+      value: '3,749 個'
+    - label: '可搶註的名稱'
+      value: '2,692 個'
+    caveat: '只讀了媒體報導；兩組統計數字的範圍差異沒有讀清楚。'
+  - short: 'Spring Boot 4 接 OTel'
+    keyword: 'OTEL'
+    date: 2026-12-17
+    figures:
+    - label: '可選的 starter'
+      value: '兩個 starter'
+    caveat: '只讀了文章的前四分之一左右，範例程式沒有讀。'
+  cve:
+  - short: 'Cisco ASA/FTD VPN 漏洞'
+    keyword: 'CISCO'
+    date: 2026-12-16
+    figures:
+    - label: 'CVSS'
+      value: '10.0'
+    - label: '受影響的 ASA 版本'
+      value: '133 個'
+    - label: '受影響的 FTD 版本'
+      value: '60 個'
+    cve_ids:
+    - CVE-2026-131524
+    cvss:
+    - score: 10.0
+      version: null
+      source: 'The Hacker News'
+    exploited: confirmed
+    exploited_detail: 'Cisco 在 11 月得知攻擊；CISA KEV 在 2026-12-16 收錄。'
+    patch: released
+    patch_detail: '修正在 9 月 16 日的強化版本裡；另外四個漏洞要再更新。'
+    kev:
+    - cve_id: CVE-2026-131524
+      product: 'Cisco ASA 與 FTD'
+      due: 2026-12-19
+    related: false
+    caveat: '只讀了媒體報導，Cisco 的公告沒有打開。'
+  - short: 'PHP 修補 15 個漏洞'
+    keyword: 'PHP'
+    date: 2026-12-17
+    figures:
+    - label: '最高分'
+      value: '9.3'
+    - label: '漏洞'
+      value: '15 個漏洞'
+    - label: 'Critical'
+      value: '五個'
+    cve_ids:
+    - CVE-2026-151070
+    - CVE-2026-150630
+    - CVE-2026-151113
+    - CVE-2026-150691
+    - CVE-2026-128988
+    - CVE-2024-8928
+    cvss:
+    - score: 9.3
+      version: '4.0'
+      source: 'The Hacker News 引用 PHP 專案'
+    exploited: none_seen
+    exploited_detail: '報導寫目前沒有攻擊的通報。'
+    patch: released
+    patch_detail: '8.2.37、8.3.38、8.4.29、8.5.14、8.6.1。'
+    related: false
+    caveat: '只讀了媒體報導；要有非預設的設定才碰得到。'
+  - short: 'Dirty Wrap（Linux kTLS）'
+    keyword: 'KTLS'
+    date: 2026-12-16
+    figures:
+    - label: '程式碼存在的起點'
+      value: '2018 年 12 月'
+    cve_ids:
+    - CVE-2026-145930
+    - CVE-2024-0646
+    cvss: []
+    exploited: poc
+    exploited_detail: '有公開的攻擊程式；報導寫目前沒有攻擊的通報。'
+    patch: released
+    patch_detail: '上游的 stable kernel 已有修正；Red Hat、SUSE 的套件狀態今天沒有查到。'
+    related: true
+    caveat: '只讀了媒體報導；發行版的修補狀態沒有查到。'
+  - short: 'CISA KEV 新增 22 筆'
+    keyword: 'KEV'
+    date: 2026-12-16
+    figures:
+    - label: '新增'
+      value: '22 筆'
+    - label: '清單總數'
+      value: '1850 筆'
+    - label: '版本'
+      value: '2026.12.16'
+    cve_ids:
+    - CVE-2024-37152
+    - CVE-2024-38474
+    - CVE-2023-45648
+    - CVE-2026-41225
+    - CVE-2026-131524
+    - CVE-2026-142383
+    - CVE-2026-145705
+    - CVE-2026-120017
+    - CVE-2026-58072
+    - CVE-2026-58073
+    - CVE-2026-86934
+    - CVE-2025-29927
+    - CVE-2025-4576
+    - CVE-2025-4388
+    - CVE-2025-46337
+    - CVE-2022-0342
+    - CVE-2022-32793
+    - CVE-2022-26771
+    - CVE-2024-3157
+    - CVE-2025-54249
+    - CVE-2025-4123
+    - CVE-2024-25608
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 'CISA KEV 在 2026-12-16 收錄，代表已有實際被利用的證據；各筆怎麼被利用清單沒有寫。'
+    patch: unknown
+    patch_detail: '和我們有關的四筆（Argo CD、Apache HTTP Server、Tomcat、F5 BIG-IP）修正版本號今天沒有查。'
+    kev:
+    - cve_id: CVE-2024-37152
+      product: 'Argo CD'
+      due: 2026-12-19
+    - cve_id: CVE-2024-38474
+      product: 'Apache HTTP Server'
+      due: 2026-12-19
+    - cve_id: CVE-2023-45648
+      product: 'Apache Tomcat'
+      due: 2026-12-19
+    - cve_id: CVE-2026-41225
+      product: 'F5 BIG-IP'
+      due: 2026-12-19
+    related: true
+    caveat: '22 筆的原廠公告都沒有打開，修正版本號沒有查。'
+  taiwan:
+  - short: '宏碁資訊售票系統個資外洩'
+    keyword: 'ACERINFO'
+    kind: 個資
+    date: 2026-12-16
+    figures:
+    - label: '瑞奧遭攻擊'
+      value: '12 月 16 日'
+    - label: '事件首次揭露'
+      value: '12 月 14 日'
+    caveat: '只讀了 iThome 的報導；是哪一個漏洞報導沒有寫。'
+  - short: '臺灣生成式 AI 使用率過半'
+    keyword: 'TWNIC'
+    kind: 其他
+    date: 2026-12-17
+    figures:
+    - label: '使用率'
+      value: '52.45%'
+    - label: '每天使用'
+      value: '23.80%'
+    - label: '付費訂閱'
+      value: '13.18%'
+    caveat: '只讀了 iThome 的報導；TWNIC 的報告原文沒有打開。'
+  - short: '北榮二號雲啟用'
+    keyword: 'VGHTPE'
+    kind: 新功能
+    date: 2026-12-17
+    figures:
+    - label: '二號雲 GPU'
+      value: '16 張'
+    - label: '一號雲 GPU'
+      value: '32 張'
+    - label: '共用儲存'
+      value: '4.2 PB'
+    caveat: '只讀了報導的前半；用的平台軟體報導沒有寫。'
+  ai:
+  - short: 'IBM 量子業務目標'
+    keyword: 'QUANTUM'
+    date: 2026-12-10
+    figures:
+    - label: '5 年投資'
+      value: '100 億美元'
+    - label: '2030 年營收'
+      value: '接近 50 億美元'
+    - label: '參與的 NIST 標準'
+      value: '3 項'
+    caveat: '只讀了 iThome 的報導；OpenShift 的整合範圍報導沒有寫。'
+  - short: 'Sign in with Claude'
+    keyword: 'CLAUDE'
+    date: 2026-12-17
+    figures:
+    - label: '首批外掛'
+      value: '22 款'
+    caveat: '只讀了 iThome 的報導；企業方案能不能用報導沒有寫。'
+  - short: 'Gemini Live Duplex 1'
+    keyword: 'GEMINI'
+    date: 2026-12-16
+    figures:
+    - label: '語言'
+      value: '70 多種語言'
+    - label: '聲音'
+      value: '2,000 多種聲音'
+    - label: '快取輸入省下'
+      value: '95%'
+    caveat: '只讀了 iThome 的報導；Google 的公告沒有打開。'
+  ai_summary: 'IBM 量子業務目標、Sign in with Claude、Gemini Live Duplex 1'
