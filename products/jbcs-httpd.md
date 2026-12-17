@@ -4,14 +4,14 @@
 
 - 全名：Red Hat JBoss Core Services Apache HTTP Server
 - 原廠：Red Hat
-- 最後檢查：2026-12-17
-- 當天狀態：有更新
+- 最後檢查：2026-12-18
+- 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [Red Hat JBoss Core Services 文件首頁（含各 Service Pack Release Notes）](https://docs.redhat.com/en/documentation/red_hat_jboss_core_services) | 新版本 | — | 2.4.62 Service Pack 8 | 2026-12-03 | 已轉址 |
+| [Red Hat JBoss Core Services 文件首頁（含各 Service Pack Release Notes）](https://docs.redhat.com/en/documentation/red_hat_jboss_core_services) | 新版本 | — | 2.4.62 Service Pack 9 | 2026-12-16 | 已轉址 |
 | [Red Hat Product Errata，以產品 Red Hat JBoss Core Services 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:115150（另有 RHSA-2026:115147） | 2026-12-16 | 讀得到 |
 
 ## 最近動態
