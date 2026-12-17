@@ -3,20 +3,25 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-17
+- 最後檢查：2026-12-18
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.5，RHSA-2026:113676；文件站的 release notes 今天沒有重新讀） | 2026-12-14 | 打不開 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:115074（5.0.6，Important，2026-12-16）；同一天另有 RHSA-2026:115013（4.22.27）、RHSA-2026:115044（4.21.47）、RHSA-2026:115054（4.20.51）、RHSA-2026:115060（4.19.60） | 2026-12-16 | 讀得到 |
+| [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.6，RHSA-2026:115074；文件站的 release notes 今天沒有重新讀） | 2026-12-16 | 已轉址 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:113734（4.12.106，Critical，2026-12-17）；同一天另有 RHSA-2026:113735（4.12.106）、RHSA-2026:113736（4.12.106 security and extras）、RHSA-2026:115818（4.18.64 security and extras）、RHSA-2026:113728（4.14.81 security and extras）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-17 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-022（Updated December 11, 2026） | 2026-12-11 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-18
+
+- 安全公告：2026-12-17 發布 RHSA-2026:113734（4.12.106，Critical；含 kernel 的 CVE-2026-139281，9.1，與 CVE-2026-99362，9.4）、RHSA-2026:113735（4.12.106，Important；含 OLM 的 CVE-2026-133354，9.9）、RHSA-2026:113736（4.12.106 security and extras）、RHSA-2026:115818（4.18.64 security and extras）、RHSA-2026:113728（4.14.81 security and extras）。5.0 到 4.19 沒有新的修補版。來源：https://access.redhat.com/errata/RHSA-2026:113734 → [當天產品動態](../daily/2026-12-18/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：4.12、4.14、4.18 目前的支援階段沒有查；RHSA-2026:113727 與各份 RHBA 沒有打開；各份公告涵蓋哪些映像檔沒有逐一比對；文件站入口今天恢復了，release notes 沒有重新讀。
 
 ### 2026-12-17
 
