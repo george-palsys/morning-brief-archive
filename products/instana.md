@@ -3,16 +3,16 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-18
-- 當天狀態：無更新
+- 最後檢查：2026-12-19
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [Instana What's new](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-whats-new) | 新版本 | — | 1.0.329 | 2026-11-02 | 讀得到 |
-| [Instana Release notes(SaaS)](https://www.ibm.com/docs/en/instana-observability/saas?topic=release-notes) | 新版本 | — | Self-Hosted Standard Edition 1.15.1 / Custom Edition 1.12.1 / Classic 329 | 2026-11-11 | 讀得到 |
-| [Standard Edition release notes(Self-Hosted)](https://www.ibm.com/docs/en/instana-observability/standard/1.0.329?topic=releases-standard-edition-release-notes) | 新版本 | — | 1.15.1 | 2026-10-20 | 讀得到 |
+| [Instana Release notes(SaaS)](https://www.ibm.com/docs/en/instana-observability/saas?topic=release-notes) | 新版本 | — | Self-Hosted Standard Edition 1.16.1 / Custom Edition 1.13.1 / Classic Edition 329-1（頁面 Last Updated 2026-12-18） | 2026-12-18 | 讀得到 |
+| [Standard Edition release notes(Self-Hosted)](https://www.ibm.com/docs/en/instana-observability/standard/1.0.329?topic=releases-standard-edition-release-notes) | 新版本 | — | 1.16.1 | 2026-12-17 | 讀得到 |
 | [Instana Security and compliance](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-security-compliance) | 安全公告 | — | 頁面 Last Updated 2026-08-27 | 2026-08-27 | 讀得到 |
 | [Deprecated and removed features](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-deprecated-removed-features) | 生命週期 | — | 頁面 Last Updated 2026-11-05 | 2026-11-05 | 讀得到 |
 | [IBM Security Bulletins（查詢名稱 Instana）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7299558 | 2026-12-08 | 讀得到 |
@@ -20,6 +20,11 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-19
+
+- 新版本：Self-Hosted Standard Edition 1.16.1（17 December 2026，只能從 1.13.0 以後升級，內容是多個 CVE 的修補，沒有列編號）。發行說明總表（Last Updated 2026-12-18）另列 Custom Edition 1.13.1、Classic Edition（Docker）329-1。Standard Edition 1.16.0（頁面日期 26 November 2026，今天才比對到）：raw spans、synthetics 等資料改放 S3 相容的物件儲存（預設 SeaweedFS，升級時自動搬移）、離線打包可在 Windows 與 macOS 執行並支援續傳、離線套件加入 concert-gateway 映像。來源：https://www.ibm.com/docs/en/instana-observability/standard/1.0.329?topic=releases-standard-edition-release-notes → [當天產品動態](../daily/2026-12-19/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：1.16.1 修了哪些 CVE 頁面沒有列；1.16.0 是哪一天出現在頁面上的無法判斷；Custom Edition 1.13.1 與 Classic Edition 329-1 的日期與內容沒有讀。
 
 ### 2026-12-09
 

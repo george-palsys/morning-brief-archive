@@ -4,20 +4,25 @@
 
 - 全名：IBM Quantum Safe Explorer
 - 原廠：IBM
-- 最後檢查：2026-12-18
-- 當天狀態：無更新
+- 最後檢查：2026-12-19
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [Quantum Safe Explorer release notes](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=release-notes) | 新版本 | — | 2.3.3.2（讀自 What's new 頁） | 2026-11-30 | 讀得到 |
+| [Quantum Safe Explorer release notes](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=release-notes) | 新版本 | — | 2.4.0.0（讀自 What's new 頁） | 2026-12-18 | 讀得到 |
 | [Security Bulletin - IBM Quantum Safe Explorer is affected by multiple vulnerabilities（作為公告管道的範例）](https://www.ibm.com/support/pages/security-bulletin-ibm-quantum-safe-explorer-affected-multiple-vulnerabilities-1) | 安全公告 | — | node/7298642 | 2026-11-30 | 讀得到 |
 | [IBM Security Bulletins 入口，以產品名 Quantum Safe Explorer 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7300655 | 2026-12-15 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-19
+
+- 新版本：IBM Quantum Safe Explorer 2.4.0.0（Release date: 18 December 2026）。新增 Interface discovery 掃描（介面、通訊協定、傳輸層安全設定與密碼學資訊；可從 VS Code、Bob IDE 或命令列執行；結果有 Table 與 Map 檢視；CBOM 對齊 CycloneDX CBOM 2.0，檔名 interfaces_discovery_cbom.json）、Go 語言的密碼學分析、預設與自訂的掃描排除項目。來源：https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=release-notes → [當天產品動態](../daily/2026-12-19/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：Release notes 頁沒有跟著更新（Last Updated 2026-10-26）；支援的 Go 版本、離線安裝包與升級步驟沒有讀；沒有實際安裝。
 
 ### 2026-12-16
 
