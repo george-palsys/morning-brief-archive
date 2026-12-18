@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-18
-- 當天狀態：有更新
+- 最後檢查：2026-12-19
+- 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
 
@@ -37,7 +37,7 @@
 - GitHub Actions：無更新
 - Azure DevOps：無更新
 - Tekton：無更新
-- OpenShift Pipelines：有更新
+- OpenShift Pipelines：無更新
 - Argo CD：無更新
 - OpenShift GitOps：無更新
 - Flux：無更新
@@ -155,6 +155,6 @@
 - 新版本：Argo CD，Argo CD 三條維護線同時出 patch：v3.6.2、v3.5.8、v3.4.14。來源：https://github.com/argoproj/argo-cd/releases/tag/v3.6.2 → [當天產品動態](../daily/2026-11-20/products.md)
 - 新版本：Sonatype Nexus Repository，Nexus Repository 3.98.3 發布，修正搜尋索引重建造成的多餘資料庫寫入與索引膨脹。來源：https://help.sonatype.com/en/sonatype-nexus-repository-3-98-0-release-notes.html → [當天產品動態](../daily/2026-11-20/products.md)
 - 安全公告（建立基準時看到，不算當天更新）：Flux，建立基準時看到的最新公告：GHSA-mwcp-qpcg-fr7c（Improper network isolation allows event spoofing, DoS and unauthorized status updates）。不在最近 7 天內，不列為更新。來源：https://github.com/fluxcd/flux2/security/advisories
-- 安全公告（建立基準時看到，不算當天更新）：Harbor，建立基準時看到的最新公告：GHSA-w5fq-xrhj-j7g2（A system robot with user:update makes itself a system administrator）。不在最近 7 天內，不列為更新。來源：https://github.com/goharbor/harbor/security/advisories
+- 安全公告（建立基準時看到，不算當天更新）：Flux，建立基準時看到的最新公告：GHSA-w5fq-xrhj-j7g2（A system robot with user:update makes itself a system administrator）。不在最近 7 天內，不列為更新。來源：https://github.com/goharbor/harbor/security/advisories
 - 無法確認（個別來源，產品狀態不受影響）：GitLab，GitLab 19.6 的 deprecations and removals 頁與 upgrade notes 沒有打開，移除與棄用項目未逐項確認。
 - 無法確認（個別來源，產品狀態不受影響）：Argo CD，CVE-2026-77299 的嚴重度與 CVSS，release 頁沒有寫，未查到。
