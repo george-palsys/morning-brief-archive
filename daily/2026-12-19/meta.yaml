@@ -1,0 +1,380 @@
+title: 晨報 2026-12-19
+date: '2026-12-19'
+weekday: 星期六
+type: morning-brief
+collected_at: '2026-12-19T02:10:00+08:00'
+cve_ids:
+- CVE-2026-140094
+- CVE-2026-139281
+- CVE-2026-133354
+- CVE-2026-19706
+- CVE-2026-39821
+- CVE-2026-33814
+- CVE-2026-78659
+- CVE-2025-47907
+- CVE-2026-139120
+- CVE-2026-99362
+- CVE-2026-89972
+- CVE-2026-47766
+- CVE-2026-90011
+- CVE-2026-35469
+- CVE-2026-78667
+- CVE-2026-155066
+- CVE-2026-123007
+- CVE-2026-123633
+- CVE-2026-114938
+- CVE-2026-114942
+- CVE-2026-143945
+- CVE-2026-0342
+- CVE-2026-133146
+- CVE-2026-151754
+- CVE-2026-154269
+- CVE-2026-80325
+- CVE-2026-80326
+- CVE-2026-149556
+- CVE-2026-149565
+- CVE-2026-149557
+- CVE-2026-149558
+- CVE-2026-149568
+- CVE-2026-149559
+- CVE-2026-150577
+- CVE-2026-150543
+- CVE-2026-150536
+- CVE-2026-150582
+products:
+- OpenShift
+- Instana
+- QSE
+- NKP
+tags:
+- OpenShift
+- CVE-2026-140094
+- CVE-2026-133354
+- CVE-2026-139281
+- CVE-2026-99362
+- TemplateInstance
+- Instana
+- Standard Edition
+- stanctl
+- SeaweedFS
+- QSE
+- Quantum Safe Explorer
+- Interface discovery
+- CBOM
+- CycloneDX
+- NKP
+- Nutanix
+- NGINX
+- CVE-2026-123007
+- CVE-2026-123633
+- Coverity
+- Polaris
+- JFrog Artifactory
+- CISA KEV
+- Ping Identity
+- PingAM
+- CVE-2026-133146
+- Barracuda
+- CVE-2026-151754
+- Drupal
+- CVE-2026-154269
+- Node.js
+- CVE-2026-143945
+- VMware
+- ESXi
+- vCenter
+- CVE-2026-149556
+- Apache Traffic Server
+- CVE-2026-150577
+- Istio
+- 後量子密碼
+- X25519MLKEM768
+- Kubernetes
+- Workload-Aware Scheduling
+- CWE Top 25
+- MITRE
+- TeamT5
+- APT
+- 票交所
+- 電子支票
+- OpenAI
+- GPT-Live-1.2
+- Mistral
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- Instana
+- QSE
+- NKP
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: products
+  title: 'OpenShift 一般使用者可變叢集管理員'
+  summary: 'OpenShift 4.14、4.16、4.17、4.18 的安全更新都修了 CVE-2026-140094（CVSS 9.9）：有建立 template 權限的一般使用者可以變成叢集管理員。5.0 到 4.19 修了沒有，今天沒有查。'
+  facts:
+  - label: CVE-2026-140094 的 CVSS
+    value: '9.9'
+    source: https://access.redhat.com/errata/RHSA-2026:116567
+  - label: 公開日
+    value: '2026-11-30'
+    source: https://access.redhat.com/errata/RHSA-2026:116567
+  - label: 4.17 線修正版
+    value: '4.17.62'
+    source: https://access.redhat.com/errata/RHSA-2026:116567
+  - label: 4.16 線修正版
+    value: '4.16.79'
+    source: https://access.redhat.com/errata/RHSA-2026:116567
+display:
+  products:
+  - short: 'OpenShift 4.17.62 等'
+    keyword: 'OCP417'
+    date: 2026-12-18
+    figures:
+    - label: 'CVE-2026-140094 的 CVSS'
+      value: '9.9'
+    - label: '今天的版本'
+      value: '4.17.62'
+    - label: 'Critical 的那一份'
+      value: '4.14.81'
+    caveat: '只影響 4.14、4.16、4.17、4.18；5.0 到 4.19 修了沒有沒有查。'
+  - short: 'Instana 自架版 1.16.1'
+    keyword: 'INSTANA'
+    date: 2026-12-17
+    figures:
+    - label: 'Standard Edition'
+      value: '1.16.1'
+    - label: 'Custom Edition'
+      value: '1.13.1'
+    - label: '可升級的最舊版本'
+      value: '1.13.0'
+    caveat: '1.16.1 修了哪些 CVE 頁面沒有列；沒有實際升級。'
+  - short: 'QSE 2.4.0.0'
+    keyword: 'QSE240'
+    date: 2026-12-18
+    figures:
+    - label: '版本'
+      value: '2.4.0.0'
+    - label: 'CBOM 格式'
+      value: 'CycloneDX CBOM 2.0'
+    - label: '新支援的語言'
+      value: 'Go'
+    caveat: '只讀了 What''s new 頁；沒有實際安裝。'
+  - short: 'NKP 的 NGINX 公告更新'
+    keyword: 'NKP0066'
+    date: 2026-12-18
+    figures:
+    - label: '公告版本'
+      value: 'Version 1.2'
+    - label: '2.19.x 修正版預計'
+      value: '2027 年 1 月底'
+    - label: '替代做法'
+      value: 'No Workaround Available'
+    caveat: '修正版欄位讀自 PDF 轉出的文字，請以原件為準。'
+  knowledge:
+  - short: 'Istio 後量子密碼進度'
+    keyword: 'ISTIOPQC'
+    date: 2026-12-18
+    figures:
+    - label: '預設支援的版本'
+      value: 'Istio 1.32'
+    - label: '金鑰交換'
+      value: 'X25519MLKEM768'
+    - label: '可手動設定的版本'
+      value: '1.26'
+    caveat: 'OpenShift Service Mesh 對應哪一版沒有查；沒有實際設定。'
+  - short: 'K8s v1.38 整組排程 Beta'
+    keyword: 'K8S138'
+    date: 2026-12-17
+    figures:
+    - label: '版本'
+      value: 'v1.38'
+    - label: '階段'
+      value: 'Beta'
+    - label: 'API'
+      value: 'scheduling.k8s.io/v1beta1'
+    caveat: '預設關閉；OpenShift 與 RKE2 的對應版本沒有查。'
+  - short: '2026 年 CWE Top 25'
+    keyword: 'CWETOP25'
+    date: 2026-12-18
+    figures:
+    - label: '分析的 CVE 紀錄'
+      value: '81,550 筆'
+    - label: '第 1 名'
+      value: 'XSS（CWE-79）'
+    - label: 'CSRF 的名次'
+      value: '第 44'
+    caveat: '只讀了 iThome 的報導，MITRE 的原始頁面沒有打開。'
+  cve:
+  - short: 'KEV 新增 PingAM 等 3 筆'
+    keyword: 'KEV1217'
+    date: 2026-12-17
+    figures:
+    - label: 'KEV 總筆數'
+      value: '1853 筆'
+    - label: '新增'
+      value: '3 筆'
+    - label: '到期日'
+      value: '2026-12-20'
+    cve_ids:
+    - CVE-2026-133146
+    - CVE-2026-151754
+    - CVE-2026-154269
+    - CVE-2026-80325
+    - CVE-2026-80326
+    cvss:
+    - score: 9.5
+      version: null
+      source: 'The Hacker News / SecurityWeek'
+    - score: 9.2
+      version: null
+      source: 'The Hacker News / SecurityWeek'
+    - score: 5.3
+      version: null
+      source: 'The Hacker News'
+    exploited: confirmed
+    exploited_detail: '三筆都在 2026-12-17 被 CISA KEV 收錄。'
+    patch: released
+    patch_detail: 'Barracuda 與 Drupal 有修正；PingAM 沒有公開確認的修正版。'
+    kev:
+    - cve_id: CVE-2026-133146
+      product: 'Ping Identity PingAM'
+      due: 2026-12-20
+    - cve_id: CVE-2026-151754
+      product: 'Barracuda Email Security Gateway'
+      due: 2026-12-20
+    - cve_id: CVE-2026-154269
+      product: 'Drupal core'
+      due: 2026-12-20
+    related: false
+    caveat: '只讀了媒體報導與 CISA 的清單，原廠公告沒有打開。'
+  - short: 'Node.js 26 JSON 漏洞'
+    keyword: 'NODE26'
+    date: 2026-12-17
+    figures:
+    - label: 'CVSS'
+      value: '9.8'
+    - label: '修正版'
+      value: '26.15.1'
+    - label: '不受影響'
+      value: 'Node.js 22 與 24'
+    cve_ids:
+    - CVE-2026-143945
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'OpenJS（The Hacker News 引用）'
+    exploited: poc
+    exploited_detail: '有一次在特定條件下成功的遠端執行示範；報導寫沒有已知的攻擊。'
+    patch: released
+    patch_detail: 'Node.js 26.15.1；alpha 版是 27.0.0-alpha.0.4.0。'
+    related: false
+    caveat: '只讀了媒體報導，Node.js 的發行公告沒有打開。'
+  - short: 'VMware 修補 13 個漏洞'
+    keyword: 'VMWARE'
+    date: 2026-12-18
+    figures:
+    - label: '修補的漏洞'
+      value: '13 個'
+    - label: '最高 CVSS'
+      value: '9.3'
+    - label: 'vCenter 修正版'
+      value: 'vCenter 8.0 U3n'
+    cve_ids:
+    - CVE-2026-149556
+    - CVE-2026-149557
+    - CVE-2026-149558
+    - CVE-2026-149568
+    - CVE-2026-149559
+    - CVE-2026-149565
+    cvss:
+    - score: 9.3
+      version: null
+      source: 'The Hacker News'
+    - score: 8.8
+      version: null
+      source: 'The Hacker News'
+    - score: 8.1
+      version: null
+      source: 'The Hacker News'
+    exploited: unknown
+    exploited_detail: '報導讀到的部分沒有寫攻擊現況。'
+    patch: released
+    patch_detail: 'ESXi、vCenter、Workstation、Fusion 等有修正版；VCF 9.0 的修補還在等。'
+    related: true
+    caveat: '只讀了媒體報導，Broadcom 的公告沒有打開。'
+  - short: 'Traffic Server 修補'
+    keyword: 'ATS'
+    date: 2026-12-18
+    figures:
+    - label: '修補的漏洞'
+      value: '39 個'
+    - label: 'CVSS 3.1'
+      value: '10.0'
+    - label: 'CVSS 4.0'
+      value: '7.8'
+    cve_ids:
+    - CVE-2026-150577
+    - CVE-2026-150543
+    - CVE-2026-150536
+    - CVE-2026-150582
+    cvss:
+    - score: 10.0
+      version: '3.1'
+      source: 'The Hacker News'
+    - score: 7.8
+      version: '4.0'
+      source: 'The Hacker News'
+    exploited: none_seen
+    exploited_detail: '報導寫沒有被利用的跡象。'
+    patch: released
+    patch_detail: '9.2.17 與 10.2.2。'
+    related: false
+    caveat: '只讀了媒體報導，Apache 的公告沒有打開。'
+  taiwan:
+  - short: 'TeamT5 亞太威脅報告'
+    keyword: 'TEAMT5'
+    kind: 入侵
+    date: 2026-12-18
+    figures:
+    - label: '臺灣遭 APT 攻擊'
+      value: '193 起'
+    - label: '全年攻擊行動'
+      value: '474 起'
+    - label: '已被利用但不在 KEV'
+      value: '14 個'
+    caveat: '只讀了 iThome 的報導，TeamT5 的報告原文沒有打開。'
+  - short: '票交所電子支票時程'
+    keyword: 'ECHECK'
+    kind: 政策
+    date: 2026-12-18
+    figures:
+    - label: '試營運'
+      value: '2027 年 7 月'
+    - label: '支持的金融機構'
+      value: '39 家'
+    - label: '決標金額'
+      value: '約 2,505 萬元'
+    caveat: '只讀了 iThome 的報導；介接規格與簽章演算法報導沒有寫。'
+  ai:
+  - short: 'OpenAI GPT-Live-1.2'
+    keyword: 'GPTLIVE'
+    date: 2026-12-18
+    figures:
+    - label: '聲音'
+      value: '41 種'
+    - label: '語言'
+      value: '11 種'
+    - label: 'API 的聲音'
+      value: '40 種'
+    caveat: '只讀了 OpenAI 的公告，沒有實際使用。'
+  - short: 'Mistral 兩個開放權重模型'
+    keyword: 'MISTRAL'
+    date: 2026-12-17
+    figures:
+    - label: 'Flash 5 的參數'
+      value: '422B'
+    caveat: '只讀了 TechCrunch 的報導；授權條款與硬體需求沒有讀到。'
+  ai_summary: 'OpenAI GPT-Live-1.2、Mistral 兩個開放權重模型'
