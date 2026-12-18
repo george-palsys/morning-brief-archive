@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-18
+- 最後檢查：2026-12-19
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,17 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.6，RHSA-2026:115074；文件站的 release notes 今天沒有重新讀） | 2026-12-16 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:113734（4.12.106，Critical，2026-12-17）；同一天另有 RHSA-2026:113735（4.12.106）、RHSA-2026:113736（4.12.106 security and extras）、RHSA-2026:115818（4.18.64 security and extras）、RHSA-2026:113728（4.14.81 security and extras）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-17 | 讀得到 |
-| [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-022（Updated December 11, 2026） | 2026-12-11 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:116567（4.17.62，Important，2026-12-18）；同一天另有 RHSA-2026:116568（4.17.62 security and extras）、RHSA-2026:115936（4.16.79）、RHSA-2026:115937（4.16.79 security and extras）；2026-12-17 另有 RHSA-2026:113726（4.14.81，Critical）、RHSA-2026:113727（4.14.81）、RHSA-2026:115817（4.18.64）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-18 | 讀得到 |
+| [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-023（PHP，Important，December 16, 2026） | 2026-12-16 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-19
+
+- 安全公告：2026-12-18 發布 RHSA-2026:116567（4.17.62，Important）、RHSA-2026:116568（4.17.62 security and extras）、RHSA-2026:115936（4.16.79，Important）、RHSA-2026:115937（4.16.79 security and extras）；2026-12-17 較晚出現 RHSA-2026:113726（4.14.81，Critical）、RHSA-2026:113727（4.14.81，Important）、RHSA-2026:115817（4.18.64，Important）。四條線都修 CVE-2026-140094（openshift-apiserver 的 TemplateInstance，有建立 template 權限的使用者可以取得叢集管理員權限，CVSS 9.9）。另有 4.19 與 4.18 的生命週期通知 RHBA-2026:118214、RHBA-2026:118213（只看了標題）。5.0 到 4.19 沒有新的修補版。來源：https://access.redhat.com/errata/RHSA-2026:116567 → [當天產品動態](../daily/2026-12-19/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：CVE-2026-140094 在 5.0 到 4.19 各條線的修補狀態沒有查；緩解方法的知識庫文章、兩份生命週期通知、RHSB-2026-023 與各份 RHBA 沒有打開；其餘 CVE 的頁面沒有逐一查。
 
 ### 2026-12-18
 

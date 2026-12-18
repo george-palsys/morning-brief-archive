@@ -4,19 +4,24 @@
 
 - 全名：Nutanix Kubernetes Platform
 - 原廠：Nutanix
-- 最後檢查：2026-12-18
-- 當天狀態：無更新
+- 最後檢查：2026-12-19
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [Nutanix Community Product Updates（NKP 各版公告）](https://next.nutanix.com/product-updates) | 新版本 | — | Nutanix Kubernetes Platform (NKP) 2.19 | 2026-10-20 | 讀得到 |
-| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | #0066（Critical，Dec 12, 2026，Version 1.1，CVE-2026-123007、CVE-2026-123633）；另有 #0069（Dec 11, 2026，新公告，CVE-2026-139281）、#0060（Dec 11, 2026，Version 1.5） | 2026-12-12 | 讀得到 |
+| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | 清單最上面五份的日期都是 Dec 18, 2026：#0064（High，Version 1.5，NKP 不受影響）、#0061（Critical，Version 1.6）、#0065（High，沒有讀）、#0066（Critical，Version 1.2，CVE-2026-123007、CVE-2026-123633）、#0069（Critical，Version 1.2，CVE-2026-139281） | 2026-12-18 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-19
+
+- 安全公告：Nutanix #0066（NGINX 的 HTTP/2 漏洞，CVE-2026-123007、CVE-2026-123633，Critical）更新到 Version 1.2（December 17, 2026）：NKP 2.17.x、2.18.x、2.19.x 受影響，No Workaround Available；修正版 NKP 2.19.x 預計 2027 年 1 月底、NKP 2.20.x 預計 2027 年 2 月底（讀自 PDF 轉出的文字）。#0069（CVE-2026-139281）Version 1.2：NKP 2.18、2.19，替代做法 Under investigation / Block IPv6，修正版 Pending。#0061（Brotli）Version 1.6，沒有新內容。#0064（Java4Shell）Version 1.5：NKP Not Impacted。來源：https://portal.nutanix.com/page/security/security-advisories/list → [當天產品動態](../daily/2026-12-19/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：#0065 沒有讀；#0066 的修正版欄位是照 PDF 轉出文字的順序對起來的，2.17.x 與 2.18.x 的修正版沒有讀到；2.16.x 的附註內容沒有讀清楚。
 
 ### 2026-12-13
 
