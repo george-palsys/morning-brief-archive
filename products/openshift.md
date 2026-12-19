@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-19
+- 最後檢查：2026-12-20
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,17 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.6，RHSA-2026:115074；文件站的 release notes 今天沒有重新讀） | 2026-12-16 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:116567（4.17.62，Important，2026-12-18）；同一天另有 RHSA-2026:116568（4.17.62 security and extras）、RHSA-2026:115936（4.16.79）、RHSA-2026:115937（4.16.79 security and extras）；2026-12-17 另有 RHSA-2026:113726（4.14.81，Critical）、RHSA-2026:113727（4.14.81）、RHSA-2026:115817（4.18.64）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-18 | 讀得到 |
-| [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-023（PHP，Important，December 16, 2026） | 2026-12-16 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:119033（4.12 的 dpdk-base extras，2026-12-19）；2026-12-18 另有 RHSA-2026:116565（4.17.62，Critical）、RHSA-2026:115935（4.16.79，Critical）、RHSA-2026:115812（4.18.64，Critical）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-19 | 讀得到 |
+| [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-024（DirtyWrap，Important，December 16, 2026） | 2026-12-16 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-20
+
+- 安全公告：2026-12-18 發布 RHSA-2026:115812（4.18.64，Critical，19 個 CVE）、RHSA-2026:116565（4.17.62，Critical，60 個 CVE）、RHSA-2026:115935（4.16.79，Critical，30 個 CVE），都修 kernel 的 CVE-2026-139120（9.8）、CVE-2026-99362（9.4）、CVE-2026-139281（9.1）。Red Hat Security Bulletins 新增 RHSB-2026-024（Dirty Wrap，CVE-2026-145930，Important，Ongoing），直接受影響的產品列了 OpenShift Container Platform 5 與 4。2026-12-19 另有五份 RHBA（dpdk-base 與 openperouter-operator 的 extras，只看了標題）。5.0 到 4.19 沒有新的修補版。來源：https://access.redhat.com/errata/RHSA-2026:116565 → [當天產品動態](../daily/2026-12-20/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：同一版本號的 Critical 與 Important 兩份公告涵蓋的映像沒有逐一比對；Dirty Wrap 修在哪一版 OpenShift 沒有讀到；各個 CVE 的 Red Hat 頁面沒有逐一打開；五份 RHBA 只看了標題。
 
 ### 2026-12-19
 
