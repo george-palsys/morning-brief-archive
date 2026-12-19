@@ -1,0 +1,375 @@
+title: 晨報 2026-12-20
+date: '2026-12-20'
+weekday: 星期日
+type: morning-brief
+collected_at: '2026-12-20T02:10:00+08:00'
+cve_ids:
+- CVE-2026-99362
+- CVE-2026-139281
+- CVE-2026-139120
+- CVE-2026-89972
+- CVE-2026-90011
+- CVE-2026-47766
+- CVE-2026-94300
+- CVE-2026-4892
+- CVE-2026-8458
+- CVE-2026-8286
+- CVE-2026-145930
+- CVE-2026-123633
+- CVE-2026-123007
+- CVE-2026-114938
+- CVE-2026-98432
+- CVE-2026-0342
+- CVE-2026-146868
+- CVE-2026-146888
+- CVE-2026-146879
+- CVE-2026-146859
+- CVE-2026-146857
+- CVE-2026-155117
+- CVE-2026-155111
+- CVE-2026-155112
+- CVE-2026-155121
+- CVE-2026-155120
+- CVE-2026-155119
+- CVE-2026-152070
+- CVE-2026-152079
+- CVE-2026-80325
+- CVE-2026-80326
+- CVE-2025-32711
+products:
+- OpenShift
+- Concert
+tags:
+- OpenShift
+- CVE-2026-99362
+- CVE-2026-139281
+- CVE-2026-139120
+- RHSB-2026-024
+- Dirty Wrap
+- CVE-2026-145930
+- kernel
+- Concert
+- NGINX
+- HTTP/2
+- CVE-2026-123633
+- CVE-2026-123007
+- Java4Shell
+- CVE-2026-114938
+- JFrog Artifactory
+- RKE2
+- CISA KEV
+- Mitel
+- MiCollab
+- MiVoice
+- CVE-2026-146868
+- CVE-2026-146888
+- Acronis
+- cPanel
+- CVE-2026-152070
+- CVE-2026-152079
+- PingIDM
+- Linux kernel
+- TCP
+- MPTCP
+- CVE-2026-98432
+- Project Zero
+- LiteLLM
+- AI 閘道
+- Kubernetes
+- AtomicWriteVolumeUserFields
+- KEP-5936
+- Pod Security Standard
+- GitHub
+- PowerShell
+- 社交工程
+- Go 1.28
+- ML-DSA-44
+- 後量子密碼
+- 安碁資訊
+- AI 紅隊
+- OWASP
+- MITRE ATLAS
+- 創泓科技
+- 奧義維度
+- DDaaS
+- 無人機
+- Xcode
+- GitHub Copilot
+- EFF
+- Google
+- Just the Links
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+- Concert
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: products
+  title: 'OpenShift 三條線的 Critical 更新'
+  summary: 'OpenShift 4.18.64、4.17.62、4.16.79 各多了一份 Critical 的安全公告（2026-12-18），修 kernel 的 CVE-2026-99362（CVSS 9.4）等。還在這三條線的客戶要排更新；5.0 到 4.19 沒有新的修補版。'
+  facts:
+  - label: CVE-2026-99362 的 CVSS
+    value: '9.4'
+    source: https://access.redhat.com/errata/RHSA-2026:116565
+  - label: 4.18 線
+    value: '4.18.64'
+    source: https://access.redhat.com/errata/RHSA-2026:116565
+  - label: 4.17 線
+    value: '4.17.62'
+    source: https://access.redhat.com/errata/RHSA-2026:116565
+  - label: 4.16 線
+    value: '4.16.79'
+    source: https://access.redhat.com/errata/RHSA-2026:116565
+display:
+  products:
+  - short: 'OpenShift 4.18.64 等'
+    keyword: 'OCP418'
+    date: 2026-12-18
+    figures:
+    - label: 'CVE-2026-99362 的 CVSS'
+      value: '9.4'
+    - label: '等級'
+      value: 'Critical'
+    - label: '4.17.62 列的 CVE'
+      value: '60 個'
+    caveat: '只影響 4.16、4.17、4.18；Dirty Wrap 修在哪一版沒有讀到。'
+  - short: 'Concert 兩份安全公告'
+    keyword: 'CONCERT'
+    date: 2026-12-18
+    figures:
+    - label: 'CVSS'
+      value: '8.1'
+    - label: '受影響版本'
+      value: '1.0.0 - 3.1.0.4-patch01'
+    - label: '替代做法'
+      value: 'None'
+    caveat: '修正版編號和文件站對不起來，升到哪一版沒有查到。'
+  knowledge:
+  - short: 'K8s volume 檔案擁有者'
+    keyword: 'K8SVOL'
+    date: 2026-12-18
+    figures:
+    - label: '版本'
+      value: 'v1.38'
+    - label: '階段'
+      value: 'Beta'
+    - label: 'feature gate'
+      value: 'AtomicWriteVolumeUserFields'
+    caveat: 'OpenShift 與 RKE2 的對應版本沒有查；沒有實際設定。'
+  - short: 'GitHub issue 假修正'
+    keyword: 'FAKEFIX'
+    date: 2026-12-19
+    figures:
+    - label: '惡意留言'
+      value: '50 則'
+    - label: '帳號'
+      value: '36 個'
+    - label: 'repository'
+      value: '45 個'
+    caveat: '只讀了 BleepingComputer 報導的前半；完整的專案清單報導沒有列。'
+  - short: 'Go 1.28 候選版本'
+    keyword: 'GO128'
+    date: 2026-12-18
+    figures:
+    - label: '建置速度'
+      value: '約 20%'
+    - label: '後量子簽章'
+      value: 'ML-DSA-44'
+    - label: '正式版預計'
+      value: '2027 年 2 月'
+    caveat: '只讀了 iThome 的報導；仍是候選版本。'
+  cve:
+  - short: 'KEV 新增 Mitel 8 筆'
+    keyword: 'KEVMITEL'
+    date: 2026-12-18
+    figures:
+    - label: 'KEV 總筆數'
+      value: '1861 筆'
+    - label: 'Mitel 新增'
+      value: '8 筆'
+    - label: '到期日'
+      value: '2026-12-21'
+    cve_ids:
+    - CVE-2026-146868
+    - CVE-2026-146888
+    - CVE-2026-146879
+    - CVE-2026-146859
+    - CVE-2026-146857
+    - CVE-2026-155117
+    - CVE-2026-155111
+    - CVE-2026-155112
+    - CVE-2026-155121
+    - CVE-2026-155120
+    - CVE-2026-155119
+    cvss:
+    - score: 9.9
+      version: null
+      source: 'The Hacker News'
+    - score: 9.0
+      version: null
+      source: 'The Hacker News'
+    - score: 8.8
+      version: null
+      source: 'The Hacker News'
+    exploited: confirmed
+    exploited_detail: '八筆都在 2026-12-18 被 CISA KEV 收錄，Mitel 確認正被利用。'
+    patch: released
+    patch_detail: 'MiCollab 10.3 HF1（10.3.0.105）或更新；MiVB SVI R2.1.0.9-6 或更新。'
+    kev:
+    - cve_id: CVE-2026-146888
+      product: 'Mitel MiCollab'
+      due: 2026-12-21
+    - cve_id: CVE-2026-146879
+      product: 'Mitel MiCollab'
+      due: 2026-12-21
+    - cve_id: CVE-2026-146868
+      product: 'Mitel MiCollab and MiVoice'
+      due: 2026-12-21
+    - cve_id: CVE-2026-146859
+      product: 'Mitel MiCollab'
+      due: 2026-12-21
+    - cve_id: CVE-2026-146857
+      product: 'Mitel MiCollab'
+      due: 2026-12-21
+    - cve_id: CVE-2026-155117
+      product: 'Mitel MiCollab'
+      due: 2026-12-21
+    - cve_id: CVE-2026-155111
+      product: 'Mitel MiCollab'
+      due: 2026-12-21
+    - cve_id: CVE-2026-155112
+      product: 'Mitel MiCollab'
+      due: 2026-12-21
+    related: false
+    caveat: '只讀了媒體報導與 CISA 的清單，Mitel 的公告沒有打開。'
+  - short: 'KEV 新增 Acronis 2 筆'
+    keyword: 'ACRONIS'
+    date: 2026-12-18
+    figures:
+    - label: 'CVSS'
+      value: '8.8'
+    - label: '修正版'
+      value: '1.9.3.1039（HF5）'
+    - label: '到期日'
+      value: '2027-01-01'
+    cve_ids:
+    - CVE-2026-152070
+    - CVE-2026-152079
+    - CVE-2026-80325
+    - CVE-2026-80326
+    cvss:
+    - score: 8.8
+      version: null
+      source: 'SecurityWeek'
+    exploited: confirmed
+    exploited_detail: '兩筆都在 2026-12-18 被 CISA KEV 收錄；Acronis 說是有限、鎖定特定對象的攻擊。'
+    patch: released
+    patch_detail: '1.9.3.1039（HF5）；1.9.4 的修補還沒有出。'
+    kev:
+    - cve_id: CVE-2026-152070
+      product: 'Acronis Backup'
+      due: 2027-01-01
+    - cve_id: CVE-2026-152079
+      product: 'Acronis Backup'
+      due: 2027-01-01
+    related: false
+    caveat: '只讀了媒體報導與 CISA 的清單，Acronis 的公告沒有打開。'
+  - short: 'Linux kernel TCP 漏洞'
+    keyword: 'TCPUAF'
+    date: 2026-12-19
+    figures:
+    - label: 'CVSS'
+      value: '9.8'
+    - label: '存在的起點'
+      value: 'kernel 4.4'
+    - label: '修正的穩定版之一'
+      value: '7.2.10'
+    cve_ids:
+    - CVE-2026-98432
+    cvss:
+    - score: 9.8
+      version: null
+      source: 'Linux kernel 團隊（The Hacker News 引用）'
+    exploited: poc
+    exploited_detail: '在改過的 kernel 上觸發記憶體錯誤的實驗室測試；報導寫沒有已知的攻擊。'
+    patch: released
+    patch_detail: '穩定版 7.2.10、6.12.113、6.6.159 等；RHEL 與 OpenShift 照 Red Hat 的公告，裝完要重開機。'
+    related: true
+    caveat: '只讀了媒體報導；測試用的是改過的 kernel。'
+  - short: 'LiteLLM proxy 漏洞'
+    keyword: 'LITELLM'
+    date: 2026-12-18
+    figures:
+    - label: '安全公告'
+      value: '五份'
+    - label: '最高分'
+      value: '9.9'
+    - label: '修正版之一'
+      value: '1.114.1'
+    cve_ids: []
+    cvss:
+    - score: 9.9
+      version: null
+      source: 'The Hacker News'
+    - score: 9.8
+      version: null
+      source: 'The Hacker News'
+    - score: 8.8
+      version: null
+      source: 'The Hacker News'
+    exploited: unknown
+    exploited_detail: '報導讀到的部分沒有寫攻擊現況。'
+    patch: released
+    patch_detail: '1.108.33、1.112.9、1.113.7、1.114.1。'
+    related: false
+    caveat: '只讀了媒體報導的前段；CVE 編號沒有讀到。'
+  taiwan:
+  - short: '安碁談 AI 紅隊演練'
+    keyword: 'ACERAI'
+    kind: 其他
+    date: 2026-12-19
+    figures:
+    - label: '經歷 AI 代理安全事件的組織'
+      value: '65%'
+    - label: 'AI 找漏洞的最低成本'
+      value: '0.1 美元'
+    - label: '人工的成本'
+      value: '5 美元'
+    caveat: '成本數字是安碁內部測試；只讀了 iThome 的報導。'
+  - short: '無人機偵測即服務 DDaaS'
+    keyword: 'DDAAS'
+    kind: 新功能
+    date: 2026-12-18
+    figures:
+    - label: '開始提供'
+      value: '2027 年第一季'
+    - label: '最遠偵測距離'
+      value: '40 公里'
+    - label: '同時偵測'
+      value: '20 架以上'
+    caveat: '規格是業者在發表會上的說法；只讀了 iThome 的報導。'
+  ai:
+  - short: 'Xcode 整合 Copilot'
+    keyword: 'XCODE'
+    date: 2026-12-18
+    figures:
+    - label: '版本'
+      value: 'Xcode 27.3'
+    - label: '需要的系統'
+      value: 'macOS Tahoe 26.6'
+    - label: '正式版發布'
+      value: '12 月 14 日'
+    caveat: '只讀了 iThome 的報導，沒有實際使用。'
+  - short: 'EFF 要 Google 可關 AI'
+    keyword: 'EFF'
+    date: 2026-12-18
+    figures:
+    - label: '和解金額'
+      value: '$1 billion'
+    - label: '延伸套件'
+      value: 'Just the Links'
+    caveat: '只讀了 TechCrunch 報導的前半。'
+  ai_summary: 'Xcode 27.3 內建 GitHub Copilot、EFF 要 Google 可關掉搜尋 AI'
