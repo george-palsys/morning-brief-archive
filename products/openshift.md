@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-20
+- 最後檢查：2026-12-21
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,17 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.6，RHSA-2026:115074；文件站的 release notes 今天沒有重新讀） | 2026-12-16 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHBA-2026:119033（4.12 的 dpdk-base extras，2026-12-19）；2026-12-18 另有 RHSA-2026:116565（4.17.62，Critical）、RHSA-2026:115935（4.16.79，Critical）、RHSA-2026:115812（4.18.64，Critical）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-19 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:119742（4.16 的 topology aware lifecycle manager extras，Important，2026-12-20）；同一天另有 RHSA-2026:119604（4.14）、RHSA-2026:119603（4.12）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-20 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-024（DirtyWrap，Important，December 16, 2026） | 2026-12-16 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-21
+
+- 安全公告：2026-12-20 發布 RHSA-2026:119742（4.16）、RHSA-2026:119604（4.14）、RHSA-2026:119603（4.12），都是 Topology Aware Lifecycle Manager（TALM）的 CNF vRAN extras 更新，等級 Important，各修一個 CVE-2026-155150（CVSS 3.1 9.9，CWE-269，Red Hat 標為 draft）。只影響在 ACM hub 上裝了 TALM Operator 的環境。緩解方法見 RHSB-2026-022（今天沒有重讀）。同一天另有四份 RHBA（latency tests 與 dpdk-base 的 extras，只看了標題）。5.0 到 4.19 沒有新的修補版。來源：https://access.redhat.com/errata/RHSA-2026:119742 → [當天產品動態](../daily/2026-12-21/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：4.18 到 5.0 各線的 TALM 受不受 CVE-2026-155150 影響、修了沒有，沒有查到；RHSB-2026-022 與知識庫文章 7151260 今天沒有打開；四份 RHBA 只看了標題。
 
 ### 2026-12-20
 
