@@ -1,0 +1,177 @@
+title: 晨報 2026-12-21
+date: '2026-12-21'
+weekday: 星期一
+type: morning-brief
+collected_at: '2026-12-21T02:10:00+08:00'
+cve_ids:
+- CVE-2026-155150
+- CVE-2026-0342
+products:
+- OpenShift
+tags:
+- OpenShift
+- CVE-2026-155150
+- Topology Aware Lifecycle Manager
+- TALM
+- ACM
+- RHSB-2026-022
+- CWE-269
+- JFrog Artifactory
+- CISA KEV
+- NIST
+- SI RMF 2.0
+- AI RMF
+- NIST SP 2400-101
+- AI 代理
+- AI 治理
+- SUOMIRAT
+- ClickFix
+- Rust
+- WordPress
+- KongTuke
+- REF1732
+- DLL sideloading
+- MintsLoader
+- 1Password
+- 旁路
+- 自動填入
+- 大同
+- 和泰汽車
+- 寬宏藝術
+- 台智雲
+- 資安重訊
+- 委外
+- Meta
+- 打詐
+- Anthropic
+- Claude
+- 預訓練
+- FAA
+- SMART system
+- 航管
+spec_version: 4
+products_checked: 26
+products_updated:
+- OpenShift
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: products
+  title: 'OpenShift TALM 的 CVSS 9.9 安全更新'
+  summary: 'OpenShift 4.16、4.14、4.12 的 TALM（Topology Aware Lifecycle Manager）有安全更新，修 CVE-2026-155150（CVSS 9.9，Important）。只有在 ACM hub 上裝了 TALM 的客戶要更新。'
+  facts:
+  - label: CVE-2026-155150 的 CVSS
+    value: '9.9'
+    source: https://access.redhat.com/errata/RHSA-2026:119742
+  - label: Red Hat 等級
+    value: 'Important'
+    source: https://access.redhat.com/errata/RHSA-2026:119742
+  - label: 4.16 的公告
+    value: 'RHSA-2026:119742'
+    source: https://access.redhat.com/errata/RHSA-2026:119742
+  - label: 公告日期
+    value: '2026-12-20'
+    source: https://access.redhat.com/errata/RHSA-2026:119742
+display:
+  products:
+  - short: 'OpenShift TALM 安全更新'
+    keyword: 'OCPTALM'
+    date: 2026-12-20
+    figures:
+    - label: 'CVE-2026-155150 的 CVSS'
+      value: '9.9'
+    - label: '等級'
+      value: 'Important'
+    - label: '有公告的版本'
+      value: '4.16、4.14、4.12'
+    caveat: '只影響裝了 TALM 的環境；4.18 到 5.0 的狀況沒有查到。'
+  knowledge:
+  - short: 'NIST SI RMF 2.0 草案'
+    keyword: 'SIRMF'
+    date: 2026-12-18
+    figures:
+    - label: '文件編號'
+      value: 'NIST SP 2400-101'
+    - label: '子類別'
+      value: '72 項'
+    - label: '意見徵詢到'
+      value: '2027年2月8日'
+    caveat: '只讀了 iThome 的報導；是草案，還沒有定案。'
+  - short: 'SUOMIRAT 後門'
+    keyword: 'SUOMIRAT'
+    date: 2026-12-18
+    figures:
+    - label: '活動編號'
+      value: 'REF1732'
+    - label: '惡意外掛'
+      value: 'wmedia-optimizer'
+    - label: '程式語言'
+      value: 'Rust'
+    caveat: '只讀了 The Hacker News 報導的前大半；Elastic 的報告沒有打開。'
+  cve:
+  - short: '1Password 自動填入旁路'
+    keyword: '1PASS'
+    date: 2026-12-18
+    figures:
+    - label: '推出 3 張卡的時間'
+      value: '約 15 秒'
+    - label: '修正版'
+      value: '8.12.50.20'
+    - label: '能推出的卡號'
+      value: '前後各 4 碼'
+    cve_ids: []
+    cvss: []
+    exploited: unknown
+    exploited_detail: '報導沒有寫攻擊現況；是研究人員的揭露與測試。'
+    patch: released
+    patch_detail: '8.12.48.25 與 8.12.50.20；email 與使用者名稱的建議要自己到設定裡關。'
+    related: false
+    caveat: '沒有 CVE 編號與 CVSS；只讀了 iThome 的報導。'
+  taiwan:
+  - short: '四家上市櫃資安重訊'
+    keyword: 'TW4'
+    kind: 個資
+    date: 2026-12-18
+    figures:
+    - label: '和泰車可能被讀取'
+      value: '約 3,117 筆'
+    - label: '大同受影響員工'
+      value: '12 名'
+    - label: '發重訊的公司'
+      value: '四家'
+    caveat: '只讀了 iThome 的報導；重大訊息原文沒有打開。'
+  - short: 'Meta 聯合打詐行動'
+    keyword: 'ANTISCAM'
+    kind: 其他
+    date: 2026-12-17
+    figures:
+    - label: '移除的帳號'
+      value: '逾 24.5 萬個'
+    - label: '切斷網路的園區'
+      value: '40 處'
+    - label: '凍結金額'
+      value: '約 680 萬美元'
+    caveat: '逮捕人數有 50 與 54 兩個說法；只讀了 iThome 的報導。'
+  ai:
+  - short: 'Claude 限制 AI 研究協助'
+    keyword: 'CLAUDE'
+    date: 2026-12-18
+    figures:
+    - label: '延後下一次主要預訓練'
+      value: '至少六週'
+    - label: '測試的等待期'
+      value: '14 天'
+    - label: '支持立法的等待期'
+      value: '60 到 90 天'
+    caveat: '是 Anthropic 自己的公告；結尾沒有讀完。'
+  - short: 'FAA 航管 AI 吹哨'
+    keyword: 'FAASMART'
+    date: 2026-12-19
+    figures:
+    - label: '工具名稱'
+      value: 'SMART system'
+    - label: '揭露者'
+      value: 'Michael Rejent'
+    caveat: '是吹哨者單方面的說法；只讀了 TechCrunch 的短篇報導。'
+  ai_summary: 'Claude 不協助 LLM 預訓練研究、FAA 航管員吹哨 AI 導入太急'
