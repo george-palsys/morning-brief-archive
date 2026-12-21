@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-21
+- 最後檢查：2026-12-22
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,17 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.6，RHSA-2026:115074；文件站的 release notes 今天沒有重新讀） | 2026-12-16 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:119742（4.16 的 topology aware lifecycle manager extras，Important，2026-12-20）；同一天另有 RHSA-2026:119604（4.14）、RHSA-2026:119603（4.12）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-20 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:120655（NFD Operator hardening update，Important，2026-12-21）；同一天另有 NFD Operator 的 RHSA-2026:120654、RHSA-2026:120653、RHSA-2026:120652、RHSA-2026:120650、RHSA-2026:120647，TALM 的 RHSA-2026:120608（4.21）、RHSA-2026:120553（4.19）、RHSA-2026:120180（4.20）、RHSA-2026:120175（4.18），MicroShift 的 RHSA-2026:116865、RHSA-2026:114144，以及 RHSA-2026:116564（4.17.62 packages）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-21 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-024（DirtyWrap，Important，December 16, 2026） | 2026-12-16 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-22
+
+- 安全公告：2026-12-21 發布 TALM 的四份 RHSA-2026:120608（4.21）、RHSA-2026:120180（4.20）、RHSA-2026:120553（4.19）、RHSA-2026:120175（4.18），等級 Important，修 CVE-2026-155150（CVSS 3.1 9.9）；4.20 與 4.18 的兩份另外列 CVE-2026-133354（9.9）。同一天有六份 NFD Operator 的 RHSA（RHSA-2026:120655、RHSA-2026:120654、RHSA-2026:120653、RHSA-2026:120652、RHSA-2026:120650、RHSA-2026:120647，Important），修 CVE-2026-155240（CVSS 3.1 8.5，Red Hat 標為 draft）：有單一 namespace 權限的使用者可以改節點的 label、annotation 與 extended resources。另有 MicroShift 的 RHSA-2026:114144（4.19.59）、RHSA-2026:116865（4.18.64）與 RHSA-2026:116564（4.17.62 packages）。5.0 到 4.19 各線的叢集版本沒有變。來源：https://access.redhat.com/errata-search/ → [當天產品動態](../daily/2026-12-22/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：4.22、4.17、5.0 的 TALM 公告沒有看到；NFD 的六份只打開了兩份，各對應哪一條版本線沒有整理；知識庫文章 7151460 沒有打開；RHSA-2026:116564 的 6 個 CVE 只查證了 4 個；11 份 RHBA 只看了標題。
 
 ### 2026-12-21
 
