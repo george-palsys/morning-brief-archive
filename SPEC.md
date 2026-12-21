@@ -581,6 +581,8 @@ v5 再加四條（只對 `spec_version: 5` 的日期檢查，舊日期不受影�
 
 新欄位全部由 GeorgeAI 在寫完段落檔之後填，值一律從段落檔摘出，沿用下面「產生順序」。
 
+日期格式（建置會檢查）：日期一律寫真實存在的 `YYYY-MM-DD`（2026-02-30 會被擋下），時間戳記寫到秒並帶時區（例 `2026-12-21T02:10:00+08:00`），不寫毫秒；`display` 項目沒有日期就整個欄位省略，不寫 `date: null`。只有表格中明寫可為 `null` 的欄位才可寫 `null`。
+
 | 欄位 | 必填 | 內容 |
 |---|---|---|
 | `product_watch` | 必填 | 26 項各一筆，依 id 排序：`name`（與 `products.yaml` 一致）、`status`（`有更新`、`無更新`、`無法確認`、`無公開來源` 四者之一）、`latest_version`（與 `products/README.md` 的「目前最新版本」一致）、`vendor_last_update`（`YYYY-MM-DD`、只到月份的 `YYYY-MM`，或 `null`）、`vendor_last_update_kind`（`release` 或 `advisory`；`vendor_last_update` 為 `null` 時也寫 `null`）、`last_checked`（`YYYY-MM-DD`） |
