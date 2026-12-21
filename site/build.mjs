@@ -297,7 +297,10 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
     }
     if (content.includes('d14-legacy')) content = content.replace(/(<div class="d14 d14-legacy"[^>]*>)/, '$1<p class="type-tag">舊版</p>');
     const isV5 = content.includes('v5-page') || days.some(d => d.meta.spec_version === 5 && file.startsWith(d.base + '/'));
-    const chrome = shell({file, area, today:latest, time:latest ? collectionTime(latest) : '', url:sitePath, source, content});
+    const v5Nav = isV5 ? content.match(/<nav class="v5-nav"[\s\S]*?<\/nav>/)?.[0] : '';
+    if (v5Nav) content = content.replace(v5Nav, '');
+    let chrome = shell({file, area, today:latest, time:latest ? collectionTime(latest) : '', url:sitePath, source, content});
+    if (v5Nav) chrome = chrome.replace(/(<nav class="header-nav"[\s\S]*?<\/nav>)/, '$1' + v5Nav);
     if (area === 'daily') {
       const entries = new Map();
       for (const [, id, markup] of body.matchAll(/<h2\b[^>]*\bid="(item-\d+)"[^>]*>([\s\S]*?)<\/h2>/g)) {
