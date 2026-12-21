@@ -1,39 +1,19 @@
-﻿# 晨報 v5 實作紀錄（依 Iris v2 補完）
+﻿# 晨報 v5：僅資料建置與解析支援
 
-本檔取代先前初版與導覽補驗紀錄中的未完成清單。PR #48 維持草稿，不合併；PR #47、SPEC.md、正式內容與工作流程不變。
+依2026-12-21 12:15範圍變更，本PR不再包含視覺改版。
 
-## 變更
+視覺成果已備份到 `site-v5-visual-archive-24ab49f`，指向 `24ab49f73cadaf96309bc982e037ac17b5ccb786`。未強制覆寫；本分支以一般commit將視覺資產還原／移除。
 
-- v5 獨立靜態渲染、四條建置檢查、週一與平日 fixture；v3/v4 渲染路徑保留。
-- 首屏依序為日期、頭條三格事實、產品四狀態比例條、KEV/EPSS 摘要、3張新知識與深入主題；桌機2fr/1fr。
-- 有更新大卡、無更新標籤、琥珀無法確認、虛線無公開來源；CMC不輸出日期欄。
-- CVE左右欄、來源各列、0分不代替缺值、KEV徽章與本週到期、卡頂色條、產品與頭條精簡列。
-- 深入主題九點、從實際 Markdown 小節產生膠囊；閱讀時間因無來源標待確認。
-- 週一涵蓋期間、週五缺檔附註、週末按日分組、KEV新增與到期兩區。來源缺值明寫未確認；不由網站建置連網猜測完整目錄。
-- v2淺深色晨光皆藍系，EPSS也用藍；深色KEV紅框紅字；kw-dd=#121b2e；底部2px裝飾細線。
-- 大字在卡內保留視差空間；SVG文字只用於裝飾，沒有外部資源或inline style/script。
-- 主導覽5項、手機漢堡、固定佔位、64→48px縮細、56px手機列、目前段落、閱讀進度、原生無JS導覽與焦點圈限。
+保留：spec_version 3/4/5、product_watch/security/deep_dive/coverage/weekend_digest解析、深入頁及段落導覽、四條v5檢查、新舊產品表欄數、fixture正式發布阻擋、checked_at驗證與escaping、NVD統一文字、v5最新時全站錨點測試。
 
-## 驗證方式
+輸出使用現有標題、段落、清單、dl等樸素markup，保留meta欄位與原始Markdown內容。security依KEV、EPSS排序。新增site/v5-data.mjs是建置時的資料轉HTML模組，不會送到瀏覽器。
 
-執行 `npm test`、`npm run check:contrast`、`node site/build.mjs --output <新的空目錄>`。實際完整輸出與每個 head 的首屏數值放在PR補完紀錄；本輪對比為81組兩主題與2688個混色取樣。
+移出：v5.css、v5.js、v5-components.mjs、儀表板、CVE新樣式、晨光、色彩token、動畫、選單、動態控制、contrast新增配對。site.css、design-tokens.css、contrast.mjs恢復基底main。
 
-新增的v5測試只讀fixture。畫面採本機HTTP、正式建置模式、合成fixture、noindex，未部署到正式站；另外測無JS與reduce。測量不隱藏捲軸，不用iframe，不改驗收尺寸。演練模式的額外提醒橫幅不屬正式模式首屏，舊量測另保留在交付資料夾。
+assets唯一差異為app.js的兩處既有搜尋邏輯：deep_dive篩選與顯示標籤（兼容deep-dive別名）。未新增瀏覽器JS檔、沒有新增事件處理或視覺功能；此為派工明文允許的最小必要資產例外。其餘assets保持main原樣。CSP字串保持不變。
 
-大字在320、390、1440的正負視差極端逐個讀四邊界與卡片比較。手機開啟、首焦點、Tab正反圈限、Esc關閉、焦點還原與inert復原有實際記錄。
+執行與完整原始輸出：交付紀錄及PR描述內附npm test、check:contrast、v5 fixture與現有v4建置、四個失敗案例，以及264份HTML byte比對結果。測試新增案例只讀fixture。
 
-CVSS定性評等依FIRST CVSS 3.1第5節Table14，於2026-12-21查閱確認：https://www.first.org/cvss/v3-1/specification-document#5-Qualitative-Severity-Rating-Scale 。EPSS不自訂高／中／低門檻。
+未做：視覺截圖與視覺審查已不屬此PR範圍；沒有公開部署或合併。獨立驗證與安全確認仍待Ada派工。
 
-NVD指定網頁先前curl回403，仍不能宣稱此環境可讀；既有資料來源值由meta提供。
-
-## 相容性與未驗證
-
-- 保留v3/v4的264份HTML逐byte比較；差異結果附補完紀錄。新增token沒有覆寫舊版既有色彩。
-- 全站mint搜尋有做。v5非深入元件以v5作用域覆寫為資料色；舊版CSS與模板含mint的原始定義保留，因歷史顯示不變的底線，這與「全站都刪除」的字面要求有衝突，已列請Ada裁示。
-- 尚未獨立驗證、安全審查、Iris設計複審、公開預覽或owner放行。
-- 真機、Safari、Firefox、螢幕閱讀器未驗證；合成fixture不代表所有真實長度。
-- 閱讀時間待確認，沒有自行估算。
-
-## 回復
-
-尚未合併時關閉草稿PR即可。若合併後需回復，另開revert PR，執行 `npm test` 與 `npm run check:contrast`，預期全數通過後由owner決定部署；不強制覆寫main。
+回復：未合併可關閉草稿PR；若之後需回復，另開revert PR、跑npm test與check:contrast，交owner決定；不強制覆寫main。

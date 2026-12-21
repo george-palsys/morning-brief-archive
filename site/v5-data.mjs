@@ -1,0 +1,10 @@
+﻿const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function data(value){if(value===null)return '查無值';if(Array.isArray(value))return '<ul>'+value.map(x=>'<li>'+data(x)+'</li>').join('')+'</ul>';if(value&&typeof value==='object')return '<dl>'+Object.entries(value).map(([key,v])=>'<dt>'+esc(key)+'</dt><dd>'+data(key==='nvd_status'&&v==='unreachable'?'API 無回應':v)+'</dd>').join('')+'</dl>';return esc(value);}
+export function nvdStatus(record){return record.nvd_status==='unreachable'?'API 無回應':record.nvd_status||'查驗狀態未記錄';}
+export function renderSecurity(records,prefix=''){return records.map(record=>'<section id="cve-'+esc(prefix+record.cve_id)+'"><h3>'+esc(record.cve_id)+'</h3><p>NVD：'+esc(nvdStatus(record))+'（'+esc(String(record.checked_at||'').slice(5,10).replace('-','/'))+' 查）</p>'+data({...record,nvd_status:nvdStatus(record)})+'</section>').join('');}
+export function overview(day,file,link,render,records=[]){const m=day.meta;let body='<span id="news"></span><span id="recent"></span><'+(m.date?'h1':'h2')+'>'+esc(m.date||'產品追蹤')+'</'+(m.date?'h1':'h2')+'>';
+if(m.attention)body+='<section><h2>今天最需要注意的一件事</h2>'+data({...m.attention,security:undefined})+renderSecurity(m.attention.security||[],'attention-')+'</section>';
+for(const [key,label]of [['product_watch','產品追蹤'],['coverage','涵蓋期間'],['weekend_digest','週末補看']])if(m[key]!==undefined)body+='<section><h2>'+label+'</h2>'+data(m[key])+'</section>';
+if(m.weekend_digest)body+='<ul>'+m.weekend_digest.map(item=>'<li>'+esc(item.date)+' '+esc(item.section)+' '+link(file,day.base+'/'+render.url(item.href),item.title)+'</li>').join('')+'</ul>';
+if(m.display){body+='<section><h2>深入主題</h2>'+data(m.display.deep_dive)+link(file,day.base+'/deep-dive.html','閱讀深入主題')+'</section>';for(const [key,entries]of Object.entries(m.display))if(key!=='deep_dive')body+='<section><h2>'+esc(key)+'</h2>'+data(entries)+'</section>';}
+if(records.length)body+='<section><h2>CVE</h2>'+renderSecurity(records)+'</section>';return body;}

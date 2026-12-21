@@ -42,7 +42,6 @@ function checked(rows) {
 }
 export function directory({rows, catalog, link, badge, warnings, empty, visuals = false, warn = () => {}}) {
   const stats = counts(rows);
-  const vendorColumn = rows.some(row => row.vendorLastUpdate !== undefined);
   const when = checked(rows);
   const controls = [['all','全部',catalog.length],...stats].map(([key,label,total]) =>
     `<button class="chip" type="button" data-filter="${key}" aria-pressed="${key === 'all'}">${label} <span class="chip__n">${total}</span></button>`).join('');
@@ -60,7 +59,7 @@ export function directory({rows, catalog, link, badge, warnings, empty, visuals 
     const productName = visuals
       ? `<a class="dir-name" href="${escape(slug)}.html">${logo}<span>${escape(name)}</span></a><small>${escape(product.vendor)}</small>${mobileText}`
       : `<div class="dir-logo" aria-hidden="true">${escape(initials)}</div><div>${link(`products/${slug}.html`,name,'dir-name')}<small>${escape(product.vendor)}</small></div>`;
-    return `<tr id="${escape(slug)}" data-status="${key}"><th scope="row"><div class="dir-product">${productName}</div></th><td class="dir-status-cell">${badge(row?.state || '無法確認')}</td><td class="dir-version">${version && version !== '—' ? escape(version) : row && key !== 'nosource' ? '見產品頁' : missing}</td>${vendorColumn ? `<td>${escape(row?.vendorLastUpdate || '未讀到')}</td>` : ''}<td class="dir-date dir-date-cell">${/^\d{4}-\d{2}-\d{2}$/.test(row?.checked) ? escape(row.checked) : '—<span class="sr-only">（未提供）</span>'}</td></tr>`;
+    return `<tr id="${escape(slug)}" data-status="${key}"><th scope="row"><div class="dir-product">${productName}</div></th><td class="dir-status-cell">${badge(row?.state || '無法確認')}</td><td class="dir-version">${version && version !== '—' ? escape(version) : row && key !== 'nosource' ? '見產品頁' : missing}</td><td class="dir-date dir-date-cell">${/^\d{4}-\d{2}-\d{2}$/.test(row?.checked) ? escape(row.checked) : '—<span class="sr-only">（未提供）</span>'}</td></tr>`;
   };
   const groups = new Map();
   for (const product of catalog) {
@@ -74,14 +73,14 @@ export function directory({rows, catalog, link, badge, warnings, empty, visuals 
   const body = visuals ? ['updated','unknown','nosource','unchanged','other'].map(key => {
     const entries = groups.get(key);
     const label = status.find(([id]) => id === key)?.[1] || '其他';
-    return entries ? `<tbody><tr class="grp"><th colspan="${vendorColumn ? 5 : 4}" scope="rowgroup"><h2>${label}（${entries.length}）</h2></th></tr>${entries.join('')}</tbody>` : '';
+    return entries ? `<tbody><tr class="grp"><th colspan="4" scope="rowgroup"><h2>${label}（${entries.length}）</h2></th></tr>${entries.join('')}</tbody>` : '';
   }).join('') : `<tbody>${catalog.map(product => {
     const row = rows.find(entry => entry.id === product.id);
     return renderProduct(product, status.find(([, label]) => label === row?.state)?.[0] || 'unknown', row);
   }).join('')}</tbody>`;
   return `<nav class="crumbs" aria-label="所在位置">${link('index.html','首頁')}<span aria-hidden="true">/</span><span aria-current="page">產品追蹤</span></nav><div class="kicker">PRODUCT WATCH / 產品監測</div><h1 class="section-title">${catalog.length} 項產品追蹤</h1>${visuals ? `<div class="mb-product-banner">${visualPicture('../assets/visuals/', 'infrastructure')}</div>` : ''}${warnings}${rows.length ? `<p class="subhead">${when ? escape(when)+' 檢查' : '檢查日期未提供'}：${stats.map(([,label,total])=>label+' '+total).join('、')}。清單與 products/README.md 的 ${catalog.length} 列一一對應，點產品名稱開啟原始產品頁。</p><div class="overview-stats"><div class="overview-stat is-total"><strong>${catalog.length}</strong><span class="lab">項追蹤<wbr>產品</span></div>${stats.map(([key,label,total])=>`<div class="overview-stat"><strong>${total}</strong><span class="lab">${dot(key)}${label === '無公開來源' ? '無公開<wbr>來源' : label}</span></div>`).join('')}</div>${visuals ? `<ul class="meter mb-status-meter mb-motion-art" aria-hidden="true">${stats.filter(([, ,n])=>n).map(([key,,n])=>`<li class="m-${key} m-count-${Math.min(n,26)}"></li>`).join('')}</ul>` : ''}` : empty}
 <div class="filterbar js-only" id="filterbar" role="group" aria-label="產品篩選"><div class="filters">${controls}</div><label class="field">${searchIcon}<span class="sr-only">搜尋產品或原廠</span><input id="product-search" type="search" placeholder="搜尋產品或原廠…" autocomplete="off"></label></div><p class="results" id="results-count" aria-live="polite">目前顯示 ${catalog.length} / ${catalog.length} 項</p><p class="empty-state" id="empty-state" hidden>沒有符合條件的產品。請清除搜尋字或改選「全部」。</p>
-<div class="directory-wrap"><table class="directory${visuals ? ' mb-directory' : ''}"><caption class="sr-only">${catalog.length} 項追蹤產品的當天狀態、目前最新版本與最後檢查日</caption><thead><tr><th scope="col">產品／原廠</th><th scope="col" class="col-st">狀態</th><th scope="col" class="col-ver">目前最新版本</th>${vendorColumn ? '<th scope="col">原廠最近一次更新</th>' : ''}<th scope="col" class="col-date">最後檢查</th></tr></thead>${body}</table></div>`;
+<div class="directory-wrap"><table class="directory${visuals ? ' mb-directory' : ''}"><caption class="sr-only">${catalog.length} 項追蹤產品的當天狀態、目前最新版本與最後檢查日</caption><thead><tr><th scope="col">產品／原廠</th><th scope="col" class="col-st">狀態</th><th scope="col" class="col-ver">目前最新版本</th><th scope="col" class="col-date">最後檢查</th></tr></thead>${body}</table></div>`;
 }
 export function homepage({day, time, rows, catalog, stories, link, badge, fallback, visuals = false, storyTarget = () => ''}) {
   const date = day?.date;

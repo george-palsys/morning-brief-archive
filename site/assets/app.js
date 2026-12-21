@@ -114,7 +114,7 @@ function render() {
  const categories = [...ui.querySelectorAll('[name=category]:checked')].map(el => el.value);
  const recent = document.querySelector('#range').value === '30';
  const cutoff = new Date(Date.now() - 30 * 86400000).toLocaleDateString('en-CA', { timeZone:'Asia/Taipei' });
- const matches = entries.filter(item => categories.includes(item.category) && (!recent || item.date && item.date >= cutoff) && terms.every(term => normalize([item.title,item.summary,...item.products,...item.cve_ids].join(' ')).includes(term)));
+ const matches = entries.filter(item => categories.includes(item.category==='deep-dive'?'deep_dive':item.category) && (!recent || item.date && item.date >= cutoff) && terms.every(term => normalize([item.title,item.summary,...item.products,...item.cve_ids].join(' ')).includes(term)));
  const exact = item => terms.some(term => [...item.products,...item.cve_ids].some(v => normalize(v) === term)) ? 1 : 0;
  matches.sort((a,b) => exact(b)-exact(a) || b.date.localeCompare(a.date));
  for (const item of matches.slice(0,50)) {
@@ -127,7 +127,7 @@ function render() {
   meta.className = 'search-meta';
   const category = document.createElement('span');
   category.className = 'tag';
-  category.textContent = {cve:'CVE','taiwan-it':'台灣 IT',ai:'AI',product:'產品',knowledge:'新知識'}[item.category];
+  category.textContent = {cve:'CVE','taiwan-it':'台灣 IT',ai:'AI',product:'產品',knowledge:'新知識',deep_dive:'深入主題','deep-dive':'深入主題'}[item.category];
   const date = document.createElement('span');
   date.textContent = `${item.date} · ${item.products.join('、')}`;
   meta.append(category,date);
