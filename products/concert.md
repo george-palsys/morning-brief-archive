@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-21
-- 當天狀態：無更新
+- 最後檢查：2026-12-22
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -14,11 +14,16 @@
 | [IBM Concert What's new(3.1.x)](https://www.ibm.com/docs/en/concert/3.1.x?topic=notes-whats-new) | 新版本 | — | 3.1.0.3 | 2026-11-06 | 讀得到 |
 | [IBM Concert What's new](https://www.ibm.com/docs/en/concert/3.0.x?topic=notes-whats-new) | 新版本 | — | 3.0.1.1 | 2026-08-25 | 讀得到 |
 | [IBM Concert roadmap](https://www.ibm.com/new/roadmaps/concert) | 新版本 | — | 未記錄 | 頁面沒有日期 | 頁面沒有可比對的清單 |
-| [IBM Security Bulletins 入口，以產品名 IBM Concert Software 查詢（2026-11-20 確認近期公告掛在這個名稱下；IBM Concert 只有舊公告）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7166857(IBM Concert)；node/7301650、node/7301647(IBM Concert Software) | 2026-12-18 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 IBM Concert Software 查詢（2026-11-20 確認近期公告掛在這個名稱下；IBM Concert 只有舊公告）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7166857(IBM Concert)；node/7301954、node/7301953(IBM Concert Software) | 2026-12-21 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-22
+
+- 安全公告：IBM 在 21 Dec 2026 發布 node/7301953（Medium，golang.org/x/net 的 7 個 CVE，最高是 CVE-2026-39821 的 9.6）與 node/7301954（Low，Axios 的 11 個 CVE）。受影響 1.0.0 到 3.1.0.4-patch01；修正版：Platform（free-standing）3.0.4.1、Platform（bundled with Protect）3.0.4.1、Protect 3.1.0.5、Concert 2.4.0 for Sov Core 2.4.0-prerelease06。文件站的 What's new 最上面仍是 3.1.0.3。來源：https://www.ibm.com/support/pages/node/7301953 、https://www.ibm.com/support/pages/node/7301954 → [當天產品動態](../daily/2026-12-22/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：兩份公告共 18 個 CVE 只查證了 4 個；Axios 的 11 個 CVE 只讀到 10 個的分數；Protect 3.1.0.5 在文件站沒有看到說明。
 
 ### 2026-12-20
 

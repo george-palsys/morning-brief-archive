@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-21
-- 當天狀態：無更新
+- 最後檢查：2026-12-22
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -15,11 +15,15 @@
 | [Standard Edition release notes(Self-Hosted)](https://www.ibm.com/docs/en/instana-observability/standard/1.0.329?topic=releases-standard-edition-release-notes) | 新版本 | — | 1.16.1 | 2026-12-17 | 讀得到 |
 | [Instana Security and compliance](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-security-compliance) | 安全公告 | — | 頁面 Last Updated 2026-08-27 | 2026-08-27 | 讀得到 |
 | [Deprecated and removed features](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-deprecated-removed-features) | 生命週期 | — | 頁面 Last Updated 2026-11-05 | 2026-11-05 | 讀得到 |
-| [IBM Security Bulletins（查詢名稱 Instana）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7299558 | 2026-12-08 | 讀得到 |
+| [IBM Security Bulletins（查詢名稱 Instana）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7301829 | 2026-12-21 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-22
+
+- 安全公告：IBM 在 21 Dec 2026 發布 node/7301829（High），自架 Classic Edition 的 Build 1.0.285 到 1.0.327 受 5 個 CVE 影響（CVE-2026-123633、CVE-2026-123007、CVE-2026-121810、CVE-2026-113425、CVE-2026-123634，CVSS 都是 8.1），修在 Classic Edition 1.0.329，沒有替代做法。CVE-2026-123007 的 EPSS 是 0.90650。SaaS 1.0.329、Standard Edition 1.16.1、Custom Edition 1.13.1 都沒有變。來源：https://www.ibm.com/support/pages/node/7301829 → [當天產品動態](../daily/2026-12-22/products.md)
 
 ### 2026-12-19
 
