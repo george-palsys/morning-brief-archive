@@ -17,3 +17,9 @@ assets唯一差異為app.js的兩處既有搜尋邏輯：deep_dive篩選與顯�
 未做：視覺截圖與視覺審查已不屬此PR範圍；沒有公開部署或合併。獨立驗證與安全確認仍待Ada派工。
 
 回復：未合併可關閉草稿PR；若之後需回復，另開revert PR、跑npm test與check:contrast，交owner決定；不強制覆寫main。
+
+## 相鄰版本與時間欄位補驗
+
+- timeline只對相鄰日實際支援的part產生分頁連結；v4沒有deep-dive時回到其摘要。測試覆蓋v4的12/21與v5的12/22，並檢查所有頁面每個內部.html目標存在，含404的basePath。
+- checked_at須符合ISO 8601時間與明確+08:00（秒數可省略），且Date.parse可解析；日期、Z、其他時區與空格格式均拒絕。
+- 週一coverage與weekend_digest分開報錯；meta.cve_ids缺security附則數，Markdown缺security附實際行號。

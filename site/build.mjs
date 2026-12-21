@@ -315,7 +315,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
   function timeline(day, part, file) {
     const i = calendarDays.findIndex(other => other.date === day.date); const adjacent = [calendarDays[i + 1], calendarDays[i - 1]];
     if (!adjacent.some(Boolean)) return '';
-    return `<nav class="adjacent" aria-label="相鄰日期">${adjacent.map((d, j) => d ? link(file, d.legacy ? d.href : `${d.base}/${part}.html`, `${j ? '' : '← '}${d.date}${j ? ' →' : ''}`) : '').join('')}</nav>`;
+    return `<nav class="adjacent" aria-label="相鄰日期">${adjacent.map((d, j) => d ? link(file, d.legacy || !(d.meta.spec_version===5?v5Sections:sections).some(([key])=>key===part) ? d.href : `${d.base}/${part}.html`, `${j ? '' : '← '}${d.date}${j ? ' →' : ''}`) : '').join('')}</nav>`;
   }
   const collectionTime = day => Number.isFinite(Date.parse(day.meta.collected_at)) ? new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(day.meta.collected_at)) : '';
   const archiveNotice = (day, file = 'index.html', extra = '') => day?.publishedRehearsal ? `<div class="admonition archive nosource" role="note"><p class="title"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v5 M8 4v1"/></svg>歷史演練歸檔：${esc(day.date)} ${esc(collectionTime(day))} 蒐集</p><div class="body"><p>僅搬移原文，未重新蒐集或查證。</p>${alternateEdition(day, file)}${extra}</div></div>` : '';

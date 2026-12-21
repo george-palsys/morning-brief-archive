@@ -24,11 +24,12 @@ export function validateV5(meta, rows, read) {
   for (const id of wanted) if (!entry.security?.some(s=>s.cve_id===id)) fail(`${section} 第${number}則 ${id} 缺對應 security`);
  }
  const records=entries.flatMap(x=>x?.security||[]);
- for(const record of records) if(typeof record.checked_at!=='string'||!Number.isFinite(Date.parse(record.checked_at))) fail(record.cve_id+' security.checked_at 必須是可解析日期');
- for(const id of ids(meta.cve_ids)) if(!records.some(x=>x.cve_id===id)) fail(`${id} 缺對應 security`);
- for(const part of ['products','cve','README']) for(const id of ids(read(part))) if(!records.some(x=>x.cve_id===id)) fail(`${part} ${id} 缺對應 security`);
+ for(const record of records) if(typeof record.checked_at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?\+08:00$/.test(record.checked_at)||!Number.isFinite(Date.parse(record.checked_at))) fail(record.cve_id+' security.checked_at 必須是 ISO 8601 +08:00 可解析日期');
+ for(const [index,id] of ids(meta.cve_ids).entries()) if(!records.some(x=>x.cve_id===id)) fail(`meta.cve_ids 第${index+1}則 ${id} 缺對應 security`);
+ for(const part of ['products','cve','README']) {const source=read(part);for(const id of ids(source)) if(!records.some(x=>x.cve_id===id)) fail(`${part}.md 第${source.slice(0,source.indexOf(id)).split(String.fromCharCode(10)).length}行 ${id} 缺對應 security`);}
  const monday=new Date(meta.date+'T12:00:00+08:00').getUTCDay()===1;
- if (monday && (!meta.coverage || !Array.isArray(meta.weekend_digest))) fail('週一 coverage/weekend_digest 第1則：缺 coverage 或 weekend_digest');
+ if(monday&&!meta.coverage) fail('週一 coverage 第1則：缺 coverage');
+ if(monday&&!Array.isArray(meta.weekend_digest)) fail('週一 weekend_digest 第1則：缺 weekend_digest');
  if(meta.coverage && (!Number.isFinite(Date.parse(meta.coverage.from))||!Number.isFinite(Date.parse(meta.coverage.to)))) fail('coverage 時間無效');
  read('deep-dive');
 }
