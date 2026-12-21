@@ -271,7 +271,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
     }
   } else if (days.some(day => !day.legacy && !day.publishedRehearsal)) throw Error('有 v3 晨報但缺 products/');
   else if (v3) warn('歷史演練分檔未附 26 項產品來源快照，產品總表未建立；不能視為目前產品現況。');
-  for(const d of days.filter(x=>x.meta.spec_version===5)) { validateV5(d.meta,rows,key=>read(`${d.base}/${key}.md`),target=>exists(target)&&fs.statSync(path.join(input,target)).isFile()); readDisplay(d.meta,read(`${d.base}/README.md`),key=>read(`${d.base}/${key}.md`),sections.slice(1,6)); }
+  for(const d of days.filter(x=>x.meta.spec_version===5)) { validateV5(d.meta,d===days.find(x=>x.meta.spec_version===5)?rows:null,key=>read(`${d.base}/${key}.md`),target=>exists(target)&&fs.statSync(path.join(input,target)).isFile()); readDisplay(d.meta,read(`${d.base}/README.md`),key=>read(`${d.base}/${key}.md`),sections.slice(1,6)); }
   const pages = new Map();
   // A Pages 404 is served at the failed request URL, not necessarily /404.html.
   const sitePath = (from, to) => from === '404.html' ? `${basePath}${to}` : relative(from, to);
