@@ -1,6 +1,6 @@
 # AI 新聞｜2026-12-21
 
-[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
+[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[深入主題](deep-dive.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
 
 今天 2 則。第一則是 Anthropic 擴大限制用 Claude 做 AI 研究，讀的是 Anthropic 自己的公告。第二則是美國 FAA 航管員對 AI 工具導入方式的吹哨揭露，讀的是 TechCrunch 的短篇報導。
 

@@ -1,6 +1,6 @@
 # 清單維護｜2026-12-21
 
-[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
+[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[深入主題](deep-dive.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
 
 ## 來源清單修正（products.yaml）
 
@@ -228,3 +228,21 @@
 ## 沒有更新到的產品頁
 
 沒有。24 個產品頁今天更新了日期與狀態；OpenShift 一頁加了 2026-12-21 的紀錄。Software Risk Manager (SRM) 是無法確認，CMC 沒有公開來源，這兩頁的內容不需要變動，「最後檢查」維持「—」。
+
+## 這一份在 2026-12-21 下午改寫成 v5
+
+George 當天下午要求先把今天這一份改成 v5。改寫用的是 02:10 那次蒐集的結果，沒有重新打開 110 個產品來源。下午新做的只有下面幾件：
+
+- CVE 查證：Red Hat Security Data API 與 CISA KEV 在 14:36 查，NVD API 與 EPSS API 在 14:40 到 14:44 查，共 30 個 CVE。
+- 新知識第 3 則（Kubernetes v1.38 的 WatchList）：原文是下午讀的。
+- 深入主題（主題線 1，CBOM）：原文是下午讀的。
+- 「原廠最近一次更新」：取自 02:10 那次檢查留下的各來源紀錄，沒有重新打開原廠頁面。
+- 「週末補看」：標題照 12-19、12-20 兩份的段落檔，沒有重寫內容。
+
+和 v5 規則有出入、照實記下的地方：
+
+- Software Risk Manager (SRM) 與 CMC 在網站用的資料裡「最後檢查」填 2026-12-21，因為那個欄位一定要是日期。SRM 今天打開過文件入口頁；CMC 沒有公開來源、不檢查，26 項產品現況的表上仍寫「—」。
+- JBoss EAP 的「原廠最近一次更新」2026-12-16 是一份 RHBA（修正公告），不是 RHSA；要不要算進「公告」，等 George 決定。
+- CVE-2026-155150 在 NVD 查不到紀錄（API 回 totalResults 0），不是「Awaiting Analysis」，照實寫「查無紀錄」。
+- CVE 段落的第二則（週一彙整）是為了讓摘要裡每一個 CVE 都有查證紀錄而加的，內容只有四個來源的數值。
+- 8:00 已經送出的摘要是 v4 的內容，沒有重送。
