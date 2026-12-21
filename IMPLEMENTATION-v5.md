@@ -23,3 +23,11 @@ assets唯一差異為app.js的兩處既有搜尋邏輯：deep_dive篩選與顯�
 - timeline只對相鄰日實際支援的part產生分頁連結；v4沒有deep-dive時回到其摘要。測試覆蓋v4的12/21與v5的12/22，並檢查所有頁面每個內部.html目標存在，含404的basePath。
 - checked_at須符合ISO 8601時間與明確+08:00（秒數可省略），且Date.parse可解析；日期、Z、其他時區與空格格式均拒絕。
 - 週一coverage與weekend_digest分開報錯；meta.cve_ids缺security附則數，Markdown缺security附實際行號。
+
+## 週末目標與真實日期驗證
+
+已核對PR #47分支的SPEC.md（commit a213cf05da5db1eb74ace2587ca74270a826395f）：weekend_digest.href是相對當日資料夾的分段檔，例如../2026-12-19/cve.md。fixture改用分段路徑並在暫存歸檔提供完整目標日期資料；建置只檢查此次input/daily內的實際檔案，不讀取其他真實歸檔。
+
+日期驗證不只Date.parse：先檢格式，再比較UTC年月日是否完全相同，拒絕二月三十日等進位；月份格式檢查1–12。2028-02-29通過。時間要求+08:00，秒數可省略，時/分/秒範圍亦檢查。SPEC只寫ISO 8601含+08:00及無小數秒範例，沒有明文要求毫秒；依本次指示維持拒絕毫秒，不聲稱ISO標準本身禁止毫秒。
+
+已檢欄位：meta.date、meta.collected_at、security.checked_at、coverage.from、coverage.to、product_watch.vendor_last_update（含YYYY-MM/null）、product_watch.last_checked、kev.date_added、kev.due、epss.date、weekend_digest.date、display各段條目的date（含deep_dive）。catalog_version是版本字串，Markdown自由文字不是結構化日期，兩者不套日期規則。
