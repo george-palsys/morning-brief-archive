@@ -13,6 +13,7 @@ function luminance(hex) {
   return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
 }
 const pairs = [
+ ['kev-fg','kev-bg',4.5],['kev-bd','canvas',3],['kev-bd','paper',3],
   ['selected-ink', 'selected-bg', 4.5],
   // A solid selected control may share its border and fill. Check its boundary
   // against both surrounding surfaces and its fill against unselected controls.
@@ -75,3 +76,13 @@ for (const [fg, bg, min] of pairs) {
 }
 }
 console.log(`CONTRAST OK: ${pairs.length} pairs × 2 themes`);
+const mix = (a,b,t) => '#' + [0,2,4].map(i => Math.round(parseInt(a.slice(1+i,3+i),16)*(1-t)+parseInt(b.slice(1+i,3+i),16)*t).toString(16).padStart(2,'0')).join('');
+let samples=0;
+for(const [theme,tokens] of [['light',light],['dark',dark]]){
+ const stops=['dawn-a','dawn-b','dawn-c','dawn-d'].map(k=>tokens[k]);
+ for(const fg of ['ink','ink-2','muted','accent']) for(const x of stops) for(const y of stops) for(let step=0;step<=20;step++){
+  const bg=mix(x,y,step/20),a=luminance(tokens[fg]),b=luminance(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+  assert.ok(ratio>=4.5,`${theme} ${fg} on ${bg}: ${ratio.toFixed(2)} <4.5`);samples++;
+ }
+}
+console.log(`DAWN MIX OK: ${samples} samples`);

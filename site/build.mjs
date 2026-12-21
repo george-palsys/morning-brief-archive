@@ -297,9 +297,15 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
     }
     if (content.includes('d14-legacy')) content = content.replace(/(<div class="d14 d14-legacy"[^>]*>)/, '$1<p class="type-tag">舊版</p>');
     const isV5 = content.includes('v5-page') || days.some(d => d.meta.spec_version === 5 && file.startsWith(d.base + '/'));
+    const v5Dawn = isV5 && content.includes('class="dawn"') ? '<div class="dawn" aria-hidden="true"></div>' : '';
+    if (v5Dawn) content = content.replace(v5Dawn, '');
     const v5Nav = isV5 ? content.match(/<nav class="v5-nav"[\s\S]*?<\/nav>/)?.[0] : '';
     if (v5Nav) content = content.replace(v5Nav, '');
     let chrome = shell({file, area, today:latest, time:latest ? collectionTime(latest) : '', url:sitePath, source, content});
+    if (isV5) {
+      const primary = [['index.html','首頁'],['daily/index.html','日報'],['products/index.html','產品'],['search/index.html','搜尋'],['about.html','關於']];
+      chrome = chrome.replace(/<nav class="header-nav"[^>]*>[\s\S]*?<\/nav>/, '<nav class="header-nav" aria-label="網站主要導覽">' + primary.map(([target,label])=>link(file,target,label)).join('') + '</nav>');
+    }
     if (v5Nav) chrome = chrome.replace(/(<nav class="header-nav"[\s\S]*?<\/nav>)/, '$1' + v5Nav);
     if (area === 'daily') {
       const entries = new Map();
@@ -311,7 +317,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
       }
       storyTitles.set(file, entries);
     }
-    pages.set(file, wrapCveText(externalLinks(`<!doctype html>\n<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">${visualPreview ? '<meta name="robots" content="noindex, nofollow">' : ''}<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><script src="${esc(sitePath(file, 'assets/theme-init.js'))}"></script><title>${esc(title)} – 晨報歸檔</title><link rel="stylesheet" href="${esc(sitePath(file, 'assets/design-tokens.css'))}"><link rel="stylesheet" href="${esc(sitePath(file, 'assets/site.css'))}">${visualPage(file) ? `<link rel="stylesheet" href="${esc(sitePath(file, 'assets/visuals/visual.css'))}">` : ''}<script src="${esc(sitePath(file, 'assets/app.js'))}" defer></script>${isV5 ? `<link rel="stylesheet" href="${esc(sitePath(file, 'assets/v5.css'))}"><script src="${esc(sitePath(file, 'assets/v5.js'))}" defer></script>` : ''}</head>` + `<body${isV5 ? ' class="v5"' : ''}>${chrome}</body></html>\n`)));
+    pages.set(file, wrapCveText(externalLinks(`<!doctype html>\n<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">${visualPreview ? '<meta name="robots" content="noindex, nofollow">' : ''}<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><script src="${esc(sitePath(file, 'assets/theme-init.js'))}"></script><title>${esc(title)} – 晨報歸檔</title><link rel="stylesheet" href="${esc(sitePath(file, 'assets/design-tokens.css'))}"><link rel="stylesheet" href="${esc(sitePath(file, 'assets/site.css'))}">${visualPage(file) ? `<link rel="stylesheet" href="${esc(sitePath(file, 'assets/visuals/visual.css'))}">` : ''}<script src="${esc(sitePath(file, 'assets/app.js'))}" defer></script>${isV5 ? `<link rel="stylesheet" href="${esc(sitePath(file, 'assets/v5.css'))}"><script src="${esc(sitePath(file, 'assets/v5.js'))}" defer></script>` : ''}</head>` + `<body${isV5 ? (v5Nav ? ' class="v5 v5-has-sections"' : ' class="v5"') : ''}>${v5Dawn}${chrome}</body></html>\n`)));
   }
   function tocBody(rendered) {
     if (!rendered.toc.length) return `<div class="prose">${rendered.html}</div>`;
@@ -328,11 +334,21 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
     const other = days.find(candidate => candidate.date === day.date && candidate.legacy !== day.legacy);
     return other ? `<p>${link(file, other.href, `同日${other.legacy ? '舊版單檔' : other.publishedRehearsal ? '演練分檔' : '新版摘要'}${collectionTime(other) ? `（${collectionTime(other)} 蒐集）` : ''}`)}</p>` : '';
   }
-  const v5Render = day => ({url, weekendHtml: (() => {
+  const v5Render = day => {
     const source = read(`${day.base}/README.md`);
-    const heading = source.split(/^## /m).find(block => block.startsWith('週末補看'));
-    return heading ? markdown('## ' + heading).html : '';
-  })()});
+    const kevSection = pattern => {
+      const blocks = source.split(/^#{2,3} /m);
+      const block = blocks.find(text => pattern.test(text.split('\n')[0]));
+      return block ? block.split('\n').slice(1).join('\n') : '';
+    };
+    const added = kevSection(/(?:這三天|新增).*KEV|KEV.*新增/);
+    const due = kevSection(/本週.*(?:到期|KEV)/);
+    const count = text => text ? new Set(text.match(/CVE-\d{4}-\d{4,}/g) || []).size : undefined;
+    return {url, rows, dayDates:days.map(x=>x.date), productText:read(`${day.base}/products.md`),
+      deepToc:markdown(read(`${day.base}/deep-dive.md`),{section:'deep-dive'}).toc,
+      kevAddedHtml:added ? markdown(added).html : '', kevDueHtml:due ? markdown(due).html : '',
+      kevAddedCount:count(added), kevDueCount:count(due)};
+  };
   for (const d of days) {
     if (d.meta.spec_version === 4 && d.meta.display !== undefined) {
       d.display = readDisplay(d.meta, read(`${d.base}/README.md`),
@@ -364,7 +380,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
           `<div class="v4-page" data-section="${part}">${renderDrill(d, collectionTime(d))}${visualCve(file) ? `<figure class="mb-banner">${visualPicture('../../assets/visuals/', 'cybersecurity')}<figcaption>概念插畫，非事件現場</figcaption></figure>` : ''}${sectionHeading}${tabs}${group.entries.length ? tocBody(rendered) : '<p class="empty-state">今天沒有</p>'}<nav class="adjacent" aria-label="相鄰日期">${previous ? link(file, `${previous.base}/${part}.html`, `← ${previous.date}`) : ''}${link(file, d.href, copy.backToOverview)}</nav></div>`, 'daily', source);
         continue;
       }
-      if (d.meta.spec_version === 5 && part === 'cve') rendered.html = renderSecurity(securityRecords(d.meta)) + rendered.html;
+      if (d.meta.spec_version === 5 && part === 'cve') rendered.html = renderSecurity(securityRecords(d.meta), d.meta.date, d.meta) + rendered.html;
       page(file, title, `${crumbs(file, 'daily', d.date)}<h1>${d.legacy && d.meta.title ? esc(d.meta.title) : `晨報 ${esc(d.date)}（${esc(d.meta.weekday || '')}）｜${label}`}</h1>${archiveNotice(d, file)}${d.publishedRehearsal ? '' : alternateEdition(d, file)}${tabs}${tocBody(rendered)}${timeline(d, part, file)}${!d.legacy && part !== 'index' ? link(file, d.href, copy.backToOverview) : ''}`, 'daily', source);
     }
   }
