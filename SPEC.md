@@ -1,4 +1,8 @@
-# 晨報產生規則 v4
+# 晨報產生規則 v5
+
+v5 變更（George 2026-12-21 決定，依據〈晨報改版規格（給 GeorgeAI 與交付團隊）〉）：無更新的產品逐項寫名稱與「原廠最近一次更新」日期；凡是帶 CVE 編號的項目固定查 Red Hat、NVD、CISA KEV、FIRST EPSS 四個來源；新知識改為每天 3 則，另加 1 篇依 9 條主題線輪流的深入主題；週一那份涵蓋週五到週日並加「週末補看」；`meta.yaml` 升為 `spec_version: 5`。不做客戶對應欄位。v5 改動的段落都標了「（v5）」，沒標的規則照 v4。
+
+**生效條件**：網站建置程式（`site/build.mjs`）目前只接受 `spec_version` 3 與 4。這份 v5 必須等網站支援 v5 的 PR 合併之後才合併到 `main`，否則半夜 2:00 產出的 v5 `meta.yaml` 會讓建置失敗、當天頁面不會部署。
 
 給 GeorgeAI 的產生規則。v1(2026-11-19 第一份)是三段新聞;v2 加入「產品動態」與「新知識」兩段,並把新知識當成主體;v3 內容規則不變,只改檔案怎麼分:每天一份摘要加各段落各一個檔,另外每個產品一頁累積歷史(見第六節)。
 
@@ -10,14 +14,28 @@
 |---|---|---|---|
 | 0 | 今天最需要注意的一件事 | 已有 | 1 段 |
 | 1 | 產品動態 | 新增 | 依 `products.yaml` 的 26 項逐一檢查,有更新才展開 |
-| 2 | 新知識 | 新增 | 每天 5 到 6 則 |
-| 3 | CVE 重大新聞 | 已有 | 沿用 v1 |
+| 2 | 新知識 | 新增 | 每天固定 3 則（v5，原為 5 到 6 則） |
+| 2-1 | 深入主題（v5） | 新增 | 每天 1 篇，獨立成檔 `deep-dive.md`，見第三節「深入主題」 |
+| 3 | CVE 重大新聞 | 已有 | 沿用 v1，CVE 查證照第四節「CVE 固定查四個來源」 |
 | 4 | 台灣 IT 重大事件 | 已有 | 沿用 v1 |
 | 5 | 全世界 AI 新功能及重大事件 | 已有 | 沿用 v1 |
 
-目標閱讀時間:摘要一到兩分鐘,全部段落十到十五分鐘。
+目標閱讀時間:摘要一到兩分鐘,全部段落十到十五分鐘,深入主題另約 5 分鐘。
 
 每個段落各寫成一個檔,另有一份當天摘要;檔名與摘要的寫法見第六節。順序 0「今天最需要注意的一件事」寫在摘要的最上面。
+
+### 週一那份涵蓋週五到週日（v5）
+
+晨報七天都出，但 George 週末不看工作訊息，所以週一那份要把週末補齊。「週一」以當天台灣日期的星期判定。
+
+1. 涵蓋期間：從週五那份的 `collected_at` 到週一這份的 `collected_at`。摘要標題下一行寫「涵蓋 MM/DD（五）HH:MM 到 MM/DD（一）HH:MM」，例如「涵蓋 12/18（五）02:10 到 12/21（一）02:10」；同樣的值寫進 `meta.yaml` 的 `coverage`。週五那份不存在時，改用本機歸檔中週一之前最新一份的 `collected_at`，並在那一行後面註明「週五那份不存在，從 MM/DD 起算」。
+2. 「週末補看」：寫在摘要「今天最需要注意的一件事」之後、「產品動態」之前。逐則列出週六、週日兩份晨報的每一則（產品動態每則更新、新知識、深入主題、CVE、台灣 IT、AI），每則一行：段落、標題、日期、連結（連到該則所在的段落檔）。只列標題與連結，不重寫內容，不合併。週六或週日那份不存在時，寫「MM/DD（六）那份不存在」。
+3. 「週末補看」另列兩張清單，逐筆列出，不合併：
+   - 涵蓋期間內 CISA KEV 新增的每一筆（`dateAdded` 落在週五到週一的日期），寫 CVE 編號、產品、`dateAdded`、`dueDate`。
+   - `dueDate` 落在本週一到本週五的每一筆 KEV，寫 CVE 編號、產品、`dueDate`。
+   沒有的寫「無」。兩張清單都以當天讀到的 KEV JSON 為準，並寫出 `catalogVersion`。
+4. 週一的「今日有更新」仍和週日那份比；週末的產品更新放在「週末補看」，不會漏掉。
+5. 週一的 `meta.yaml` 必填 `coverage` 與 `weekend_digest`（見第六節）。
 
 ## 二、產品動態
 
@@ -119,7 +137,9 @@ MQ、Turbonomic、Concert、GCM、QSE、Bob、Vault、Instana 的安全公告,�
 ```markdown
 #### 今日無更新
 
-<N> 項,名單與各產品目前的版本見 [26 項產品現況](../../products/README.md)。
+<N> 項:
+
+- <產品名稱> <目前最新版本,或「見產品頁」>:原廠最近一次更新 <YYYY-MM-DD>(<版本 / 公告>),最後檢查 <YYYY-MM-DD>
 
 #### 今日無法確認
 
@@ -130,7 +150,11 @@ MQ、Turbonomic、Concert、GCM、QSE、Bob、Vault、Instana 的安全公告,�
 - <產品名稱>(`products.yaml` 中標了 `public_sources: false` 的產品,不檢查,每天固定列出)
 ```
 
-- 「今日無更新」只寫項數,不再逐一列名稱;逐項的狀態寫在 `products/README.md` 的 26 列表格(v2 是每天列出全部名稱,v3 改掉,因為每天有二十項左右重複)。
+- （v5）「今日無更新」每一項各寫一行:名稱、目前最新版本、原廠最近一次更新日期與類別、最後檢查日期,例如「Vault 2.2.2:原廠最近一次更新 2026-12-17(公告),最後檢查 2026-12-21」。依 `products.yaml` 的 id 排序,不合併、不寫「同上」。這一條取代 v3／v4「只寫項數」的規定:只有數字看不出是哪幾項。
+- （v5）「原廠最近一次更新」的定義:該產品在 `products.yaml` 的各來源中,類別為新版本(`release`)或安全公告(`security`)、`state/sources.json` 的 `last_seen_date` 最新的那一筆。只算正式版(GA)與正式公告,不算 RC、Beta、預覽版或頁面修改日期。日期後面標類別:新版本寫「版本」,安全公告寫「公告」。生命週期公告不算。
+- （v5）`last_seen_date` 只到月份的來源(例如 `2026-10`)照原樣寫到月份。所有來源都讀不到日期時寫「未讀到」;CMC 寫「無公開來源」。不可拿最後檢查日期代替。
+- （v5）「原廠最近一次更新」和「最後檢查」分開寫:前者是原廠發東西的日期,後者是 GeorgeAI 去看的日期。兩個並列,才分得出「真的沒動」和「沒抓到」。
+- （v5）CI/CD 取所有工具來源中最新的一筆,並在日期後面寫工具名稱,例如「2026-12-19(版本,Argo CD)」。
 - 「今日無法確認」與「無公開來源」照舊逐項列出,一項一行。
 - 「有更新」「今日無更新」「今日無法確認」「無公開來源」四者的產品數加起來必須等於 26,而且要與 `products/README.md` 表格中「當天狀態」各值的列數一致。
 
@@ -161,7 +185,7 @@ CI/CD(id 13)底下有多個工具,每個來源用 `tool` 欄位標明屬於哪�
 
 ### 則數與深度
 
-每天 5 到 6 則。每則固定四個部分,合計約五到八句:
+（v5）每天固定 3 則,取代 v4 的「5 到 6 則」。四段式寫法、選題來源與選題規則照舊。每則固定四個部分,合計約五到八句:
 
 ```markdown
 ### <主題>
@@ -201,11 +225,83 @@ CI/CD(id 13)底下有多個工具,每個來源用 `tool` 欄位標明屬於哪�
 - 本週回顧:上週六到本週五這七天寫過的新知識,逐則列出標題與日期(晨報七天都出,週六、週日寫的也要列入)。
 - 本週動手題:一個可以在 lab 環境實作的題目,寫明目標、需要的環境、預期看到的結果。
 
+### 深入主題（v5）
+
+每天另寫 1 篇深入主題,獨立成檔 `daily/YYYY-MM-DD/deep-dive.md`,閱讀時間約 5 分鐘。
+
+輪流規則:
+
+- 依下表輪流,每天換下一個;輪完 9 個從頭開始。
+- 下一個是哪一個:看 `items.jsonl` 裡最近一筆 `category: deep_dive` 的 `track`,取下一號;9 的下一號是 1。`items.jsonl` 還沒有任何 `deep_dive` 紀錄時從 1 開始。
+- 同一個題目 90 天內不重複:寫之前查 `items.jsonl` 最近 90 天 `category: deep_dive` 的標題。
+- 該主題線最近沒有新消息時,可以寫原理或架構,不必是新聞;「為什麼現在看」照實寫「本主題線近期沒有新消息,這篇寫原理」。
+
+| 順序 | 主題線 | 涵蓋的追蹤產品 |
+|---|---|---|
+| 1 | 量子安全與 PQC | GCM、QSE |
+| 2 | 軟體供應鏈與應用安全 | Black Duck SCA、Coverity、Seeker、SRM |
+| 3 | OpenShift 平台 | OpenShift、3scale |
+| 4 | 事件串流 | Confluent Platform |
+| 5 | 容器安全與 Kubernetes 平台 | NeuVector、Rancher / RKE2、NKP |
+| 6 | 憑證與機密生命週期 | Vault、Concert、CMC |
+| 7 | Java 中介軟體 | JBoss EAP、JBCS httpd、WebSphere Application Server、WebSphere Liberty、MQ |
+| 8 | DevSecOps 與掃描 | AppScan、Palsys One、CI/CD |
+| 9 | 可觀測性與 AI 開發 | Instana、Turbonomic、Bob |
+
+固定結構:
+
+```markdown
+# 深入主題｜YYYY-MM-DD
+
+<段落檔固定的導覽列,見第六節>
+
+## <主題線編號>／9 <主題線名稱>:<題目>
+
+### 為什麼現在看
+<觸發點,例如新版本、新標準、新攻擊手法>
+
+### 核心機制
+<講到運作原理,可附步驟或流程圖(流程圖用程式碼區塊畫)>
+
+### 和我們產品線的關係
+<產品層級即可,不寫客戶名稱>
+
+### Lab 動手題(選填)
+<目標、環境、預期結果;指令逐行寫出,不用 for 迴圈>
+
+### 原文
+- <標題>(<發布日期>):<網址>
+```
+
+- 原文 2 到 4 篇,只用第一手來源(標準組織原文、論文、原廠文件、專案的 release note 或官方部落格),每篇附發布日期。
+- Lab 動手題沒有就整個小節不寫。
+- 深入主題的 `###` 是固定小節,不是「則」:`display.deep_dive` 剛好 1 筆,不依 `###` 數量計算。
+
 ## 四、沿用 v1 的三段
 
 「CVE 重大新聞」「台灣 IT 重大事件」「全世界 AI 新功能及重大事件」的格式與 2026-11-19 那份相同,不變。
 
 一項去重規則:某則 CVE 如果直接影響 `products.yaml` 中的產品,而且原廠已經發了該產品的安全公告,就寫在「產品動態」,在「CVE 重大新聞」只留一行標題並註明「見產品動態」。原廠還沒發產品公告的,照 v1 寫在「CVE 重大新聞」,並保留【與我們的產品線相關】標記。
+
+### CVE 固定查四個來源（v5）
+
+適用範圍是**每一則帶 CVE 編號的項目**,包括「CVE 重大新聞」、「產品動態」的安全公告,以及「今天最需要注意的一件事」。原因:2026-12-21 的頭條在 `products.md` 已寫了 Red Hat 的 CVSS 3.1 是 9.9,首頁卻顯示「CVSS 3.1 未提供」,因為產品段的 CVE 數值沒有欄位能帶到首頁。
+
+| 來源 | 要記下的值 | 查法 |
+|---|---|---|
+| Red Hat CVE 頁 | Red Hat 等級(`threat_severity`)、CVSS 3.1 分數與向量、分數是否標 draft、各產品的修補狀態 | 只在 CVE 涉及 Red Hat 產品(OpenShift、JBoss EAP、3scale、JBCS httpd)時查。給人看的連結:`https://access.redhat.com/security/cve/<CVE 編號>`。讀值用 Red Hat Security Data API:`https://access.redhat.com/hydra/rest/securitydata/cve/<CVE 編號>.json` |
+| NVD | 分析狀態原文(`vulnStatus`,例如 `Awaiting Analysis`、`Analyzed`)、NVD 的 CVSS、CNA 的 CVSS、CWE | 給人看的連結:`https://nvd.nist.gov/vuln/detail/<CVE 編號>`。讀值用 NVD CVE API 2.0:`https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=<CVE 編號>`;`metrics` 裡 `type: Primary` 是 NVD 的分數,`type: Secondary` 是 CNA 的分數。NVD 和 CNA 的分數各記一筆,不挑一個 |
+| CISA KEV | 有沒有列入、`dateAdded`、`dueDate`、`knownRansomwareCampaignUse`,以及當天讀到的 `catalogVersion` | CISA 官方 JSON:`https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`;讀不到時改用鏡像 `https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json`(cisagov/kev-data)。一晚讀一次,所有 CVE 共用 |
+| FIRST EPSS | `epss`(機率)、`percentile`(百分位)、分數的 `date` | `https://api.first.org/data/v1/epss?cve=<CVE 編號>`,可用逗號一次查多個 |
+
+- 2026-12-21 實測(GeorgeAI 從本機直接抓取):NVD 的 `vuln/detail` 網址會 301 轉到小寫的 `cve-` 網址,頁面內容是動態載入,所以讀值改用 NVD API;NVD API、EPSS API、CISA KEV 兩個 JSON 網址、Red Hat Security Data API 都回 200 且有內容。
+- 列入 KEV 的,`exploited` 一律填 `confirmed`。
+- PoC 沒有單一權威來源。只有原廠、研究者或 KEV 寫明時才填 `poc`,否則照 v4 填 `unknown`。
+- 不再出現單獨一個「未提供」。值查不到時,寫出查了哪裡、查到什麼狀態,例如「NVD:Awaiting Analysis(12/21 查)」「EPSS:尚無分數(12/21 查)」「KEV:未列入(catalogVersion 2026.12.18)」。來源讀不到時寫「NVD:API 無回應(12/21 查)」,不可當成「未列入」。
+- 段落檔中每個 CVE 底下固定加一行「查證:」,依序寫 Red Hat(非 Red Hat 產品不寫)、NVD、KEV、EPSS 四個來源的值,`meta.yaml` 的 `security` 從這一行摘出。
+- EPSS 與 CVSS 並列顯示,不自訂「多少分以上算急」的門檻;判斷交給 George。
+- 網頁上 CVE 清單的排序:先列 KEV,再依 EPSS 百分位由高到低,最後是沒有 EPSS 的。段落檔照原本的重要性排序寫,排序由網站做。
+- 不加客戶對應欄位(George 2026-12-21 決定不做)。
 
 ## 五、寫作規則(全份適用)
 
@@ -226,6 +322,7 @@ CI/CD(id 13)底下有多個工具,每個來源用 `tool` 欄位標明屬於哪�
 | `daily/YYYY-MM-DD/README.md` | 當天摘要 | 每天新建 |
 | `daily/YYYY-MM-DD/products.md` | 產品動態 | 每天新建 |
 | `daily/YYYY-MM-DD/knowledge.md` | 新知識 | 每天新建 |
+| `daily/YYYY-MM-DD/deep-dive.md` | 深入主題（v5） | 每天新建 |
 | `daily/YYYY-MM-DD/cve.md` | CVE 重大新聞 | 每天新建 |
 | `daily/YYYY-MM-DD/taiwan.md` | 台灣 IT 重大事件 | 每天新建 |
 | `daily/YYYY-MM-DD/ai.md` | 全世界 AI 新功能及重大事件 | 每天新建 |
@@ -249,6 +346,20 @@ CI/CD(id 13)底下有多個工具,每個來源用 `tool` 欄位標明屬於哪�
 # 晨報 YYYY-MM-DD(星期X)｜摘要
 
 **今天最需要注意的一件事**:<二到三句,含要不要動作> → [<所在段落名稱>](<該段落檔名>)
+
+## 週末補看
+
+(只有週一才寫這一節,內容見第一節「週一那份涵蓋週五到週日」)
+
+- <段落>｜<標題>｜<YYYY-MM-DD>｜[連結](../YYYY-MM-DD/<段落檔名>)
+
+KEV 新增(catalogVersion <值>):
+
+- <CVE 編號>｜<產品>｜加入 <YYYY-MM-DD>｜到期 <YYYY-MM-DD>
+
+本週到期的 KEV:
+
+- <CVE 編號>｜<產品>｜到期 <YYYY-MM-DD>
 
 ## 產品動態
 
@@ -274,6 +385,10 @@ CI/CD(id 13)底下有多個工具,每個來源用 `tool` 欄位標明屬於哪�
 
 - <一行標題>
 
+## 深入主題
+
+<主題線編號>／9 <主題線名稱>:<題目>。→ [完整內容](deep-dive.md)
+
 ## 台灣 IT 重大事件
 
 <N> 則。→ [完整內容](taiwan.md)
@@ -291,6 +406,8 @@ CI/CD(id 13)底下有多個工具,每個來源用 `tool` 欄位標明屬於哪�
 <一句話說明有幾項;沒有就寫「無」>。→ [完整內容](maintenance.md)
 ```
 
+- （v5）週一的摘要在標題下一行加「涵蓋 MM/DD(五)HH:MM 到 MM/DD(一)HH:MM」,並寫「週末補看」一節;其他天兩者都不寫。
+- （v5）長度上限 80 行不適用於週一的「週末補看」:週末每一則都要列,不可為了行數刪減。
 - 產品表格:當天每一則更新各一列,同一產品有多則就多列,不合併。CI/CD 的產品欄寫成「CI/CD/<工具名稱>」。當天沒有任何產品更新時不放表格,寫「今天 26 項都沒有更新」(有無法確認的照列)。
 - 沒有無法確認的產品時,「無法確認:」那一小段整段不寫。
 - 每個段落的標題逐則列出,一則一行,則數要與該段落檔一致。
@@ -303,17 +420,17 @@ CI/CD(id 13)底下有多個工具,每個來源用 `tool` 欄位標明屬於哪�
 ```markdown
 # <段落名稱>｜YYYY-MM-DD
 
-[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
+[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[深入主題](deep-dive.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
 ```
 
 `products.md` 中每個有更新的產品小節,標題下第一行加一個連到該產品頁的連結:`→ [產品頁](../../products/<slug>.md)`。
 
 ### `daily/YYYY-MM-DD/meta.yaml`
 
-沿用 v1 的欄位(`title`、`date`、`weekday`、`type`、`collected_at`、`cve_ids`、`products`、`tags`)與 v2 新增的五個欄位,`spec_version` 改為 4。檔案是純 YAML,不加 `---` 分隔線:
+沿用 v1 的欄位(`title`、`date`、`weekday`、`type`、`collected_at`、`cve_ids`、`products`、`tags`)與 v2 新增的五個欄位,`spec_version` 改為 5(v5)。v4 的 `attention`、`display` 規則全部沿用,v5 新增的欄位見本節最後「v5 新增欄位」。檔案是純 YAML,不加 `---` 分隔線:
 
 ```yaml
-spec_version: 4
+spec_version: 5
 products_checked: 26
 products_updated:
   - <當天有更新的產品名稱,與 products.yaml 的 name 一致>
@@ -453,9 +570,63 @@ display:
 
 6. v4 必填欄位缺少，或已填的 `display.ai_summary` 超過 60 顯示寬度。
 
+v5 再加四條（只對 `spec_version: 5` 的日期檢查，舊日期不受影響）：
+
+7. `product_watch` 不是剛好 26 筆，或四種 `status` 的筆數和 `products/README.md` 對不上。
+8. 任何一則有 CVE 編號（`display.cve[].cve_ids`、產品動態安全公告、`attention` 提到的 CVE），卻沒有對應的 `security` 紀錄。
+9. `display.knowledge` 不是 3 筆，或 `display.deep_dive` 不是 1 筆。
+10. 週一的 meta 缺 `coverage` 或 `weekend_digest`。
+
+#### v5 新增欄位
+
+新欄位全部由 GeorgeAI 在寫完段落檔之後填，值一律從段落檔摘出，沿用下面「產生順序」。
+
+| 欄位 | 必填 | 內容 |
+|---|---|---|
+| `product_watch` | 必填 | 26 項各一筆，依 id 排序：`name`（與 `products.yaml` 一致）、`status`（`有更新`、`無更新`、`無法確認`、`無公開來源` 四者之一）、`latest_version`（與 `products/README.md` 的「目前最新版本」一致）、`vendor_last_update`（`YYYY-MM-DD`、只到月份的 `YYYY-MM`，或 `null`）、`vendor_last_update_kind`（`release` 或 `advisory`；`vendor_last_update` 為 `null` 時也寫 `null`）、`last_checked`（`YYYY-MM-DD`） |
+| `security` | 有 CVE 就必填 | 清單，掛在 `display.products[]`、`display.cve[]` 與 `attention` 底下，該項目涉及的每個 CVE 一筆，欄位見下表 |
+| `display.deep_dive` | 必填 | 清單，剛好 1 筆，沿用共用欄位 `short`、`keyword`、`date`、`figures`，另加 `track`（整數 1 到 9）與 `track_name`（第三節表格的主題線名稱） |
+| `coverage` | 週一必填 | `from`、`to`，即週五與週一的 `collected_at`（ISO 8601，含 `+08:00`） |
+| `weekend_digest` | 週一必填 | 週六、週日每一則一筆：`date`、`section`（`products` / `knowledge` / `deep_dive` / `cve` / `taiwan` / `ai`）、`title`、`href`（相對於當天資料夾的路徑，例如 `../2026-12-19/cve.md`） |
+
+`security` 每一筆的欄位：
+
+| 欄位 | 內容 |
+|---|---|
+| `cve_id` | CVE 編號 |
+| `cvss` | 沿用 v4 的格式（`score`、`version`、`source`），每個來源一項：Red Hat、NVD、CNA 各自一項；查不到的來源不列項，改在 `nvd_status` 等欄位寫明狀態 |
+| `redhat` | `severity`、`draft`（布林），只有 Red Hat 產品才填，其他寫 `null` |
+| `nvd_status` | NVD 的分析狀態原文，例如 `Awaiting Analysis`；NVD 讀不到時寫 `unreachable` |
+| `kev` | `listed`（布林）、`date_added`、`due`、`ransomware`（`Known` 或 `Unknown`，照 KEV 原文）、`catalog_version`；未列入時只填 `listed: false` 與 `catalog_version` |
+| `epss` | `score`、`percentile`、`date`；查不到寫 `null` |
+| `checked_at` | 查這四個來源的時間（ISO 8601，含 `+08:00`） |
+
+```yaml
+security:
+  - cve_id: CVE-2026-155150
+    cvss:
+      - score: 9.9
+        version: "3.1"
+        source: Red Hat
+    redhat:
+      severity: Important
+      draft: false
+    nvd_status: Awaiting Analysis
+    kev:
+      listed: false
+      catalog_version: "2026.12.18"
+    epss: null
+    checked_at: 2026-12-21T02:30:00+08:00
+```
+
+（上例的值是格式示範，不是查證結果。）
+
+- `display.cve[].cvss`、`display.cve[].exploited` 照 v4 保留，值必須與同一則的 `security` 一致；列入 KEV 的 `exploited` 必須是 `confirmed`。
+- `attention` 提到的 CVE 若也出現在產品動態或 CVE 段落，`attention.security` 照抄那一筆，不另外查，三處的值必須相同。
+
 #### 產生順序
 
-GeorgeAI 照現有順序寫完各段落檔與摘要 README 之後，**最後**才寫 `display` 與 `attention`。值一律從已寫好的段落檔摘出，不另外查資料。
+GeorgeAI 照現有順序寫完各段落檔與摘要 README 之後，**最後**才寫 `display` 與 `attention`（v5 再加 `product_watch`、`security`、`coverage`、`weekend_digest`）。值一律從已寫好的段落檔摘出，不另外查資料。
 
 完整範例：`site/fixtures/meta.example.yaml`（2026-11-19 的真實內容）。
 
@@ -539,12 +710,13 @@ GeorgeAI 照現有順序寫完各段落檔與摘要 README 之後，**最後**�
 
 「目前最新版本」是原廠頁面上讀到的最新版號;有多條版本線或無法用一個版號表示的寫「見產品頁」。
 
-| # | 產品 | 原廠 | 當天狀態 | 目前最新版本 | 最後檢查 |
-|---|---|---|---|---|---|
-| 1 | [<產品名稱>](<slug>.md) | <vendor> | 有更新 / 無更新 / 無法確認 / 無公開來源 | <版號> | YYYY-MM-DD |
+| # | 產品 | 原廠 | 當天狀態 | 目前最新版本 | 原廠最近一次更新 | 最後檢查 |
+|---|---|---|---|---|---|---|
+| 1 | [<產品名稱>](<slug>.md) | <vendor> | 有更新 / 無更新 / 無法確認 / 無公開來源 | <版號> | YYYY-MM-DD(版本 / 公告) | YYYY-MM-DD |
 ```
 
 - 26 列全部列出,依 id 排序,不合併、不省略。
+- （v5）「原廠最近一次更新」欄放在「目前最新版本」後面,定義與寫法照第二節:讀不到寫「未讀到」,CMC 寫「無公開來源」,不可拿最後檢查日期代替。
 - 「目前最新版本」只寫當晚在原廠頁面上實際讀到的正式版(GA)版號,不寫公告編號、頁面修改日期或 Beta 版。同時維護多條版本線的產品(例如 WebSphere Application Server 的 9.0.5 與 8.5.5、MQ 的 LTS 與 CD)、CI/CD(多個工具)、當晚讀不到版號的產品,寫「見產品頁」;沒有公開來源的寫「—」。不確定就寫「見產品頁」,不可用推測的版號。
 - 當晚無法確認的產品,「目前最新版本」沿用上一晚的值,「最後檢查」維持上一次成功檢查的日期。
 
@@ -563,6 +735,9 @@ GeorgeAI 照現有順序寫完各段落檔與摘要 README 之後，**最後**�
 | `ai` | 全世界 AI 新功能及重大事件 | 已有 |
 | `product` | 產品動態 | 新增 |
 | `knowledge` | 新知識 | 新增 |
+| `deep_dive` | 深入主題,每天一筆 | v5 新增 |
+
+`deep_dive` 那一筆另加 `track`(整數 1 到 9),`file` 寫 `daily/YYYY-MM-DD/deep-dive.md`。輪到哪一條主題線就是讀這個欄位(見第三節)。
 
 新增四個選填欄位,舊資料不補:
 
@@ -597,6 +772,7 @@ GeorgeAI 照現有順序寫完各段落檔與摘要 README 之後，**最後**�
 - 兩個檔案有任何一個讀不到:當晚改用 v1 的三段格式,整份寫在 `daily/YYYY-MM-DD/README.md` 一個檔,並在第一行寫明「今晚讀不到規則,以下是 v1 格式」;當晚不寫其他段落檔,也不動 `products/` 底下的檔案。
 - 本機歸檔資料夾是產出的正本,路徑照第六節的檔案配置,全部先寫在本機。寫入順序:先寫各段落檔、產品頁與總表、`items.jsonl`、`state/sources.json`，再寫當天摘要，最後寫入含顯示欄位的 `meta.yaml`。
 - 早上 7:30 的備份排程把本機的檔案上傳到 repo 的同一路徑(當天的 `daily/YYYY-MM-DD/` 整個資料夾、`products/` 全部、`items.jsonl`、`state/sources.json`)。備份排在發送之前,因為發送的摘要中有連到 repo 的連結。
+- （v5）8:00 發送排程換連結的段落檔清單要加 `deep-dive.md`;週一「週末補看」連到前幾天的 `../YYYY-MM-DD/<檔名>` 也要換成完整網址。這兩點寫在排程的指示裡,v5 合併時同一天改排程。
 - 早上 8:00 的發送排程只貼當天摘要,摘要中的相對連結換成 repo 上的完整網址(`https://github.com/george-palsys/morning-brief-archive/blob/main/daily/YYYY-MM-DD/<檔名>` 與 `https://github.com/george-palsys/morning-brief-archive/blob/main/products/<檔名>`)。
 - 執行時間上限 90 分鐘。超過時把還沒檢查的產品列入「今日無法確認」,原因寫「超過執行時間」,不可當成「無更新」。時間不夠時的取捨順序:段落檔與摘要一定要寫完;產品頁來不及全部更新時,先更新當天有更新與無法確認的產品,其餘沒更新到的在 `maintenance.md` 逐一列出名稱。
 
@@ -607,3 +783,12 @@ GeorgeAI 照現有順序寫完各段落檔與摘要 README 之後，**最後**�
 v3 分檔(2026-11-19):George 看過演練那份單一檔後決定拆開。用演練內容拆出來的樣子放在分支 `preview-v2-2026-11-19` 的 `preview/daily/2026-11-19/` 與 `preview/products/`,那是人工拆的版面示範,不是排程產出。三個排程同一天改成照本節執行,備份由 8:30 提前到 7:30。
 
 第一次正式執行是 2026-11-20 半夜 2:00,直接用 v3 的版面;v2 的內容規則與 v3 的分檔都還沒有照排程實際跑過,執行結果還沒有驗證。
+
+v5(2026-12-21):George 決定改版,GeorgeAI 依〈晨報改版規格〉改寫本檔。網站支援 v5(新欄位、四條建置檢查、`deep-dive.md` 頁面、視覺改版)交給 Palsys 交付團隊實作。合併順序:網站 PR 先合併(建置同時接受 v3、v4、v5),本檔的 PR 後合併;兩者都要等 George 說放行。本檔合併當天,GeorgeAI 同步修改 8:00 發送排程的換連結清單。v5 還沒有照排程實際跑過。
+
+v5 參考來源(2026-12-21 查):
+
+- NVD CVE API 2.0 說明:https://nvd.nist.gov/developers/vulnerabilities
+- FIRST EPSS API:https://api.first.org/epss
+- CISA KEV 目錄:https://www.cisa.gov/known-exploited-vulnerabilities-catalog ;JSON 鏡像:https://github.com/cisagov/kev-data
+- Red Hat Security Data API 說明:https://docs.redhat.com/en/documentation/red_hat_security_data_api/1.0/html/red_hat_security_data_api/cve (直接抓取回 403,說明頁內容未讀到;API 網址本身已實測可用)
