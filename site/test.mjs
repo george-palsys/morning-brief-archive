@@ -442,7 +442,7 @@ test('daily metadata accepts numeric v3 and v4, rejects unsupported versions', (
   fs.writeFileSync(file, stringify({ ...meta, spec_version: version }));
   assert.ok(run(dir).pages.has('daily/2026-11-19/index.html'));
  }
- for (const version of [2, 5, '4']) {
+ for (const version of [2, 6, '4']) {
   fs.writeFileSync(file, stringify({ ...meta, spec_version: version }));
   assert.throws(() => run(dir), /meta.yaml 日期、版本或檢查數無效/);
  }
