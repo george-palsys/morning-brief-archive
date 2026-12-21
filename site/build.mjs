@@ -296,7 +296,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
       content = content.replace(/(<div class="d14 d14-(?:reading|overview|archive|legacy)"[^>]*>)/, `$1<figure class="mb-banner">${visualPicture(root, topic)}<figcaption>概念插畫，非事件現場</figcaption></figure>`);
     }
     if (content.includes('d14-legacy')) content = content.replace(/(<div class="d14 d14-legacy"[^>]*>)/, '$1<p class="type-tag">舊版</p>');
-    const isV5 = content.includes('v5-page') || days.some(d => d.meta.spec_version === 5 && file.startsWith(d.base + '/'));
+    const isV5 = content.includes('v5-page') || days.some(d => d.meta.spec_version === 5 && file.startsWith(d.base + '/')) || (latest?.meta.spec_version === 5 && !/^daily\/\d{4}-\d{2}-\d{2}(?:\/|\.html$)/.test(file));
     const v5Dawn = isV5 && content.includes('class="dawn"') ? '<div class="dawn" aria-hidden="true"></div>' : '';
     if (v5Dawn) content = content.replace(v5Dawn, '');
     const v5Nav = isV5 ? content.match(/<nav class="v5-nav"[\s\S]*?<\/nav>/)?.[0] : '';
