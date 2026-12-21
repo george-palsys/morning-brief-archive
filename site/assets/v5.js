@@ -12,7 +12,7 @@
  if(current){
   document.querySelector('.v5-nav summary').append(current);
   const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){
-   const id=entry.target.id; current.textContent='目前：'+(entry.target.querySelector('h2')?.textContent||'頭條');
+   const id=entry.target.id; current.textContent='目前：'+(document.querySelector('.v5-nav a[href="#'+id+'"]')?.textContent||entry.target.querySelector('h2')?.textContent||'頭條');
    document.querySelectorAll('.v5-nav a[href^="#"]').forEach(link=>{if(link.hash==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
   }},{rootMargin:'-72px 0px -60% 0px'});
   document.querySelectorAll('.v5-page>section[id],.v5-page>aside[id]').forEach(x=>observer.observe(x));
