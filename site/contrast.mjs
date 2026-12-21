@@ -72,6 +72,7 @@ for (const [fg, bg, min] of pairs) {
   const a = luminance(tokens[fg]), b = luminance(tokens[bg]);
   const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
   assert.ok(ratio >= min, `${fg}/${bg} ${ratio.toFixed(2)} < ${min}`);
+  if (fg.startsWith('kev-')) console.log(`CONTRAST KEV: ${theme} ${fg}/${bg} = ${ratio.toFixed(2)}:1 (minimum ${min}:1)`);
   if (bg === 'source-warning-bg' || bg === 'selected-bg' || (fg === 'selected-border' && bg === 'wash')) console.log(`CONTRAST D14: ${fg}/${bg} ${tokens[bg]} = ${ratio.toFixed(2)}:1 (minimum ${min}:1)`);
 }
 }
