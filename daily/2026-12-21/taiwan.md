@@ -1,6 +1,6 @@
 # 台灣 IT 新聞｜2026-12-21
 
-[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
+[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[深入主題](deep-dive.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
 
 今天 2 則，都來自 iThome。第一則是四家上市櫃公司在 12月17日晚間發布的資安重訊，其中三件出在委外或代管的系統。第二則是 Meta 公布的跨國聯合打詐行動，臺灣在參與名單裡。
 

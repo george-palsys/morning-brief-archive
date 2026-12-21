@@ -5,7 +5,35 @@ type: morning-brief
 collected_at: '2026-12-21T02:10:00+08:00'
 cve_ids:
 - CVE-2026-155150
+- CVE-2026-140094
+- CVE-2026-133146
+- CVE-2026-151754
+- CVE-2026-154269
+- CVE-2026-143945
+- CVE-2026-149556
+- CVE-2026-149565
+- CVE-2026-150577
+- CVE-2026-150543
+- CVE-2026-99362
+- CVE-2026-139281
+- CVE-2026-139120
+- CVE-2026-123633
+- CVE-2026-123007
+- CVE-2026-114938
+- CVE-2026-146868
+- CVE-2026-152070
+- CVE-2026-152079
+- CVE-2026-98432
+- CVE-2026-146888
+- CVE-2026-146879
+- CVE-2026-146859
+- CVE-2026-146857
+- CVE-2026-155117
+- CVE-2026-155111
+- CVE-2026-155112
 - CVE-2026-0342
+- CVE-2026-23871
+- CVE-2026-144435
 products:
 - OpenShift
 tags:
@@ -49,7 +77,18 @@ tags:
 - FAA
 - SMART system
 - 航管
-spec_version: 4
+- Kubernetes
+- WatchList
+- KEP-3157
+- informer
+- CBOM
+- CycloneDX
+- PQC
+- QSE
+- GCM
+- EPSS
+- NVD
+spec_version: 5
 products_checked: 26
 products_updated:
 - OpenShift
@@ -58,120 +97,1064 @@ products_unconfirmed:
 cicd_tools_updated: []
 attention:
   section: products
-  title: 'OpenShift TALM 的 CVSS 9.9 安全更新'
-  summary: 'OpenShift 4.16、4.14、4.12 的 TALM（Topology Aware Lifecycle Manager）有安全更新，修 CVE-2026-155150（CVSS 9.9，Important）。只有在 ACM hub 上裝了 TALM 的客戶要更新。'
+  title: OpenShift TALM 的 CVSS 9.9 安全更新
+  summary: OpenShift 4.16、4.14、4.12 的 TALM（Topology Aware Lifecycle Manager）有安全更新，修 CVE-2026-155150（CVSS 9.9，Important）。只有在 ACM hub 上裝了 TALM 的客戶要更新。
   facts:
   - label: CVE-2026-155150 的 CVSS
     value: '9.9'
     source: https://access.redhat.com/errata/RHSA-2026:119742
   - label: Red Hat 等級
-    value: 'Important'
+    value: Important
     source: https://access.redhat.com/errata/RHSA-2026:119742
   - label: 4.16 的公告
-    value: 'RHSA-2026:119742'
+    value: RHSA-2026:119742
     source: https://access.redhat.com/errata/RHSA-2026:119742
   - label: 公告日期
     value: '2026-12-20'
     source: https://access.redhat.com/errata/RHSA-2026:119742
+  security:
+  - cve_id: CVE-2026-155150
+    cvss:
+    - score: 9.9
+      version: '3.1'
+      source: Red Hat
+    redhat:
+      severity: Important
+      draft: false
+    nvd_status: 查無紀錄
+    kev:
+      listed: false
+      catalog_version: 2026.12.18
+    epss: null
+    checked_at: '2026-12-21T14:44:08+08:00'
 display:
   products:
-  - short: 'OpenShift TALM 安全更新'
-    keyword: 'OCPTALM'
+  - short: OpenShift TALM 安全更新
+    keyword: OCPTALM
     date: 2026-12-20
     figures:
-    - label: 'CVE-2026-155150 的 CVSS'
+    - label: CVE-2026-155150 的 CVSS
       value: '9.9'
-    - label: '等級'
-      value: 'Important'
-    - label: '有公告的版本'
-      value: '4.16、4.14、4.12'
-    caveat: '只影響裝了 TALM 的環境；4.18 到 5.0 的狀況沒有查到。'
+    - label: 等級
+      value: Important
+    - label: 有公告的版本
+      value: 4.16、4.14、4.12
+    caveat: 只影響裝了 TALM 的環境；Red Hat 的資料寫 5.0 受影響、還沒有列修正公告，4.18 到 4.22 沒有查到。
+    security:
+    - cve_id: CVE-2026-155150
+      cvss:
+      - score: 9.9
+        version: '3.1'
+        source: Red Hat
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: 查無紀錄
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss: null
+      checked_at: '2026-12-21T14:44:08+08:00'
   knowledge:
-  - short: 'NIST SI RMF 2.0 草案'
-    keyword: 'SIRMF'
+  - short: NIST SI RMF 2.0 草案
+    keyword: SIRMF
     date: 2026-12-18
     figures:
-    - label: '文件編號'
-      value: 'NIST SP 2400-101'
-    - label: '子類別'
-      value: '72 項'
-    - label: '意見徵詢到'
-      value: '2027年2月8日'
-    caveat: '只讀了 iThome 的報導；是草案，還沒有定案。'
-  - short: 'SUOMIRAT 後門'
-    keyword: 'SUOMIRAT'
+    - label: 文件編號
+      value: NIST SP 2400-101
+    - label: 子類別
+      value: 72 項
+    - label: 意見徵詢到
+      value: 2027年2月8日
+    caveat: 只讀了 iThome 的報導；是草案，還沒有定案。
+  - short: SUOMIRAT 後門
+    keyword: SUOMIRAT
     date: 2026-12-18
     figures:
-    - label: '活動編號'
-      value: 'REF1732'
-    - label: '惡意外掛'
-      value: 'wmedia-optimizer'
-    - label: '程式語言'
-      value: 'Rust'
-    caveat: '只讀了 The Hacker News 報導的前大半；Elastic 的報告沒有打開。'
+    - label: 活動編號
+      value: REF1732
+    - label: 惡意外掛
+      value: wmedia-optimizer
+    - label: 程式語言
+      value: Rust
+    caveat: 只讀了 The Hacker News 報導的前大半；Elastic 的報告沒有打開。
+  - short: K8s v1.38 WatchList GA
+    keyword: WATCH
+    date: 2026-12-16
+    figures:
+    - label: KEP 編號
+      value: KEP-3157
+    - label: GA 的版本
+      value: v1.38
+    - label: 5000 節點測試的 P99
+      value: 29,673 ms
+    caveat: 只讀了 LWKD 與 KEP；v1.38 發行公告沒有讀到這一段，也沒有在叢集上驗證。
+  deep_dive:
+  - short: CBOM 密碼學盤點格式
+    keyword: CBOM
+    date: 2025-10-21
+    figures:
+    - label: 開始支援的規格
+      value: CycloneDX v1.6
+    - label: 資產類型
+      value: 4 種
+    - label: 指南版本
+      value: Second Edition
+    track: 1
+    track_name: 量子安全與 PQC
+    caveat: QSE 說的「CBOM 2.0」指哪一份規格沒有查到；QSE 與 GCM 之間的匯入沒有驗證。
   cve:
-  - short: '1Password 自動填入旁路'
-    keyword: '1PASS'
+  - short: 1Password 自動填入旁路
+    keyword: 1PASS
     date: 2026-12-18
     figures:
-    - label: '推出 3 張卡的時間'
-      value: '約 15 秒'
-    - label: '修正版'
-      value: '8.12.50.20'
-    - label: '能推出的卡號'
-      value: '前後各 4 碼'
+    - label: 推出 3 張卡的時間
+      value: 約 15 秒
+    - label: 修正版
+      value: 8.12.50.20
+    - label: 能推出的卡號
+      value: 前後各 4 碼
     cve_ids: []
     cvss: []
     exploited: unknown
-    exploited_detail: '報導沒有寫攻擊現況；是研究人員的揭露與測試。'
+    exploited_detail: 報導沒有寫攻擊現況；是研究人員的揭露與測試。
     patch: released
-    patch_detail: '8.12.48.25 與 8.12.50.20；email 與使用者名稱的建議要自己到設定裡關。'
+    patch_detail: 8.12.48.25 與 8.12.50.20；email 與使用者名稱的建議要自己到設定裡關。
     related: false
-    caveat: '沒有 CVE 編號與 CVSS；只讀了 iThome 的報導。'
+    caveat: 沒有 CVE 編號與 CVSS；只讀了 iThome 的報導。
+    security: []
+  - short: KEV 與週末 CVE 查證
+    keyword: KEVCHECK
+    date: 2026-12-21
+    figures:
+    - label: KEV 這四天新增
+      value: 10 筆
+    - label: 本週到期的 KEV
+      value: 11 筆
+    - label: 逐筆查證的 CVE
+      value: 29 個
+    cve_ids:
+    - CVE-2026-140094
+    - CVE-2026-133146
+    - CVE-2026-151754
+    - CVE-2026-154269
+    - CVE-2026-143945
+    - CVE-2026-149556
+    - CVE-2026-149565
+    - CVE-2026-150577
+    - CVE-2026-150543
+    - CVE-2026-99362
+    - CVE-2026-139281
+    - CVE-2026-139120
+    - CVE-2026-123633
+    - CVE-2026-123007
+    - CVE-2026-114938
+    - CVE-2026-146868
+    - CVE-2026-152070
+    - CVE-2026-152079
+    - CVE-2026-98432
+    - CVE-2026-146888
+    - CVE-2026-146879
+    - CVE-2026-146859
+    - CVE-2026-146857
+    - CVE-2026-155117
+    - CVE-2026-155111
+    - CVE-2026-155112
+    - CVE-2026-0342
+    - CVE-2026-23871
+    - CVE-2026-144435
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 列入 CISA KEV 的各筆已有人實際利用；沒有列入的沒有另外查攻擊現況。
+    patch: unknown
+    patch_detail: 各筆不同，這一則沒有重新查修補狀態，以 12-19、12-20 兩份的原文為準。
+    related: false
+    kev:
+    - cve_id: CVE-2026-146857
+      product: Mitel MiCollab
+      due: 2026-12-21
+    - cve_id: CVE-2026-146859
+      product: Mitel MiCollab
+      due: 2026-12-21
+    - cve_id: CVE-2026-146868
+      product: Mitel MiCollab and MiVoice
+      due: 2026-12-21
+    - cve_id: CVE-2026-146879
+      product: Mitel MiCollab
+      due: 2026-12-21
+    - cve_id: CVE-2026-146888
+      product: Mitel MiCollab
+      due: 2026-12-21
+    - cve_id: CVE-2026-155111
+      product: Mitel MiCollab
+      due: 2026-12-21
+    - cve_id: CVE-2026-155112
+      product: Mitel MiCollab
+      due: 2026-12-21
+    - cve_id: CVE-2026-155117
+      product: Mitel MiCollab
+      due: 2026-12-21
+    - cve_id: CVE-2026-144435
+      product: F5 AI Guardrails and Red Team
+      due: 2026-12-23
+    - cve_id: CVE-2026-23871
+      product: Meta Platforms WhatsApp
+      due: 2026-12-23
+    - cve_id: CVE-2026-0342
+      product: Palo Alto Networks PAN-OS
+      due: 2026-12-24
+    - cve_id: CVE-2026-152070
+      product: Acronis Acronis Backup
+      due: 2027-01-01
+    - cve_id: CVE-2026-152079
+      product: Acronis Acronis Backup
+      due: 2027-01-01
+    caveat: 這一則是週一的查證彙整，不是新事件；各 CVE 的分數逐筆寫在段落檔的「查證」，這裡不合成一個分數。
+    security:
+    - cve_id: CVE-2026-140094
+      cvss:
+      - score: 9.9
+        version: '3.1'
+        source: Red Hat
+      - score: 9.9
+        version: '3.1'
+        source: CNA（secalert@redhat.com）
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.00584
+        percentile: 0.49462
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:40:38+08:00'
+    - cve_id: CVE-2026-133146
+      cvss:
+      - score: 9.5
+        version: '4.0'
+        source: CNA（responsible-disclosure@pingidentity.com）
+      - score: 9.8
+        version: '3.1'
+        source: NVD
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        date_added: '2026-12-17'
+        due: '2026-12-20'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.02714
+        percentile: 0.86804
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:40:45+08:00'
+    - cve_id: CVE-2026-151754
+      cvss:
+      - score: 9.2
+        version: '4.0'
+        source: CNA（mandiant-cve@google.com）
+      - score: 9.8
+        version: '3.1'
+        source: NVD
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        date_added: '2026-12-17'
+        due: '2026-12-20'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.02784
+        percentile: 0.87151
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:40:52+08:00'
+    - cve_id: CVE-2026-154269
+      cvss:
+      - score: 5.3
+        version: '3.1'
+        source: CISA-ADP
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        date_added: '2026-12-17'
+        due: '2026-12-20'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.01687
+        percentile: 0.78298
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:00+08:00'
+    - cve_id: CVE-2026-143945
+      cvss:
+      - score: 9.8
+        version: '3.0'
+        source: CNA（ce714d77-add3-4f53-aff5-83d477b104bb）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.0479
+        percentile: 0.92367
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:07+08:00'
+    - cve_id: CVE-2026-149556
+      cvss:
+      - score: 9.3
+        version: '3.1'
+        source: CNA（security@vmware.com）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.00476
+        percentile: 0.42611
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:14+08:00'
+    - cve_id: CVE-2026-149565
+      cvss:
+      - score: 8.8
+        version: '3.1'
+        source: CNA（security@vmware.com）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.0089
+        percentile: 0.6118
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:21+08:00'
+    - cve_id: CVE-2026-150577
+      cvss:
+      - score: 7.8
+        version: '4.0'
+        source: CNA（security@apache.org）
+      - score: 10.0
+        version: '3.1'
+        source: CNA（security@apache.org）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.00729
+        percentile: 0.5602
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:29+08:00'
+    - cve_id: CVE-2026-150543
+      cvss:
+      - score: 7.8
+        version: '4.0'
+        source: CNA（security@apache.org）
+      - score: 10.0
+        version: '3.1'
+        source: CNA（security@apache.org）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.0079
+        percentile: 0.58099
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:36+08:00'
+    - cve_id: CVE-2026-99362
+      cvss:
+      - score: 9.4
+        version: '3.1'
+        source: Red Hat
+      - score: 9.8
+        version: '3.1'
+        source: CNA（416baaa9-dc9f-4396-8d5f-8c081fb06d67）
+      redhat:
+        severity: Critical
+        draft: false
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.083
+        percentile: 0.95191
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:43+08:00'
+    - cve_id: CVE-2026-139281
+      cvss:
+      - score: 9.1
+        version: '3.1'
+        source: Red Hat
+      - score: 9.1
+        version: '3.1'
+        source: CNA（416baaa9-dc9f-4396-8d5f-8c081fb06d67）
+      redhat:
+        severity: Critical
+        draft: false
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.01625
+        percentile: 0.7749
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:50+08:00'
+    - cve_id: CVE-2026-139120
+      cvss:
+      - score: 9.8
+        version: '3.1'
+        source: Red Hat
+      - score: 9.8
+        version: '3.1'
+        source: CNA（416baaa9-dc9f-4396-8d5f-8c081fb06d67）
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.01248
+        percentile: 0.70939
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:41:58+08:00'
+    - cve_id: CVE-2026-123633
+      cvss:
+      - score: 9.2
+        version: '4.0'
+        source: CNA（f5sirt@f5.com）
+      - score: 8.1
+        version: '3.1'
+        source: CNA（f5sirt@f5.com）
+      redhat: null
+      nvd_status: Modified
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.24259
+        percentile: 0.97961
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:42:05+08:00'
+    - cve_id: CVE-2026-123007
+      cvss:
+      - score: 9.2
+        version: '4.0'
+        source: CNA（f5sirt@f5.com）
+      - score: 8.1
+        version: '3.1'
+        source: CNA（f5sirt@f5.com）
+      redhat: null
+      nvd_status: Modified
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.4884
+        percentile: 0.98934
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:42:12+08:00'
+    - cve_id: CVE-2026-114938
+      cvss:
+      - score: 8.1
+        version: '3.1'
+        source: CNA（secalert_us@oracle.com）
+      redhat: null
+      nvd_status: Modified
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.72739
+        percentile: 0.99468
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:42:19+08:00'
+    - cve_id: CVE-2026-146868
+      cvss:
+      - score: 9.9
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2026-12-21'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.02095
+        percentile: 0.82679
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:42:27+08:00'
+    - cve_id: CVE-2026-152070
+      cvss:
+      - score: 8.8
+        version: '3.0'
+        source: CNA（security@acronis.com）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2027-01-01'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.00801
+        percentile: 0.58456
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:42:34+08:00'
+    - cve_id: CVE-2026-152079
+      cvss:
+      - score: 8.8
+        version: '3.0'
+        source: CNA（security@acronis.com）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2027-01-01'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.03502
+        percentile: 0.89781
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:42:41+08:00'
+    - cve_id: CVE-2026-98432
+      cvss:
+      - score: 9.8
+        version: '3.1'
+        source: CNA（416baaa9-dc9f-4396-8d5f-8c081fb06d67）
+      redhat: null
+      nvd_status: Modified
+      kev:
+        listed: false
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.85109
+        percentile: 0.99718
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:42:48+08:00'
+    - cve_id: CVE-2026-146888
+      cvss:
+      - score: 9.0
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Deferred
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2026-12-21'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.03068
+        percentile: 0.88337
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:42:56+08:00'
+    - cve_id: CVE-2026-146879
+      cvss:
+      - score: 6.5
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Deferred
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2026-12-21'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.01572
+        percentile: 0.76755
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:43:03+08:00'
+    - cve_id: CVE-2026-146859
+      cvss:
+      - score: 7.2
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Deferred
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2026-12-21'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.03403
+        percentile: 0.89487
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:43:10+08:00'
+    - cve_id: CVE-2026-146857
+      cvss:
+      - score: 7.2
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Deferred
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2026-12-21'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.01649
+        percentile: 0.77831
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:43:18+08:00'
+    - cve_id: CVE-2026-155117
+      cvss:
+      - score: 7.8
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Deferred
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2026-12-21'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.00601
+        percentile: 0.50356
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:43:25+08:00'
+    - cve_id: CVE-2026-155111
+      cvss:
+      - score: 8.1
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Deferred
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2026-12-21'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.01642
+        percentile: 0.77741
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:43:32+08:00'
+    - cve_id: CVE-2026-155112
+      cvss:
+      - score: 8.8
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Deferred
+      kev:
+        listed: true
+        date_added: '2026-12-18'
+        due: '2026-12-21'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.03215
+        percentile: 0.88862
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:43:39+08:00'
+    - cve_id: CVE-2026-0342
+      cvss:
+      - score: 8.3
+        version: '4.0'
+        source: CNA（psirt@paloaltonetworks.com）
+      - score: 7.5
+        version: '3.1'
+        source: NVD
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        date_added: '2026-12-10'
+        due: '2026-12-24'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.04342
+        percentile: 0.91685
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:43:46+08:00'
+    - cve_id: CVE-2026-23871
+      cvss:
+      - score: 3.5
+        version: '3.1'
+        source: CNA（cve-assign@fb.com）
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        date_added: '2026-12-09'
+        due: '2026-12-23'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.02656
+        percentile: 0.86507
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:43:54+08:00'
+    - cve_id: CVE-2026-144435
+      cvss:
+      - score: 8.5
+        version: '4.0'
+        source: CNA（f5sirt@f5.com）
+      - score: 6.5
+        version: '3.1'
+        source: CNA（f5sirt@f5.com）
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        date_added: '2026-12-09'
+        due: '2026-12-23'
+        ransomware: Unknown
+        catalog_version: 2026.12.18
+      epss:
+        score: 0.05105
+        percentile: 0.92778
+        date: '2026-12-20'
+      checked_at: '2026-12-21T14:44:01+08:00'
   taiwan:
-  - short: '四家上市櫃資安重訊'
-    keyword: 'TW4'
+  - short: 四家上市櫃資安重訊
+    keyword: TW4
     kind: 個資
     date: 2026-12-18
     figures:
-    - label: '和泰車可能被讀取'
-      value: '約 3,117 筆'
-    - label: '大同受影響員工'
-      value: '12 名'
-    - label: '發重訊的公司'
-      value: '四家'
-    caveat: '只讀了 iThome 的報導；重大訊息原文沒有打開。'
-  - short: 'Meta 聯合打詐行動'
-    keyword: 'ANTISCAM'
+    - label: 和泰車可能被讀取
+      value: 約 3,117 筆
+    - label: 大同受影響員工
+      value: 12 名
+    - label: 發重訊的公司
+      value: 四家
+    caveat: 只讀了 iThome 的報導；重大訊息原文沒有打開。
+  - short: Meta 聯合打詐行動
+    keyword: ANTISCAM
     kind: 其他
     date: 2026-12-17
     figures:
-    - label: '移除的帳號'
-      value: '逾 24.5 萬個'
-    - label: '切斷網路的園區'
-      value: '40 處'
-    - label: '凍結金額'
-      value: '約 680 萬美元'
-    caveat: '逮捕人數有 50 與 54 兩個說法；只讀了 iThome 的報導。'
+    - label: 移除的帳號
+      value: 逾 24.5 萬個
+    - label: 切斷網路的園區
+      value: 40 處
+    - label: 凍結金額
+      value: 約 680 萬美元
+    caveat: 逮捕人數有 50 與 54 兩個說法；只讀了 iThome 的報導。
   ai:
-  - short: 'Claude 限制 AI 研究協助'
-    keyword: 'CLAUDE'
+  - short: Claude 限制 AI 研究協助
+    keyword: CLAUDE
     date: 2026-12-18
     figures:
-    - label: '延後下一次主要預訓練'
-      value: '至少六週'
-    - label: '測試的等待期'
-      value: '14 天'
-    - label: '支持立法的等待期'
-      value: '60 到 90 天'
-    caveat: '是 Anthropic 自己的公告；結尾沒有讀完。'
-  - short: 'FAA 航管 AI 吹哨'
-    keyword: 'FAASMART'
+    - label: 延後下一次主要預訓練
+      value: 至少六週
+    - label: 測試的等待期
+      value: 14 天
+    - label: 支持立法的等待期
+      value: 60 到 90 天
+    caveat: 是 Anthropic 自己的公告；結尾沒有讀完。
+  - short: FAA 航管 AI 吹哨
+    keyword: FAASMART
     date: 2026-12-19
     figures:
-    - label: '工具名稱'
-      value: 'SMART system'
-    - label: '揭露者'
-      value: 'Michael Rejent'
-    caveat: '是吹哨者單方面的說法；只讀了 TechCrunch 的短篇報導。'
-  ai_summary: 'Claude 不協助 LLM 預訓練研究、FAA 航管員吹哨 AI 導入太急'
+    - label: 工具名稱
+      value: SMART system
+    - label: 揭露者
+      value: Michael Rejent
+    caveat: 是吹哨者單方面的說法；只讀了 TechCrunch 的短篇報導。
+  ai_summary: Claude 不協助 LLM 預訓練研究、FAA 航管員吹哨 AI 導入太急
+product_watch:
+- name: WebSphere Application Server
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: WebSphere Liberty
+  status: 無更新
+  latest_version: 26.0.0.11
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: MQ
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-08'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: Instana
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: Turbonomic
+  status: 無更新
+  latest_version: 8.21.5
+  vendor_last_update: '2026-12-12'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: Black Duck SCA
+  status: 無更新
+  latest_version: 2026.11.0
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: Coverity
+  status: 無更新
+  latest_version: 2026.9.1
+  vendor_last_update: '2026-11-24'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: Seeker
+  status: 無更新
+  latest_version: 2026.5.1
+  vendor_last_update: '2026-07-07'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: Software Risk Manager (SRM)
+  status: 無法確認
+  latest_version: 見產品頁
+  vendor_last_update: '2026-11-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: NeuVector
+  status: 無更新
+  latest_version: 5.7.0
+  vendor_last_update: '2026-11-20'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: AppScan
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-21'
+- name: JBoss EAP
+  status: 無更新
+  latest_version: 8.1 Update 9.1
+  vendor_last_update: '2026-12-16'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: CI/CD
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: Concert
+  status: 無更新
+  latest_version: 3.1.0.3
+  vendor_last_update: '2026-12-18'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: GCM
+  status: 無更新
+  latest_version: 2.0.0
+  vendor_last_update: '2026-10-29'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: QSE
+  status: 無更新
+  latest_version: 2.4.0.0
+  vendor_last_update: '2026-12-18'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: Vault
+  status: 無更新
+  latest_version: 2.2.2
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: Bob
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-11-12'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: OpenShift
+  status: 有更新
+  latest_version: 5.0.6
+  vendor_last_update: '2026-12-20'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: 3scale
+  status: 無更新
+  latest_version: 2.16.4
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-21'
+- name: JBCS httpd
+  status: 無更新
+  latest_version: 2.4.62 SP9
+  vendor_last_update: '2026-12-16'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: Rancher / RKE2
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: NKP
+  status: 無更新
+  latest_version: '2.19'
+  vendor_last_update: '2026-12-18'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: Confluent Platform
+  status: 無更新
+  latest_version: 8.4.1
+  vendor_last_update: '2026-11-19'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-21'
+- name: Palsys One
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-21'
+- name: CMC
+  status: 無公開來源
+  latest_version: —
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-21'
+coverage:
+  from: '2026-12-18T02:10:00+08:00'
+  to: '2026-12-21T02:10:00+08:00'
+weekend_digest:
+- date: '2026-12-19'
+  section: products
+  title: OpenShift：Red Hat 發布 4.17.62、4.16.79（2026-12-18）與 4.14.81（RHSA-2026:113726，Critical）、4.18.64（2026-12-17）的安全更新；四條線都修 CVE-2026-140094（9.9，有建立 template 權限的使用者可以變成叢集管理員）
+  href: ../2026-12-19/products.md
+- date: '2026-12-19'
+  section: products
+  title: Instana：自架的 Standard Edition 出到 1.16.1（17 December 2026，修補多個 CVE）；發行說明總表同時列出 Custom Edition 1.13.1 與 Classic Edition 329-1
+  href: ../2026-12-19/products.md
+- date: '2026-12-19'
+  section: products
+  title: QSE：IBM Quantum Safe Explorer 2.4.0.0（18 December 2026）新增 Interface discovery 掃描、支援分析 Go 的密碼學用法、可以自訂掃描排除項目
+  href: ../2026-12-19/products.md
+- date: '2026-12-19'
+  section: products
+  title: 'NKP：Nutanix 更新 NGINX 漏洞公告 #0066（Version 1.2），寫明 NKP 2.17.x、2.18.x、2.19.x 受影響、沒有替代做法，修正版預計 2027 年 1 月底與 2 月底才出；#0069 仍在等修正版'
+  href: ../2026-12-19/products.md
+- date: '2026-12-19'
+  section: knowledge
+  title: Istio 的後量子密碼進度：1.32 起預設支援 X25519MLKEM768；mesh 內部的 mTLS 沒有曲線設定可調，要靠另一個合規政策
+  href: ../2026-12-19/knowledge.md
+- date: '2026-12-19'
+  section: knowledge
+  title: Kubernetes v1.38：Workload-Aware Scheduling 的核心功能進到 Beta，一組 Pod 可以當成一個單位排程，但預設仍是關的
+  href: ../2026-12-19/knowledge.md
+- date: '2026-12-19'
+  section: knowledge
+  title: MITRE 公布 2026 年 CWE Top 25：第一次把 KEV 與 EPSS 算進排名，XSS 仍是第一，OS 指令注入從第 9 升到第 2
+  href: ../2026-12-19/knowledge.md
+- date: '2026-12-19'
+  section: cve
+  title: CISA KEV 在 2026-12-17 新增 3 筆：Ping Identity PingAM（CVE-2026-133146）、Barracuda Email Security Gateway（CVE-2026-151754）、Drupal core（CVE-2026-154269），到期日都是 2026-12-20；同時移除 2 筆
+  href: ../2026-12-19/cve.md
+- date: '2026-12-19'
+  section: cve
+  title: CVE-2026-143945 Node.js 26：JSON.parse 在 V8 裡的 use-after-free（CVSS 9.8），修正版 26.15.1；Node.js 22 與 24 不受影響
+  href: ../2026-12-19/cve.md
+- date: '2026-12-19'
+  section: cve
+  title: 【與我們的產品線相關】VMware：Broadcom 一次修補 13 個漏洞，其中 CVE-2026-149556（9.3）可以從虛擬機跳到 ESX 主機；另有 vCenter 的 CVE-2026-149565（8.8）
+  href: ../2026-12-19/cve.md
+- date: '2026-12-19'
+  section: cve
+  title: Apache Traffic Server 一次修補 39 個漏洞，兩個在 CVSS 3.1 是 10.0（CVE-2026-150577、CVE-2026-150543）；修正版 9.2.17 與 10.2.2
+  href: ../2026-12-19/cve.md
+- date: '2026-12-19'
+  section: taiwan
+  title: TeamT5 的 2026 年亞太威脅報告：臺灣全年遭 193 起 APT 攻擊，是區域內最多；攻擊者從 IT 服務商與電信業者下手
+  href: ../2026-12-19/taiwan.md
+- date: '2026-12-19'
+  section: taiwan
+  title: 票交所的電子支票預計 2027 年 7 月試營運、10 月正式上線，系統由臺灣網路認證得標，對金融機構開放 OpenAPI
+  href: ../2026-12-19/taiwan.md
+- date: '2026-12-19'
+  section: ai
+  title: OpenAI 推出 GPT-Live-1.2：語音對話加上即時視訊與螢幕分享，付費方案預設使用，API 同步開放
+  href: ../2026-12-19/ai.md
+- date: '2026-12-19'
+  section: ai
+  title: Mistral 發表兩個開放權重的模型 Mistral Nano 與 Mistral Flash 5，Flash 5 有 422B 個參數
+  href: ../2026-12-19/ai.md
+- date: '2026-12-20'
+  section: products
+  title: OpenShift：4.18.64、4.17.62、4.16.79 各多了一份 Critical 的公告（2026-12-18），修 kernel 的 CVE-2026-99362（9.4）、CVE-2026-139281（9.1）、CVE-2026-139120（9.8）；Red Hat 另為 Dirty Wrap 發了 RHSB-2026-024
+  href: ../2026-12-20/products.md
+- date: '2026-12-20'
+  section: products
+  title: Concert：IBM 在 18 Dec 2026 發布兩份 IBM Concert Software 的安全公告，一份是 NGINX HTTP/2 的 CVE-2026-123633、CVE-2026-123007，一份是 Java4Shell 的 CVE-2026-114938，三個的 CVSS 都是 8.1
+  href: ../2026-12-20/products.md
+- date: '2026-12-20'
+  section: knowledge
+  title: Kubernetes v1.38：ConfigMap、Secret 這類 volume 裡的檔案可以直接指定擁有者 UID（Beta，預設開啟），不必再用 root 的 initContainer 去 chown
+  href: ../2026-12-20/knowledge.md
+- date: '2026-12-20'
+  section: knowledge
+  title: 假的修正方法：攻擊者在 GitHub 的錯誤回報底下留言，照著原文的錯誤訊息編出「解法」，要使用者貼一行 PowerShell 指令
+  href: ../2026-12-20/knowledge.md
+- date: '2026-12-20'
+  section: knowledge
+  title: Go 1.28 第一個候選版本：改善平行編譯，建置速度通常快約 20%；驗證模組校驗資料庫時預設多驗一個後量子簽章 ML-DSA-44
+  href: ../2026-12-20/knowledge.md
+- date: '2026-12-20'
+  section: cve
+  title: CISA KEV 在 2026-12-18 新增 Mitel MiCollab 與 MiVoice 的 8 筆，到期日 2026-12-21；最高的是 CVE-2026-146868（9.9）
+  href: ../2026-12-20/cve.md
+- date: '2026-12-20'
+  section: cve
+  title: CISA KEV 同一天新增 Acronis Backup 外掛的 2 筆：CVE-2026-152070、CVE-2026-152079（都是 8.8），到期日 2027-01-01；清單同時少了 PingIDM 的 2 筆
+  href: ../2026-12-20/cve.md
+- date: '2026-12-20'
+  section: cve
+  title: 【與我們的產品線相關】CVE-2026-98432 Linux kernel 的 TCP 漏洞（CVSS 9.8）：Google Project Zero 示範不靠 Multipath TCP、用一條普通的 TCP 連線就能觸發；修正的 kernel 十月就有了
+  href: ../2026-12-20/cve.md
+- date: '2026-12-20'
+  section: cve
+  title: LiteLLM proxy：五份安全公告，兩份是重大（9.9 與 9.8）；拿到任何一把有效的 key 就可能讀出 AI 供應商的 API key 與 master key
+  href: ../2026-12-20/cve.md
+- date: '2026-12-20'
+  section: taiwan
+  title: 安碁資訊說明為什麼推 AI 紅隊評估：企業的 AI 有五個會被攻擊的地方；用 AI 找漏洞，每個漏洞的平均成本最低 0.1 美元
+  href: ../2026-12-20/taiwan.md
+- date: '2026-12-20'
+  section: taiwan
+  title: 創泓科技與奧義維度合作，預計 2027 年第一季起提供「無人機偵測即服務」（DDaaS）；奧義維度首次展示自己研發的空域感知系統
+  href: ../2026-12-20/taiwan.md
+- date: '2026-12-20'
+  section: ai
+  title: Apple 的 Xcode 27.3 內建支援 GitHub Copilot：不用另外裝延伸套件，就能把跨檔案的修改交給 AI 代理
+  href: ../2026-12-20/ai.md
+- date: '2026-12-20'
+  section: ai
+  title: EFF 要求 Google 讓所有人都能關掉搜尋裡的 AI，並推出瀏覽器延伸套件 Just the Links；Google 本週和美國 FTC 以 10 億美元和解，同意讓學校關閉 AI 功能
+  href: ../2026-12-20/ai.md

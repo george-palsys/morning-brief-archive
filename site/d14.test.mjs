@@ -184,7 +184,7 @@ test('D14: eight page types, 26 source pages and real filter inputs retain their
  const search=result.pages.get('search/index.html');
  assert.match(search,/class="search-filterbar filterbar card"/);
  assert.match(search,/id="search-empty" class="empty-state" hidden/);
- assert.equal((search.match(/<label class="chip"><input type="checkbox"/g)||[]).length,5);
+ assert.equal((search.match(/<label class="chip"><input type="checkbox"/g)||[]).length,search.includes('name="category" value="deep_dive"')?6:5);
  assert.match(result.pages.get('404.html'),/class="card notfound-actions"/);
  assert.match(result.pages.get('about.html'),/class="prose card about-body"/);
 });

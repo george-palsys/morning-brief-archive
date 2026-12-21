@@ -1,8 +1,8 @@
 # 新知識｜2026-12-21
 
-[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
+[← 今日摘要](README.md)｜[產品動態](products.md)｜[新知識](knowledge.md)｜[深入主題](deep-dive.md)｜[CVE](cve.md)｜[台灣 IT](taiwan.md)｜[AI](ai.md)｜[清單維護](maintenance.md)｜[26 項產品現況](../../products/README.md)
 
-今天 2 則：新標準與規範 1 則、新攻擊手法與防禦技術 1 則，今天沒有選到架構與實務、新工具與開源專案、原廠新功能。第一則是 NIST 的 AI 風險管理框架改版草案，客戶寫 AI 治理文件時會引用到；第二則是一種不靠漏洞、靠使用者自己貼指令的散布手法，我們自己上網查資料時就會遇到。每一則實際讀了原文的哪些部分，寫在該則的最後。
+今天 3 則：新標準與規範 1 則、新攻擊手法與防禦技術 1 則、新工具與開源專案 1 則，今天沒有選到架構與實務、原廠新功能。第三則（Kubernetes 的 WatchList）是下午把這一份改寫成 v5 時補的，原文是 14:40 之後才讀的。第一則是 NIST 的 AI 風險管理框架改版草案，客戶寫 AI 治理文件時會引用到；第二則是一種不靠漏洞、靠使用者自己貼指令的散布手法，我們自己上網查資料時就會遇到。每一則實際讀了原文的哪些部分，寫在該則的最後。
 
 ### NIST 發布《超級智慧風險管理框架 2.0》初步公開草案：AI RMF 三年來第一次改版，把 AI 代理的身分與最小權限寫進去
 
@@ -44,3 +44,22 @@
   - 只讀了 The Hacker News 報導的前大半，Elastic Security Labs 的報告沒有打開。
 - 來源：https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html （Dec 18, 2026）。讀了報導的前大半（散布方式、載入方式、功能、WordPress 入侵方式）；執行模式清單之後沒有讀；Elastic Security Labs、Unit 42 與 KKAA Solutions 的原文沒有打開。
 
+### Kubernetes v1.38：WatchList（串流式 LIST）升到 GA，informer 啟動時不再讓 API server 把整份清單一次組在記憶體裡
+
+- 類別：新工具與開源專案
+- 這是什麼：Last Week in Kubernetes Development（LWKD）「Week Ending December 13, 2026」（2026-12-16 發布）寫到，KEP-3157 的 WatchList 在 Kubernetes v1.38 升到 GA，feature gate 鎖定為開啟（PR #144195）。WatchList 改的是 informer（controller、operator、kubelet 用來在本機快取叢集物件的元件）第一次同步資料的方式：原本先送一個 LIST 把所有物件一次拿回來，再開 WATCH 接後續變化；現在只開一個 WATCH，由 API server 把現有物件一筆一筆串流過來。
+- 原理：
+  - 舊做法的問題：LIST 要把整份回應在 API server 的記憶體裡組好才送出。KEP 估計，暫時用掉的記憶體大約是 etcd 回應大小的 5 倍。大叢集裡很多 informer 同時重新同步（例如 API server 重啟之後），記憶體會瞬間衝高。
+  - KEP 舉的例子：400 個各 1 MB 的 Secret，16 個 informer 同時 LIST，就把測試叢集弄垮。
+  - 新做法：informer 開 WATCH 時帶 `sendInitialEvents=true` 與 `resourceVersionMatch=NotOlderThan`。API server 從 watch cache 把現有物件當成 ADDED 事件逐筆送出，送完再送一個 BOOKMARK 事件，上面有 annotation `k8s.io/initial-events-end: "true"`，informer 看到它就知道初始資料已經到齊。
+  - 三個 feature gate：WatchList（API server）、WatchListClient（client-go）、WatchListCompression。
+  - 進度：Alpha 在 v1.27，Beta 在 v1.32，GA 在 v1.38。
+  - 相容性：比較舊的 API server 不認得這個要求會拒絕，client 會退回原本的 ListAndWatch。
+  - KEP 寫的數字：目標是「at least 100 times better」；1024 個 informer、約 400 GB 的資料，預期約 25 分鐘送完、API server 約用 2 GB 記憶體。5000 個節點的測試裡，P50 由 1,950 ms 降到 969 ms，P99 由 60,000 ms（測量上限）降到 29,673 ms；P90 由 15,208 ms 變成 17,150 ms，略差。
+- 用在哪裡：這是 Kubernetes 本身的改動，使用者不用改 YAML。
+  - 和我們的產品線有關的是平台：OpenShift、RKE2、NKP 都是 Kubernetes 發行版，會隨各自採用的 Kubernetes 版本拿到這個改動。這三個產品目前各自對應到哪一版 Kubernetes、有沒有已經開啟這個功能，今天沒有查。
+  - 客戶的叢集如果物件很多（大量 Secret、ConfigMap、CRD），遇過 API server 重啟後記憶體衝高或 OOM，這個改動就是針對這種情況。這一句是我依 KEP 的說明整理的，沒有在客戶環境驗證。
+  - 自己寫 operator 或 controller 的團隊：行為由 client-go 處理，要注意的是 client-go 與 API server 的版本搭配；舊的 API server 會自動退回原本的做法。
+  - P90 在 KEP 的測試裡略差，不是每個指標都變好，對客戶說明時不要講成「全面變快」。
+  - 今天沒有實際在叢集上驗證。
+- 來源：https://buttondown.com/LastWeekInKubernetes/archive/lwkd-week-ending-december-13-2026/ （2026-12-16）；https://github.com/kubernetes/enhancements/tree/master/keps/sig-api-machinery/3157-watch-list （KEP-3157，提案日期 2022-01-14，頁面沒有最後更新日期）。讀了 LWKD 這一期與 KEP 的 README。Kubernetes v1.38 的發行公告 https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/ 只讀到前段，沒有讀到 WatchList 的段落；PR #144195 沒有打開。
