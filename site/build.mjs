@@ -1,3 +1,4 @@
+import { validateV5, v5Sections, renderV5Overview, renderSecurity, securityRecords } from './display-v5.mjs';
 import fs from 'node:fs';
 import { pageContent, productMeta } from './d14.mjs';
 import { readSiteAsset, visualPicture, wrapCveText } from './visual-kit.mjs';
@@ -238,7 +239,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
       for (const file of ['README.md', 'products.md', 'knowledge.md', 'cve.md', 'taiwan.md', 'ai.md', 'maintenance.md', 'meta.yaml']) if (!exists(`${base}/${file}`)) throw Error(`${base}/${file} 缺檔，停止建置`);
       const meta = parse(read(`${base}/meta.yaml`));
       for (const key of ['title', 'date', 'weekday', 'type', 'collected_at', 'cve_ids', 'products', 'tags', 'spec_version', 'products_checked', 'products_updated', 'products_unconfirmed', 'cicd_tools_updated']) if (meta?.[key] === undefined || meta[key] === null) throw Error(`${base}/meta.yaml 缺欄位 ${key}`);
-      if (meta.date !== name || ![3, 4].includes(meta.spec_version) || meta.products_checked !== 26 || !Number.isFinite(Date.parse(meta.collected_at))) throw Error(`${base}/meta.yaml 日期、版本或檢查數無效`);
+      if (meta.date !== name || ![3, 4, 5].includes(meta.spec_version) || meta.products_checked !== 26 || !Number.isFinite(Date.parse(meta.collected_at))) throw Error(`${base}/meta.yaml 日期、版本或檢查數無效`);
       for (const key of ['cve_ids', 'products', 'tags', 'products_updated', 'products_unconfirmed', 'cicd_tools_updated']) if (!Array.isArray(meta[key]) || meta[key].some(x => typeof x !== 'string')) throw Error(`${base}/meta.yaml ${key} 必須是字串陣列`);
       for (const key of ['title', 'date', 'weekday', 'type', 'collected_at']) if (typeof meta[key] !== 'string' || !meta[key].trim()) throw Error(`${base}/meta.yaml ${key} 必須是非空字串`);
       const publishedRehearsal = publishedRehearsals.some(record => ['date', 'type', 'title', 'collected_at'].every(key => record[key] === meta[key]));
@@ -259,7 +260,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
       const link = cols[1].match(/^\[(.+)\]\(([^)]+)\)$/);
       const id = Number(cols[0]); const state = Object.keys(states).find(s => cols[3].startsWith(s));
       if (!link || !state || !catalog[id - 1] || link[2] !== `${slugs[id - 1]}.md`) throw Error(`產品總表第 ${id} 列格式或 slug 錯誤`);
-      rows.push({ id, name: link[1], slug: slugs[id - 1], vendor: cols[2], state, reason: cols[3].slice(state.length), version: cols[4], checked: cols[5] });
+      rows.push({ id, name: link[1], slug: slugs[id - 1], vendor: cols[2], state, reason: cols[3].slice(state.length), version: cols[4], ...(cols.length > 6 ? { vendorLastUpdate: cols[5] } : {}), checked: cols[cols.length > 6 ? 6 : 5] });
     }
     if (rows.length !== 26 || new Set(rows.map(r => r.id)).size !== 26) warn(`產品總表只讀到 ${rows.length} 列（預期 26），資料不一致，請看原始檔`);
     rows.sort((a, b) => a.id - b.id);
@@ -270,6 +271,8 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
     }
   } else if (days.some(day => !day.legacy && !day.publishedRehearsal)) throw Error('有 v3 晨報但缺 products/');
   else if (v3) warn('歷史演練分檔未附 26 項產品來源快照，產品總表未建立；不能視為目前產品現況。');
+  for (const d of days.filter(d => d.meta.spec_version === 5)) validateV5(d.meta, rows, key => read(`${d.base}/${key}.md`));
+  for (const d of days.filter(d => d.meta.spec_version === 5)) readDisplay(d.meta, read(`${d.base}/README.md`), key => read(`${d.base}/${key}.md`), sections.slice(1,6));
   const pages = new Map();
   // A Pages 404 is served at the failed request URL, not necessarily /404.html.
   const sitePath = (from, to) => from === '404.html' ? `${basePath}${to}` : relative(from, to);
@@ -293,6 +296,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
       content = content.replace(/(<div class="d14 d14-(?:reading|overview|archive|legacy)"[^>]*>)/, `$1<figure class="mb-banner">${visualPicture(root, topic)}<figcaption>概念插畫，非事件現場</figcaption></figure>`);
     }
     if (content.includes('d14-legacy')) content = content.replace(/(<div class="d14 d14-legacy"[^>]*>)/, '$1<p class="type-tag">舊版</p>');
+    const isV5 = content.includes('v5-page') || days.some(d => d.meta.spec_version === 5 && file.startsWith(d.base + '/'));
     const chrome = shell({file, area, today:latest, time:latest ? collectionTime(latest) : '', url:sitePath, source, content});
     if (area === 'daily') {
       const entries = new Map();
@@ -304,7 +308,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
       }
       storyTitles.set(file, entries);
     }
-    pages.set(file, wrapCveText(externalLinks(`<!doctype html>\n<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">${visualPreview ? '<meta name="robots" content="noindex, nofollow">' : ''}<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><script src="${esc(sitePath(file, 'assets/theme-init.js'))}"></script><title>${esc(title)} – 晨報歸檔</title><link rel="stylesheet" href="${esc(sitePath(file, 'assets/design-tokens.css'))}"><link rel="stylesheet" href="${esc(sitePath(file, 'assets/site.css'))}">${visualPage(file) ? `<link rel="stylesheet" href="${esc(sitePath(file, 'assets/visuals/visual.css'))}">` : ''}<script src="${esc(sitePath(file, 'assets/app.js'))}" defer></script></head>` + `<body>${chrome}</body></html>\n`)));
+    pages.set(file, wrapCveText(externalLinks(`<!doctype html>\n<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">${visualPreview ? '<meta name="robots" content="noindex, nofollow">' : ''}<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><script src="${esc(sitePath(file, 'assets/theme-init.js'))}"></script><title>${esc(title)} – 晨報歸檔</title><link rel="stylesheet" href="${esc(sitePath(file, 'assets/design-tokens.css'))}"><link rel="stylesheet" href="${esc(sitePath(file, 'assets/site.css'))}">${visualPage(file) ? `<link rel="stylesheet" href="${esc(sitePath(file, 'assets/visuals/visual.css'))}">` : ''}<script src="${esc(sitePath(file, 'assets/app.js'))}" defer></script>${isV5 ? `<link rel="stylesheet" href="${esc(sitePath(file, 'assets/v5.css'))}"><script src="${esc(sitePath(file, 'assets/v5.js'))}" defer></script>` : ''}</head>` + `<body${isV5 ? ' class="v5"' : ''}>${chrome}</body></html>\n`)));
   }
   function tocBody(rendered) {
     if (!rendered.toc.length) return `<div class="prose">${rendered.html}</div>`;
@@ -321,17 +325,26 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
     const other = days.find(candidate => candidate.date === day.date && candidate.legacy !== day.legacy);
     return other ? `<p>${link(file, other.href, `同日${other.legacy ? '舊版單檔' : other.publishedRehearsal ? '演練分檔' : '新版摘要'}${collectionTime(other) ? `（${collectionTime(other)} 蒐集）` : ''}`)}</p>` : '';
   }
+  const v5Render = day => ({url, weekendHtml: (() => {
+    const source = read(`${day.base}/README.md`);
+    const heading = source.split(/^## /m).find(block => block.startsWith('週末補看'));
+    return heading ? markdown('## ' + heading).html : '';
+  })()});
   for (const d of days) {
     if (d.meta.spec_version === 4 && d.meta.display !== undefined) {
       d.display = readDisplay(d.meta, read(`${d.base}/README.md`),
         key => read(`${d.base}/${key}.md`), sections.slice(1, 6));
     }
-    const parts = d.legacy ? [['index', '舊版格式']] : sections;
+    const parts = d.legacy ? [['index', '舊版格式']] : d.meta.spec_version === 5 ? v5Sections : sections;
     for (const [part, label] of parts) {
       const source = d.legacy ? d.base : `${d.base}/${part === 'index' ? 'README' : part}.md`;
       const file = d.legacy ? d.href : `${d.base}/${part}.html`;
       const title = `${d.date} ${label}`;
-      const tabs = d.legacy ? '<p role="note" class="notice">這一天是舊版單檔格式：只有 CVE、台灣 IT、AI 三段，沒有產品動態與新知識。</p>' : `<div class="tabs-scroll" role="region" aria-label="段落導覽" tabindex="-1"><nav class="section-tabs" aria-label="本日段落">${sections.map(([key, name]) => link(file, `${d.base}/${key}.html`, name, part === key)).join('')}${link(file, 'products/index.html', '26 項產品現況')}</nav></div>`;
+      const tabs = d.legacy ? '<p role="note" class="notice">這一天是舊版單檔格式：只有 CVE、台灣 IT、AI 三段，沒有產品動態與新知識。</p>' : `<div class="tabs-scroll" role="region" aria-label="段落導覽" tabindex="-1"><nav class="section-tabs" aria-label="本日段落">${parts.map(([key, name]) => link(file, `${d.base}/${key}.html`, name, part === key)).join('')}${link(file, 'products/index.html', '26 項產品現況')}</nav></div>`;
+      if (d.meta.spec_version === 5 && part === 'index') {
+        page(file, title, renderV5Overview(d, file, link, v5Render(d)), 'daily', source);
+        continue;
+      }
       const rendered = markdown(read(source), { section: !d.legacy && part !== 'index' ? part : '',
         summary: !d.legacy && part === 'index', visualStatus: visualCve(file), display: d.display?.groups[part]?.entries,
         cards: d.legacy || (!d.display && part === 'index') });
@@ -348,6 +361,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
           `<div class="v4-page" data-section="${part}">${renderDrill(d, collectionTime(d))}${visualCve(file) ? `<figure class="mb-banner">${visualPicture('../../assets/visuals/', 'cybersecurity')}<figcaption>概念插畫，非事件現場</figcaption></figure>` : ''}${sectionHeading}${tabs}${group.entries.length ? tocBody(rendered) : '<p class="empty-state">今天沒有</p>'}<nav class="adjacent" aria-label="相鄰日期">${previous ? link(file, `${previous.base}/${part}.html`, `← ${previous.date}`) : ''}${link(file, d.href, copy.backToOverview)}</nav></div>`, 'daily', source);
         continue;
       }
+      if (d.meta.spec_version === 5 && part === 'cve') rendered.html = renderSecurity(securityRecords(d.meta)) + rendered.html;
       page(file, title, `${crumbs(file, 'daily', d.date)}<h1>${d.legacy && d.meta.title ? esc(d.meta.title) : `晨報 ${esc(d.date)}（${esc(d.meta.weekday || '')}）｜${label}`}</h1>${archiveNotice(d, file)}${d.publishedRehearsal ? '' : alternateEdition(d, file)}${tabs}${tocBody(rendered)}${timeline(d, part, file)}${!d.legacy && part !== 'index' ? link(file, d.href, copy.backToOverview) : ''}`, 'daily', source);
     }
   }
@@ -436,6 +450,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
   };
   page(homeFile, '今日晨報', archiveNotice(latest, homeFile, mergedSnapshotNotice ? `<p>${missingSnapshot}</p>` : '') + warningHtml() +
     homepage({day:latest, time:latest ? collectionTime(latest) : '', rows, catalog, stories:linkedStories, link:boundLink(homeFile), badge, fallback, visuals:visualPreview || !!latest?.display, storyTarget}));
+  if (latest?.meta.spec_version === 5) page(homeFile, latest.meta.title, renderV5Overview(latest, homeFile, link, v5Render(latest)), 'daily');
   page('about.html', '關於與產生規則', `<h1>關於晨報歸檔</h1><p>內容為彙整，以原廠頁面為準。</p><p><a href="https://github.com/george-palsys/morning-brief-archive/blob/main/SPEC.md" rel="noopener noreferrer">晨報產生規則 SPEC.md</a></p><div class="prose">${markdown(read('README.md')).html.replace(/href="(SPEC|products)\.html"/g, (_, name) => name === 'SPEC' ? 'href="https://github.com/george-palsys/morning-brief-archive/blob/main/SPEC.md" rel="noopener noreferrer"' : 'href="products/index.html"')}</div>`, 'about', 'README.md');
   page('404.html', '找不到頁面', `<h1>找不到頁面</h1><p>這個網址可能已變更，或這一天還沒有晨報。可以從下面三個入口繼續。</p><p class="actions"><a class="btn btn--primary" href="${esc(sitePath('404.html', 'index.html'))}">回到首頁</a><a class="btn" href="${esc(sitePath('404.html', 'daily/index.html'))}">每日清單</a><a class="btn" href="${esc(sitePath('404.html', 'search/index.html'))}">搜尋晨報</a></p>`);
   page('search/index.html', '搜尋晨報', `<h1>搜尋晨報</h1><noscript><p class="notice">搜尋需要 JavaScript，你也可以直接用瀏覽器的頁內搜尋或 <a href="https://github.com/george-palsys/morning-brief-archive/search" rel="noopener noreferrer">GitHub 倉庫搜尋</a>。</p></noscript><div id="search-ui" hidden><div class="search-filterbar filterbar card"><div class="search-query"><label for="query">搜尋晨報</label><input id="query" type="search" autofocus autocomplete="off" enterkeyhint="search" class="field"></div><fieldset><legend>類別</legend>${[['cve', 'CVE'], ['taiwan-it', '台灣 IT'], ['ai', 'AI'], ['product', '產品'], ['knowledge', '新知識']].map(([k, v]) => `<label class="chip"><input type="checkbox" name="category" value="${k}" checked>${v}</label>`).join('')}</fieldset><div class="search-range"><label for="range">時間範圍</label><select id="range" class="field"><option value="all">全部</option><option value="30">近 30 天</option></select></div><button id="all" class="btn" type="button">搜尋全部（較慢）</button></div><p id="search-empty" class="empty-state" hidden>找不到符合的內容</p><p id="search-status" aria-live="polite">輸入關鍵字搜尋，預設載入最近 3 個月。</p><ol id="results" hidden></ol></div>`, 'search');
@@ -463,6 +478,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
       files.set(asset, readSiteAsset(new URL('./', import.meta.url), name, true));
     }
   }
+  if (days.some(d => d.meta.spec_version === 5)) for (const asset of ['v5.css','v5.js']) files.set(`assets/${asset}`, fs.readFileSync(new URL(`./assets/${asset}`, import.meta.url)));
   files.set('.nojekyll', '');
   files.set('build-report.json', JSON.stringify({ mode: allowRehearsal ? 'rehearsal' : 'production', basePath, visualPreview, days: days.map(d => ({ date: d.date, legacy: d.legacy })), productPages: slugs.map(s => `products/${s}.html`), statusCounts: Object.fromEntries(Object.keys(states).map(s => [s, rows.filter(r => r.state === s).length])), warnings }, null, 2));
   // Never recursively delete an arbitrary caller-supplied output directory.
