@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-22
+- 最後檢查：2026-12-23
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,7 +11,7 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [IBM Concert Release notes](https://www.ibm.com/docs/en/concert/3.0.x?topic=release-notes) | 新版本 | — | 3.0.1.1 | 2026-08-25 | 讀得到 |
-| [IBM Concert What's new(3.1.x)](https://www.ibm.com/docs/en/concert/3.1.x?topic=notes-whats-new) | 新版本 | — | 3.1.0.3 | 2026-11-06 | 讀得到 |
+| [IBM Concert What's new(3.1.x)](https://www.ibm.com/docs/en/concert/3.1.x?topic=notes-whats-new) | 新版本 | — | 3.1.0.4 | 2026-11-30 | 讀得到 |
 | [IBM Concert What's new](https://www.ibm.com/docs/en/concert/3.0.x?topic=notes-whats-new) | 新版本 | — | 3.0.1.1 | 2026-08-25 | 讀得到 |
 | [IBM Concert roadmap](https://www.ibm.com/new/roadmaps/concert) | 新版本 | — | 未記錄 | 頁面沒有日期 | 頁面沒有可比對的清單 |
 | [IBM Security Bulletins 入口，以產品名 IBM Concert Software 查詢（2026-11-20 確認近期公告掛在這個名稱下；IBM Concert 只有舊公告）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7166857(IBM Concert)；node/7301954、node/7301953(IBM Concert Software) | 2026-12-21 | 讀得到 |
@@ -19,6 +19,11 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-23
+
+- 新版本：What's new 頁新增 3.1.0.4（Release date 2026-11-30；頁面 Last Updated 2026-12-22）。自架的修補版：Concert Workflows 的外部 S3 相容物件儲存新增選用金鑰 CW_ENDPOINT_STYLE（端點定址方式）與 CW_CA_CERT（自訂 CA 的 PEM）。IBM 只建議有用 Workflows 搭配外部 S3 儲存的客戶安裝。 → [當天產品動態](../daily/2026-12-23/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：安全公告寫的 Protect 3.1.0.5 文件站還沒有說明；沒有實際安裝。
 
 ### 2026-12-22
 

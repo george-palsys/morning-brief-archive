@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：SUSE
-- 最後檢查：2026-12-22
+- 最後檢查：2026-12-23
 - 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
@@ -12,8 +12,8 @@
 |---|---|---|---|---|---|
 | [Rancher Manager v2.15 Release Notes（以 v2.15.3 頁為入口）](https://documentation.suse.com/cloudnative/rancher-manager/v2.15/en/release-notes/v2.15.3.html) | 新版本 | — | v2.15.5 | 2026-12-17 | 讀得到 |
 | [Rancher Manager v2.12 Release Notes（以 v2.12.9 頁為入口）](https://documentation.suse.com/cloudnative/rancher-manager/v2.12/en/release-notes/v2.12.9.html) | 新版本 | — | v2.12.17 | 2026-12-17 | 讀得到 |
-| [RKE2 Release Notes（以 v1.37.X 頁為入口）](https://documentation.suse.com/cloudnative/rke2/latest/en/release-notes/v1.37.X.html) | 新版本 | — | v1.37.3+rke2r1 | 2026-12-02 | 讀得到 |
-| [RKE2 Release Notes（以 v1.35.X 頁為入口）](https://documentation.suse.com/cloudnative/rke2/latest/en/release-notes/v1.35.X.html) | 新版本 | — | v1.35.11+rke2r1 | 2026-12-02 | 讀得到 |
+| [RKE2 Release Notes（以 v1.37.X 頁為入口）](https://documentation.suse.com/cloudnative/rke2/latest/en/release-notes/v1.37.X.html) | 新版本 | — | v1.37.4+rke2r1 | 2026-12-17 | 讀得到 |
+| [RKE2 Release Notes（以 v1.35.X 頁為入口）](https://documentation.suse.com/cloudnative/rke2/latest/en/release-notes/v1.35.X.html) | 新版本 | — | v1.35.12+rke2r1 | 2026-12-17 | 讀得到 |
 | [Rancher Security Advisories and CVEs](https://ranchermanager.docs.rancher.com/reference-guides/rancher-security/security-advisories-and-cves) | 安全公告 | — | CVE-2026-144838（同一天另有 CVE-2026-144836、CVE-2026-144837） | 2026-12-16 | 讀得到 |
 | [RKE2 GitHub Security](https://github.com/rancher/rke2/security) | 安全公告 | — | GHSA-x7xj-jvwp-97rv（最新一筆 2024-10-25） | 2024-10-25 | 讀得到 |
 | [SUSE Rancher Security](https://www.suse.com/support/security/rancher-security/) | 安全公告 | — | 未記錄 | 頁面沒有日期 | 頁面沒有可比對的清單 |

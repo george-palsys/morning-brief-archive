@@ -3,14 +3,14 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：HashiCorp (IBM)
-- 最後檢查：2026-12-22
-- 當天狀態：無更新
+- 最後檢查：2026-12-23
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [Vault release notes（不帶版本號，固定指向最新版）](https://developer.hashicorp.com/vault/docs/updates/release-notes) | 新版本 | — | 2.2.2 | 2026-11-11 | 讀得到 |
+| [Vault release notes（不帶版本號，固定指向最新版）](https://developer.hashicorp.com/vault/docs/updates/release-notes) | 新版本 | — | 2.2.3 | 2026-12-21 | 讀得到 |
 | [Vault CHANGELOG(GitHub)](https://github.com/hashicorp/vault/blob/main/CHANGELOG.md) | 新版本 | — | 2.2.2 | 頁面沒有日期 | 讀得到 |
 | [HashiCorp Security Bulletins（HCSEC，Discuss 論壇 security 分類）](https://discuss.hashicorp.com/c/security/52) | 安全公告 | — | HCSEC-2026-64（Updated: December 17, 2026；HashiCorp CI 系統的安全更新，不限單一產品；Vault 專屬的最新一筆仍是 HCSEC-2026-60） | 2026-12-17 | 讀得到 |
 | [Security at HashiCorp](https://www.hashicorp.com/en/trust/security) | 安全公告 | — | 未記錄 | 頁面沒有日期 | 頁面沒有可比對的清單 |
@@ -19,6 +19,11 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-23
+
+- 新版本：2.2.3（Patch release，2026-12-21），含多項安全修正。會改變行為的兩項：allowed_parameters 有設非空值時，空值不再算符合；憑證登入不再信任 ocsp_ca_certificates 裡的憑證。Agent 與 Proxy 另有 require_request_header、快取、紀錄外洩的修正。release notes 沒有寫 CVE 或 HCSEC 編號。 → [當天產品動態](../daily/2026-12-23/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：2.2.3 的安全修正對應哪些 HCSEC 公告，頁面沒有寫；GitHub 的 CHANGELOG.md 還沒有 2.2.3 的段落；沒有實際升級。
 
 ### 2026-12-13
 

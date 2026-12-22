@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | [Software Risk Manager 文件入口](https://docs.blackduck.com/p/softwareriskmanagement) | 新版本 | — | 無（入口頁打得開，找不到 release notes 頁） | 頁面沒有日期 | 頁面沒有可比對的清單 |
 | 未查到公開的安全公告頁 | 安全公告 | — | 無 | 頁面沒有日期 | 頁面沒有可比對的清單 |
-| [srm-k8s Releases（SRM 的 Kubernetes 部署 Helm chart，GitHub）](https://github.com/codedx/srm-k8s/releases) | 新版本 | — | v1.91.0（chart 的版本，不是 SRM 的 release notes） | 2026-11-17 | 讀得到 |
+| [srm-k8s Releases（SRM 的 Kubernetes 部署 Helm chart，GitHub）](https://github.com/codedx/srm-k8s/releases) | 新版本 | — | v1.92.0（chart 的版本，不是 SRM 的 release notes） | 2026-12-22 | 讀得到 |
 
 ## 最近動態
 
