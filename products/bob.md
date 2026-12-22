@@ -4,15 +4,15 @@
 
 - 全名：IBM Bob
 - 原廠：IBM
-- 最後檢查：2026-12-22
-- 當天狀態：無更新
+- 最後檢查：2026-12-23
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [IBM Bob IDE Changelog](https://bob.ibm.com/docs/ide/changelog) | 新版本 | — | 2.3.0 | 2026-10 | 讀得到 |
-| [Bob Shell Changelog](https://bob.ibm.com/docs/shell/changelog) | 新版本 | — | 2.1.0 | 2026-11 | 讀得到 |
+| [IBM Bob IDE Changelog](https://bob.ibm.com/docs/ide/changelog) | 新版本 | — | 2.4.0 | 2026-12 | 讀得到 |
+| [Bob Shell Changelog](https://bob.ibm.com/docs/shell/changelog) | 新版本 | — | 2.2.0 | 2026-12 | 讀得到 |
 | [IBM Bob Blog（每月 release 文章）](https://bob.ibm.com/blog/) | 新版本 | — | How the Bob model router works | 2026-11-04 | 讀得到 |
 | [IBM Bob Blog RSS](https://bob.ibm.com/blog/rss.xml) | 新版本 | — | How the Bob model router works | 2026-11-04 | 讀得到 |
 | [IBM Security Bulletins 入口，以產品名 IBM Bob 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7296453（與 node/7296454 同為 2026-11-12） | 2026-11-12 | 讀得到 |
@@ -20,6 +20,11 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-23
+
+- 新版本：IDE 2.4.0（December 2026）：Bob Desktop 工作區、任務在 Desktop／IDE／Shell 之間同步、「Open Bob Desktop first」預設開啟、Changes 面板可以 stage／commit／push。Shell 2.2.0（December 2026）：`--sandbox` 限制檔案系統與網路、`/review`、`/rollback`、`/undo`、共用機密改放作業系統的憑證保管庫。 → [當天產品動態](../daily/2026-12-23/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：兩個頁面都只寫到月份，沒有發布的日；沒有安裝，沙箱沒有實測。
 
 ### 2026-12-05
 

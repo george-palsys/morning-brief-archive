@@ -4,7 +4,7 @@
 
 - 全名：IBM Guardium Cryptography Manager
 - 原廠：IBM
-- 最後檢查：2026-12-22
+- 最後檢查：2026-12-23
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -12,11 +12,16 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [Guardium Cryptography Manager Release notes](https://www.ibm.com/docs/en/guardium-cm/2.0.x?topic=release-notes) | 新版本 | — | 2.0.0 | 2026-06-06 | 已轉址 |
-| [IBM Security Bulletins 入口，以產品名 Guardium Cryptography Manager 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7301833 | 2026-12-21 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 Guardium Cryptography Manager 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7301840（同一天另有 node/7301833） | 2026-12-21 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-23
+
+- 安全公告：node/7301840（2026-12-21，High）。第三方函式庫的 2 個 CVE：CVE-2026-102276（brace-expansion，7.5）與 CVE-2026-6554（7.5）；影響 2.0.2 到 2.0.3；修正是升級到 IBM Quantum Safe Cryptography Manager 2.1.0.0。 → [當天產品動態](../daily/2026-12-23/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：2.1.0 的文件頁今天仍然找不到；qscm-2.1.0.0.tgz 沒有下載。
 
 ### 2026-12-22
 
