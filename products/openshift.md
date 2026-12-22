@@ -3,7 +3,7 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Red Hat
-- 最後檢查：2026-12-22
+- 最後檢查：2026-12-23
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -11,12 +11,17 @@
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [OpenShift Container Platform 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/openshift_container_platform/) | 新版本 | — | 5.0（errata 已發 5.0.6，RHSA-2026:115074；文件站的 release notes 今天沒有重新讀） | 2026-12-16 | 已轉址 |
-| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:120655（NFD Operator hardening update，Important，2026-12-21）；同一天另有 NFD Operator 的 RHSA-2026:120654、RHSA-2026:120653、RHSA-2026:120652、RHSA-2026:120650、RHSA-2026:120647，TALM 的 RHSA-2026:120608（4.21）、RHSA-2026:120553（4.19）、RHSA-2026:120180（4.20）、RHSA-2026:120175（4.18），MicroShift 的 RHSA-2026:116865、RHSA-2026:114144，以及 RHSA-2026:116564（4.17.62 packages）；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-21 | 讀得到 |
+| [Red Hat Product Errata，以產品 OpenShift Container Platform 篩選](https://access.redhat.com/errata-search/) | 安全公告 | — | RHSA-2026:120864（5.0 的 TALM，Important，2026-12-21）與 RHSA-2026:120684（4.22 的 TALM，Important，2026-12-21）；之後另有 RHBA-2026:121301、RHBA-2026:121300、RHBA-2026:121295（dpdk-base extras，2026-12-22）與 RHBA-2026:120672（MicroShift 4.19，2026-12-21），都是 RHBA；5.0 到 4.19 各線最新仍是 2026-12-16 的 5.0.6、4.22.27、4.21.47、4.20.51、4.19.60 | 2026-12-21 | 讀得到 |
 | [Red Hat Security Bulletins(RHSB)](https://access.redhat.com/security/vulnerabilities/) | 安全公告 | — | RHSB-2026-024（DirtyWrap，Important，December 16, 2026） | 2026-12-16 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-23
+
+- 安全公告：RHSA-2026:119814（OpenShift Compliance Operator，Important，2026-12-20）修 CVE-2026-152697（CVSS 3.1 9.9）：能建立或修改某些 Compliance Operator 自訂資源的使用者，可以讓 Operator 用自己的高權限做叢集層級的動作。2026-12-21 另有 TALM 的 RHSA-2026:120684（4.22）與 RHSA-2026:120864（5.0），修 CVE-2026-155150（9.9）。叢集版本沒有變。 → [當天產品動態](../daily/2026-12-23/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：Compliance Operator 修正後的版本號沒有記下來；4.17 的 TALM 公告沒有看到；4 份 RHBA 只看了標題；更新沒有實際安裝。
 
 ### 2026-12-22
 
