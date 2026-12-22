@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-22
-- 當天狀態：無更新
+- 最後檢查：2026-12-23
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -18,14 +18,14 @@
 | [Azure DevOps Server Release Notes](https://learn.microsoft.com/en-us/azure/devops/server/release-notes/azuredevopsserver?view=azure-devops) | 新版本 | Azure DevOps | Azure DevOps Server Patch 10 | 2026-12-08 | 讀得到 |
 | [tektoncd/pipeline Releases](https://github.com/tektoncd/pipeline/releases) | 新版本 | Tekton | v1.19.0（2026-11-30）；2026-12-14 發布 LTS 修補版 v1.18.1、v1.15.7、v1.12.5、v1.9.11、v1.6.10 | 2026-12-14 | 讀得到 |
 | [tektoncd/pipeline Security Advisories](https://github.com/tektoncd/pipeline/security/advisories) | 安全公告 | Tekton | GHSA-wjxp-xrpv-xpff（最新一筆 2026-04-21） | 2026-04-21 | 讀得到 |
-| [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.25（errata 已發 1.25.0，RHEA-2026:117101；文件入口轉到 1.24）；1.24 線 errata 已發 1.24.5（RHSA-2026:117886）；1.23 線 errata 已發 1.23.5（RHSA-2026:105922） | 2026-12-17 | 已轉址 |
+| [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.25（errata 已發 1.25.0，RHEA-2026:117101）；1.24 線 errata 已發 1.24.5（RHSA-2026:117886）；1.23 線 errata 已發 1.23.6（RHSA-2026:121455、RHSA-2026:121458） | 2026-12-22 | 已轉址 |
 | [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.7 / v3.5.13 / v3.4.19 | 2026-12-15 | 讀得到 |
 | [argoproj/argo-cd Security Advisories](https://github.com/argoproj/argo-cd/security/advisories) | 安全公告 | Argo CD | GHSA-32j2-vqvw-hj3m（同一天另有 GHSA-43vj-mr2c-f2gw、GHSA-fjhc-m6c2-3224、GHSA-88wr-8qw5-5gwv） | 2026-12-15 | 讀得到 |
-| [Red Hat OpenShift GitOps 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/) | 新版本 | OpenShift GitOps | 1.23 線 errata 已發 1.23.0（RHEA-2026:117123；文件入口轉到 1.23，頁面標示內容還在整理）；1.22 線 1.22.7（RHSA-2026:115665）、1.21 線 1.21.11（RHSA-2026:115664）、1.20 線 1.20.14（RHSA-2026:112664） | 2026-12-16 | 已轉址 |
+| [Red Hat OpenShift GitOps 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/) | 新版本 | OpenShift GitOps | 1.23 線 errata 已發 1.23.1（RHSA-2026:121691）；1.22 線 1.22.8（RHSA-2026:121570）、1.21 線 1.21.12（RHSA-2026:121523）、1.20 線 1.20.14（RHSA-2026:112664） | 2026-12-22 | 已轉址 |
 | [fluxcd/flux2 Releases](https://github.com/fluxcd/flux2/releases) | 新版本 | Flux | v2.10.2 | 2026-12-10 | 讀得到 |
 | [fluxcd/flux2 Security Advisories](https://github.com/fluxcd/flux2/security/advisories) | 安全公告 | Flux | GHSA-mwcp-qpcg-fr7c | 2026-08-11 | 讀得到 |
 | [goharbor/harbor Releases](https://github.com/goharbor/harbor/releases) | 新版本 | Harbor | v2.15.5（另有 v2.16.0） | 2026-11-12 | 讀得到 |
-| [goharbor/harbor Security Advisories](https://github.com/goharbor/harbor/security/advisories) | 安全公告 | Harbor | GHSA-x955-mxjx-g5cj（依發布日排序的第一筆，2026-10-28；先前記的是 GHSA-w5fq-xrhj-j7g2） | 2026-10-28 | 讀得到 |
+| [goharbor/harbor Security Advisories](https://github.com/goharbor/harbor/security/advisories) | 安全公告 | Harbor | GHSA-9v4x-3qc3-g6j2 與 GHSA-fqv2-qvfw-f5hq（都是 2026-12-22） | 2026-12-22 | 讀得到 |
 | [Sonatype Nexus Repository Release Notes](https://help.sonatype.com/en/release-notes.html) | 新版本 | Sonatype Nexus Repository | 3.99.2 | 2026-12-10 | 讀得到 |
 | [JFrog Release Notes（入口頁）](https://docs.jfrog.com/release-info/docs/get-started-with-release-notes) | 新版本 | JFrog Artifactory | Self-managed 7.173.27（2026-12-13 在舊頁面最後一次讀到；2026-12-14 起新的入口頁沒有版本清單，Self-Managed 發行說明要登入） | 2026-11-24 | 頁面沒有可比對的清單 |
 | [JFrog Security Advisories](https://docs.jfrog.com/release-info/docs/jfrog-security-advisories) | 安全公告 | JFrog Artifactory | CVE-2026-82329 | 2026-08-28 | 讀得到 |
@@ -48,6 +48,11 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-23
+
+- 安全公告：2026-12-22 發布 OpenShift Pipelines 1.23.6（RHSA-2026:121455、RHSA-2026:121458，Important，含 CVE-2026-151698，CVSS 8.5）；OpenShift GitOps v1.23.1（RHSA-2026:121691）、v1.22.8（RHSA-2026:121570）、v1.21.12（RHSA-2026:121523），都是 Important；Harbor 的 GHSA-9v4x-3qc3-g6j2（high，7.5，不用登入的記憶體耗盡）與 GHSA-fqv2-qvfw-f5hq（medium，6.1，OIDC 開放式轉址），修在 2.15.3。 → [當天產品動態](../daily/2026-12-23/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：JFrog Artifactory 的 Self-Managed 版號仍讀不到；GitOps 1.23.1 的 10 個 CVE 沒有記編號；Pipelines 的 7 個 CVE 只查證了 2 個；Harbor 公告寫最新版是 v2.15.4，和來源頁記的 v2.15.5 對不起來，原因沒有查清楚。
 
 ### 2026-12-18
 
