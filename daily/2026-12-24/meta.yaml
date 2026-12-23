@@ -1,0 +1,669 @@
+title: 晨報 2026-12-24
+date: '2026-12-24'
+weekday: 星期四
+type: morning-brief
+collected_at: '2026-12-24T02:10:00+08:00'
+cve_ids:
+- CVE-2026-145930
+- CVE-2026-116585
+- CVE-2026-116586
+- CVE-2026-116587
+- CVE-2026-138442
+- CVE-2026-145459
+- CVE-2026-155101
+- CVE-2026-142621
+- CVE-2026-140028
+products:
+- NKP
+- CI/CD
+- Coverity
+tags:
+- NKP
+- Nutanix
+- Dirty Wrap
+- CVE-2026-145930
+- kTLS
+- OpenShift Pipelines
+- go-jose
+- CVE-2026-116585
+- Coverity
+- Coverity 2026.12.0
+- Java 27
+- Rust
+- GitHub Apps
+- workload identity federation
+- OIDC
+- Kubernetes v1.38
+- seccomp
+- OCI
+- CRI-O
+- Intel
+- PQC
+- Xeon 6
+- Confluent Platform
+- KRaft
+- ZooKeeper
+- Kafka
+- CISA KEV
+- ServiceNow
+- CVE-2026-138442
+- Apple
+- CVE-2026-145459
+- MongoDB Ops Manager
+- CVE-2026-155101
+- Grafana
+- CVE-2026-142621
+- Apache Tomcat
+- CVE-2026-140028
+- InsurLLM
+- 金管會
+- AI 綠領
+- OpenRouter
+- ZDR
+- OpenAI
+- ChatGPT for Financial Services
+- JFrog Artifactory
+spec_version: 5
+products_checked: 26
+products_updated:
+- NKP
+- CI/CD
+- Coverity
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated:
+- OpenShift Pipelines
+attention:
+  section: products
+  title: NKP 列入 Dirty Wrap 受影響產品
+  summary: 'Nutanix 12月22日發布安全公告 #0070（High，CVSS 7.8）：Linux 核心的 CVE-2026-145930（Dirty Wrap）可讓本機低權限使用者提權。NKP 列為受影響，修正版與暫時措施都還沒有，下次更新 2027-01-08。'
+  facts:
+  - label: CVSS 3.1
+    value: '7.8'
+    source: https://download.nutanix.com/alerts/Security_Advisory_0070.pdf
+  - label: 公告
+    value: '#0070'
+    source: https://download.nutanix.com/alerts/Security_Advisory_0070.pdf
+  - label: NKP 的修正版
+    value: Pending
+    source: https://download.nutanix.com/alerts/Security_Advisory_0070.pdf
+  - label: 公告日期
+    value: '2026-12-22'
+    source: https://download.nutanix.com/alerts/Security_Advisory_0070.pdf
+  security:
+  - cve_id: CVE-2026-145930
+    cvss:
+    - score: 7.8
+      version: '3.1'
+      source: Red Hat
+    - score: 7.8
+      version: '3.1'
+      source: NVD 上的另一個來源（416baaa9）
+    redhat:
+      severity: Important
+      draft: false
+    nvd_status: Received
+    kev:
+      listed: false
+      catalog_version: 2026.12.22
+    epss:
+      score: 0.00608
+      percentile: 0.50784
+      date: '2026-12-23'
+    checked_at: '2026-12-24T02:14:00+08:00'
+display:
+  products:
+  - short: NKP 列入 Dirty Wrap
+    keyword: NKP
+    date: 2026-12-22
+    figures:
+    - label: CVSS 3.1
+      value: '7.8'
+    - label: NKP 的修正版
+      value: Pending
+    - label: 公告下次更新
+      value: '2027-01-08'
+    caveat: 受影響的 NKP 版本還在調查；產品表讀的是 PDF 轉出的文字。
+    security:
+    - cve_id: CVE-2026-145930
+      cvss:
+      - score: 7.8
+        version: '3.1'
+        source: Red Hat
+      - score: 7.8
+        version: '3.1'
+        source: NVD 上的另一個來源（416baaa9）
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.22
+      epss:
+        score: 0.00608
+        percentile: 0.50784
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+  - short: Pipelines 1.23.6 第三份
+    keyword: CICD
+    date: 2026-12-22
+    figures:
+    - label: 公告列的 CVE
+      value: 3 個
+    - label: Red Hat 評的 CVSS
+      value: '7.5'
+    - label: 公告等級
+      value: Important
+    caveat: 只讀了公告資料（CSAF），公告網頁沒有讀到。
+    security:
+    - cve_id: CVE-2026-116585
+      cvss:
+      - score: 7.5
+        version: '3.1'
+        source: Red Hat
+      - score: 6.9
+        version: '4.0'
+        source: CNA（security-advisories@github.com）
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.22
+      epss:
+        score: 0.00318
+        percentile: 0.26421
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+    - cve_id: CVE-2026-116586
+      cvss:
+      - score: 7.5
+        version: '3.1'
+        source: Red Hat
+      - score: 6.9
+        version: '4.0'
+        source: CNA（security-advisories@github.com）
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.22
+      epss:
+        score: 0.00327
+        percentile: 0.27528
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+    - cve_id: CVE-2026-116587
+      cvss:
+      - score: 7.5
+        version: '3.1'
+        source: Red Hat
+      - score: 7.5
+        version: '3.1'
+        source: CNA（security-advisories@github.com）
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.22
+      epss:
+        score: 0.0061
+        percentile: 0.50873
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+  - short: Coverity 2026.12.0
+    keyword: COVERITY
+    date: 2026-12-22
+    figures:
+    - label: 新版本
+      value: 2026.12.0
+    - label: Rust 新檢查器
+      value: 3 個
+    - label: 新支援的 Java
+      value: '27'
+    caveat: 頁面上沒有讀到發布日期，日期用的是頁面的 Last Updated；只讀了頁面最前面一段。
+    security: []
+  knowledge:
+  - short: GitHub Apps 免存私鑰
+    keyword: GHAOIDC
+    date: 2026-12-23
+    figures:
+    - label: token 產生 action
+      value: 3.5.0 以上
+    - label: 每個 App 的信任政策
+      value: 最多 10 條
+    - label: GitHub 宣布
+      value: 12月18日
+    caveat: 公開預覽；只讀了 iThome 的報導。
+  - short: Seccomp 設定檔走 OCI
+    keyword: SECCOMP
+    date: 2026-12-22
+    figures:
+    - label: Kubernetes 版本
+      value: v1.38
+    - label: 功能階段
+      value: alpha
+    - label: 先支援的執行環境
+      value: CRI-O
+    caveat: alpha 功能；只讀了文章的前半。
+  - short: Intel 的 PQC 時程
+    keyword: INTELPQC
+    date: 2026-12-23
+    figures:
+    - label: 全面整合的目標
+      value: 2030 年
+    - label: 已導入的處理器
+      value: Xeon 6
+    - label: 報導日期
+      value: 12月23日
+    caveat: 只讀了 iThome 的報導，Intel 的原文沒有打開。
+  deep_dive:
+  - short: KRaft 取代 ZooKeeper
+    keyword: KRAFT
+    date: 2026-12-24
+    figures:
+    - label: 正式環境控制器
+      value: 至少 3 個
+    - label: 只支援 KRaft 的版本
+      value: 8.0 起
+    - label: 遷移階段
+      value: 5 個
+    track: 4
+    track_name: 事件串流（Confluent Platform）
+    caveat: 本主題線近期沒有新消息，這篇寫原理；沒有實際做過遷移。
+  cve:
+  - short: KEV 新增兩筆
+    keyword: KEVNEW
+    date: 2026-12-22
+    figures:
+    - label: KEV 新增
+      value: 2 筆
+    - label: KEV 總數
+      value: 1863 筆
+    - label: 到期日
+      value: '2026-12-25'
+    cve_ids:
+    - CVE-2026-138442
+    - CVE-2026-145459
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 兩筆都列在 CISA KEV，已有人實際利用；ServiceNow 表示修補前看到少量利用。
+    patch: released
+    patch_detail: ServiceNow 已發修補，代管的執行個體已修好；Apple 是 iOS 與 iPadOS 27.3.1。
+    related: false
+    kev:
+    - cve_id: CVE-2026-138442
+      product: ServiceNow AI Platform
+      due: 2026-12-25
+    - cve_id: CVE-2026-145459
+      product: Apple iOS and iPadOS
+      due: 2026-12-25
+    caveat: ServiceNow 的原廠公告沒有打開。
+    security:
+    - cve_id: CVE-2026-138442
+      cvss:
+      - score: 9.3
+        version: '4.0'
+        source: CNA（psirt@servicenow.com）
+      - score: 10.0
+        version: '3.1'
+        source: NVD
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.22
+        date_added: '2026-12-22'
+        due: '2026-12-25'
+        ransomware: Unknown
+      epss:
+        score: 0.02836
+        percentile: 0.87443
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+    - cve_id: CVE-2026-145459
+      cvss:
+      - score: 7.0
+        version: '3.1'
+        source: CISA-ADP
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.22
+        date_added: '2026-12-22'
+        due: '2026-12-25'
+        ransomware: Unknown
+      epss:
+        score: 0.00574
+        percentile: 0.48994
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+  - short: MongoDB Ops Manager 9.8
+    keyword: MONGODB
+    date: 2026-12-23
+    figures:
+    - label: CVSS 3.1
+      value: '9.8'
+    - label: CVSS 4.0
+      value: '9.3'
+    - label: 需要登入
+      value: 不需要
+    cve_ids:
+    - CVE-2026-155101
+    cvss: []
+    exploited: none_seen
+    exploited_detail: 報導沒有提到實際攻擊；不在 CISA KEV。
+    patch: unknown
+    patch_detail: 報導沒有寫修正的版本號，MongoDB 的公告沒有查。
+    related: false
+    caveat: 只讀了 The Hacker News 的報導。
+    security:
+    - cve_id: CVE-2026-155101
+      cvss:
+      - score: 9.3
+        version: '4.0'
+        source: CNA（cna@mongodb.com）
+      - score: 9.8
+        version: '3.1'
+        source: CNA（cna@mongodb.com）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.22
+      epss:
+        score: 0.00496
+        percentile: 0.44138
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+  - short: Grafana SQL Expressions
+    keyword: GRAFANA
+    date: 2026-12-23
+    figures:
+    - label: CVSS 4.0
+      value: '9.2'
+    - label: 預設受影響的版本
+      value: 13.1.0
+    - label: 有修正的版本線
+      value: 六條
+    cve_ids:
+    - CVE-2026-142621
+    cvss: []
+    exploited: none_seen
+    exploited_detail: 報導沒有提到實際攻擊；不在 CISA KEV。
+    patch: released
+    patch_detail: 報導寫六條版本線都有修正版；版本號沒有逐一記下來。
+    related: false
+    caveat: 只讀了 The Hacker News 的報導。
+    security:
+    - cve_id: CVE-2026-142621
+      cvss:
+      - score: 9.2
+        version: '4.0'
+        source: CNA（security@grafana.com）
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.22
+      epss:
+        score: 0.0041
+        percentile: 0.37159
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+  - short: Tomcat 修補 17 個漏洞
+    keyword: TOMCAT
+    date: 2026-12-23
+    figures:
+    - label: 修補的漏洞
+      value: 17 個
+    - label: 報導寫的 CVSS
+      value: '9.1'
+    - label: Red Hat 評的 CVSS
+      value: '7.5'
+    cve_ids:
+    - CVE-2026-140028
+    cvss: []
+    exploited: none_seen
+    exploited_detail: 報導沒有提到實際攻擊；不在 CISA KEV。
+    patch: released
+    patch_detail: 11.0.30、10.1.63、9.0.125。
+    related: false
+    caveat: 只查證了 CVE-2026-140028 一個；報導與 Red Hat 的分數不一致。
+    security:
+    - cve_id: CVE-2026-140028
+      cvss:
+      - score: 7.5
+        version: '3.1'
+        source: Red Hat
+      - score: 9.1
+        version: '3.1'
+        source: CISA-ADP
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.22
+      epss:
+        score: 0.003
+        percentile: 0.24035
+        date: '2026-12-23'
+      checked_at: '2026-12-24T02:14:00+08:00'
+  taiwan:
+  - short: 保險業 InsurLLM 啟動
+    keyword: INSURLLM
+    kind: 政策
+    date: 2026-12-23
+    figures:
+    - label: 參與的保險業者
+      value: 30 多家
+    - label: 第一版交付
+      value: 2027 年第四季
+    - label: 專案階段
+      value: 四階段
+    caveat: 只讀了 iThome 的報導；技術架構報導沒有寫。
+  - short: AI 綠領職缺年增 71.2%
+    keyword: GREENJOB
+    kind: 其他
+    date: 2026-12-23
+    figures:
+    - label: 每月平均職缺
+      value: 4,450 個
+    - label: 年增
+      value: 71.2%
+    - label: 金融保險業綠領年增
+      value: 30.7%
+    caveat: 只讀了 iThome 的報導，統計的原始報告沒有打開。
+  ai:
+  - short: OpenRouter 驗證零留存
+    keyword: ZDR
+    date: 2026-12-23
+    figures:
+    - label: 檢測的端點
+      value: 1,436 個
+    - label: 供應商
+      value: 88 家
+    - label: 首日通過的模型
+      value: 127 款
+    caveat: 只讀了 iThome 的報導，OpenRouter 的公告沒有打開。
+  - short: ChatGPT 金融版更新
+    keyword: GPTFIN
+    date: 2026-12-22
+    figures:
+    - label: 底層模型
+      value: GPT-6.3 Astra
+    - label: 評測任務
+      value: 56 個
+    - label: 新資料來源
+      value: 2 個
+    caveat: 評測是 OpenAI 自己公布的；只讀了公告的前半。
+  ai_summary: OpenRouter 驗證零資料留存、ChatGPT 金融版換新模型
+product_watch:
+- name: WebSphere Application Server
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: WebSphere Liberty
+  status: 無更新
+  latest_version: 26.0.0.11
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: MQ
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-08'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: Instana
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: Turbonomic
+  status: 無更新
+  latest_version: 8.21.5
+  vendor_last_update: '2026-12-12'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: Black Duck SCA
+  status: 無更新
+  latest_version: 2026.11.0
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: Coverity
+  status: 有更新
+  latest_version: 2026.12.0
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: Seeker
+  status: 無更新
+  latest_version: 2026.5.1
+  vendor_last_update: '2026-07-07'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: Software Risk Manager (SRM)
+  status: 無法確認
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: NeuVector
+  status: 無更新
+  latest_version: 5.7.0
+  vendor_last_update: '2026-11-20'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: AppScan
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-24'
+- name: JBoss EAP
+  status: 無更新
+  latest_version: 8.1 Update 9.1
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: CI/CD
+  status: 有更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: Concert
+  status: 無更新
+  latest_version: 3.1.0.4
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: GCM
+  status: 無更新
+  latest_version: 2.0.0
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: QSE
+  status: 無更新
+  latest_version: 2.4.0.0
+  vendor_last_update: '2026-12-18'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: Vault
+  status: 無更新
+  latest_version: 2.2.3
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: Bob
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: 2026-12
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: OpenShift
+  status: 無更新
+  latest_version: 5.0.6
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: 3scale
+  status: 無更新
+  latest_version: 2.16.4
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-24'
+- name: JBCS httpd
+  status: 無更新
+  latest_version: 2.4.62 SP9
+  vendor_last_update: '2026-12-16'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: Rancher / RKE2
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: NKP
+  status: 有更新
+  latest_version: '2.19'
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: Confluent Platform
+  status: 無更新
+  latest_version: 8.4.1
+  vendor_last_update: '2026-11-19'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-24'
+- name: Palsys One
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-24'
+- name: CMC
+  status: 無公開來源
+  latest_version: —
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-24'
+coverage:
+  from: '2026-12-23T02:10:00+08:00'
+  to: '2026-12-24T02:10:00+08:00'
