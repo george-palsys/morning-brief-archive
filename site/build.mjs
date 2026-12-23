@@ -272,7 +272,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
   } else if (days.some(day => !day.legacy && !day.publishedRehearsal)) throw Error('有 v3 晨報但缺 products/');
   else if (v3) warn('歷史演練分檔未附 26 項產品來源快照，產品總表未建立；不能視為目前產品現況。');
   const newestDate = days.map(x => x.date).sort().at(-1);
-  for(const d of days.filter(x=>x.meta.spec_version===5)) { validateV5(d.meta,d.date===newestDate?rows:null,key=>read(`${d.base}/${key}.md`),target=>exists(target)&&fs.statSync(path.join(input,target)).isFile()); readDisplay(d.meta,read(`${d.base}/README.md`),key=>read(`${d.base}/${key}.md`),sections.slice(1,6)); }
+  for(const d of days.filter(x=>x.meta.spec_version===5)) { validateV5(d.meta,d.date===newestDate?rows:null,key=>read(`${d.base}/${key}.md`),target=>exists(target)&&fs.statSync(path.join(input,target)).isFile()); d.display = readDisplay(d.meta,read(`${d.base}/README.md`),key=>read(`${d.base}/${key}.md`),sections.slice(1,6)); }
   const pages = new Map();
   // A Pages 404 is served at the failed request URL, not necessarily /404.html.
   const sitePath = (from, to) => from === '404.html' ? `${basePath}${to}` : relative(from, to);
@@ -481,4 +481,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try { build({ input: value('--input'), output: value('--output'), basePath: value('--base-path') ?? process.env.SITE_BASE_PATH, visualPreview: args.includes('--visual-preview'), allowRehearsal: args.includes('--allow-rehearsal') }); } catch (error) { console.error(`BUILD FAILED: ${error.message}`); process.exitCode = 1; }
 }
 
-function v5Extras(day,file){if(day?.meta.spec_version!==5)return "";return `<section><h2>${esc(day.meta.attention?.title||"")}</h2><p><a href="${file==="index.html"?day.base+"/":""}deep-dive.html">深入主題</a></p></section>`;}
+function v5Extras(day,file){if(day?.meta.spec_version!==5)return "";return `<section class="mb-news-card"><p><a href="${file==="index.html"?day.base+"/":""}deep-dive.html">深入主題</a></p></section>`;}
