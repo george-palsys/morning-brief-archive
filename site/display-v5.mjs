@@ -31,6 +31,7 @@ export function validateV5(meta, rows, read, targetExists=()=>false) {
   for (const id of wanted) if (!entry.security?.some(s=>s.cve_id===id)) fail(`${section} 第${number}則 ${id} 缺對應 security`);
  }
  const records=entries.flatMap(x=>x?.security||[]);
+ for(const record of records) if(!Array.isArray(record.cvss)||record.cvss.some(s=>!s||!Number.isFinite(s.score)||s.score<0||s.score>10||!['3.0','3.1','4.0',null].includes(s.version)||typeof s.source!=='string'||!s.source.trim())) fail(record.cve_id+' security.cvss 無效');
  for(const record of records) if(!realTime(record.checked_at)) fail(record.cve_id+' security.checked_at 必須是真實 ISO 8601 +08:00 日期');
  for(const [index,id] of ids(meta.cve_ids).entries()) if(!records.some(x=>x.cve_id===id)) fail(`meta.cve_ids 第${index+1}則 ${id} 缺對應 security`);
  for(const part of ['products','cve','README']) {const source=read(part);for(const id of ids(source)) if(!records.some(x=>x.cve_id===id)) fail(`${part}.md 第${source.slice(0,source.indexOf(id)).split(String.fromCharCode(10)).length}行 ${id} 缺對應 security`);}

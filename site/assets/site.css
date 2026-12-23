@@ -710,3 +710,5 @@ code{font-family:var(--mono);font-size:.92em;background:var(--wash);padding:1px 
 }
 
 .kev-listed { color: var(--sev-critical); font-weight: 700; }
+
+.deep-dive-entry { padding: 1rem; border-left: 3px solid var(--mint); margin-block: 1rem; }

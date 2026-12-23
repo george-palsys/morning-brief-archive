@@ -481,4 +481,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try { build({ input: value('--input'), output: value('--output'), basePath: value('--base-path') ?? process.env.SITE_BASE_PATH, visualPreview: args.includes('--visual-preview'), allowRehearsal: args.includes('--allow-rehearsal') }); } catch (error) { console.error(`BUILD FAILED: ${error.message}`); process.exitCode = 1; }
 }
 
-function v5Extras(day,file){if(day?.meta.spec_version!==5)return "";return `<section class="mb-news-card"><p><a href="${file==="index.html"?day.base+"/":""}deep-dive.html">深入主題</a></p></section>`;}
+function v5Extras(day,file){if(day?.meta.spec_version!==5)return "";return `<section class="deep-dive-entry"><p><a href="${esc(file==="index.html"?day.base+"/":"")}deep-dive.html">深入主題</a></p></section>`;}
