@@ -1,6 +1,6 @@
 # 26 項產品現況
 
-最後更新：2026-12-23。每晚檢查後整張表重寫，點產品名稱看各來源的最新一筆與最近動態。
+最後更新：2026-12-24。每晚檢查後整張表重寫，點產品名稱看各來源的最新一筆與最近動態。
 
 「目前最新版本」是原廠頁面上讀到的最新版號；有多條版本線或無法用一個版號表示的寫「見產品頁」。
 
@@ -8,29 +8,29 @@
 
 | # | 產品 | 原廠 | 當天狀態 | 目前最新版本 | 原廠最近一次更新 | 最後檢查 |
 |---|---|---|---|---|---|---|
-| 1 | [WebSphere Application Server](websphere-application-server.md) | IBM | 無更新 | 見產品頁 | 2026-12-15（公告） | 2026-12-23 |
-| 2 | [WebSphere Liberty](websphere-liberty.md) | IBM | 無更新 | 26.0.0.11 | 2026-12-15（公告） | 2026-12-23 |
-| 3 | [MQ](mq.md) | IBM | 無更新 | 見產品頁 | 2026-12-08（公告） | 2026-12-23 |
-| 4 | [Instana](instana.md) | IBM | 無更新 | 見產品頁 | 2026-12-21（公告） | 2026-12-23 |
-| 5 | [Turbonomic](turbonomic.md) | IBM | 無更新 | 8.21.5 | 2026-12-12（公告） | 2026-12-23 |
-| 6 | [Black Duck SCA](black-duck-sca.md) | Black Duck | 無更新 | 2026.11.0 | 2026-12-15（版本） | 2026-12-23 |
-| 7 | [Coverity](coverity.md) | Black Duck | 無更新 | 2026.9.1 | 2026-11-24（版本） | 2026-12-23 |
-| 8 | [Seeker](seeker.md) | Black Duck | 無更新 | 2026.5.1 | 2026-07-07（版本） | 2026-12-23 |
-| 9 | [Software Risk Manager (SRM)](srm.md) | Black Duck | 無法確認 | 見產品頁 | 2026-12-22（版本） | 2026-12-23 |
-| 10 | [NeuVector](neuvector.md) | SUSE | 無更新 | 5.7.0 | 2026-11-20（公告） | 2026-12-23 |
-| 11 | [AppScan](appscan.md) | HCL | 無更新 | 見產品頁 | 未讀到 | 2026-12-23 |
-| 12 | [JBoss EAP](jboss-eap.md) | Red Hat | 無更新 | 8.1 Update 9.1 | 2026-12-21（公告） | 2026-12-23 |
-| 13 | [CI/CD](cicd.md) | 多家 | 有更新 | 見產品頁 | 2026-12-22（公告） | 2026-12-23 |
-| 14 | [Concert](concert.md) | IBM | 有更新 | 3.1.0.4 | 2026-12-21（公告） | 2026-12-23 |
-| 15 | [GCM](gcm.md) | IBM | 有更新 | 2.0.0 | 2026-12-21（公告） | 2026-12-23 |
-| 16 | [QSE](qse.md) | IBM | 無更新 | 2.4.0.0 | 2026-12-18（版本） | 2026-12-23 |
-| 17 | [Vault](vault.md) | HashiCorp (IBM) | 有更新 | 2.2.3 | 2026-12-21（版本） | 2026-12-23 |
-| 18 | [Bob](bob.md) | IBM | 有更新 | 見產品頁 | 2026-12（版本） | 2026-12-23 |
-| 19 | [OpenShift](openshift.md) | Red Hat | 有更新 | 5.0.6 | 2026-12-21（公告） | 2026-12-23 |
-| 20 | [3scale](3scale.md) | Red Hat | 無更新 | 2.16.4 | 未讀到 | 2026-12-23 |
-| 21 | [JBCS httpd](jbcs-httpd.md) | Red Hat | 無更新 | 2.4.62 SP9 | 2026-12-16（公告） | 2026-12-23 |
-| 22 | [Rancher / RKE2](rancher-rke2.md) | SUSE | 無更新 | 見產品頁 | 2026-12-17（版本） | 2026-12-23 |
-| 23 | [NKP](nkp.md) | Nutanix | 無更新 | 2.19 | 2026-12-18（公告） | 2026-12-23 |
-| 24 | [Confluent Platform](confluent-platform.md) | Confluent | 無更新 | 8.4.1 | 2026-11-19（公告） | 2026-12-23 |
-| 25 | [Palsys One](palsys-one.md) | Palsys（底層為 HCL AppScan 雲端掃描） | 無更新 | 見產品頁 | 2026-12-17（版本） | 2026-12-23 |
+| 1 | [WebSphere Application Server](websphere-application-server.md) | IBM | 無更新 | 見產品頁 | 2026-12-15（公告） | 2026-12-24 |
+| 2 | [WebSphere Liberty](websphere-liberty.md) | IBM | 無更新 | 26.0.0.11 | 2026-12-15（公告） | 2026-12-24 |
+| 3 | [MQ](mq.md) | IBM | 無更新 | 見產品頁 | 2026-12-08（公告） | 2026-12-24 |
+| 4 | [Instana](instana.md) | IBM | 無更新 | 見產品頁 | 2026-12-21（公告） | 2026-12-24 |
+| 5 | [Turbonomic](turbonomic.md) | IBM | 無更新 | 8.21.5 | 2026-12-12（公告） | 2026-12-24 |
+| 6 | [Black Duck SCA](black-duck-sca.md) | Black Duck | 無更新 | 2026.11.0 | 2026-12-15（版本） | 2026-12-24 |
+| 7 | [Coverity](coverity.md) | Black Duck | 有更新 | 2026.12.0 | 2026-12-22（版本） | 2026-12-24 |
+| 8 | [Seeker](seeker.md) | Black Duck | 無更新 | 2026.5.1 | 2026-07-07（版本） | 2026-12-24 |
+| 9 | [Software Risk Manager (SRM)](srm.md) | Black Duck | 無法確認 | 見產品頁 | 2026-12-22（版本） | 2026-12-24 |
+| 10 | [NeuVector](neuvector.md) | SUSE | 無更新 | 5.7.0 | 2026-11-20（公告） | 2026-12-24 |
+| 11 | [AppScan](appscan.md) | HCL | 無更新 | 見產品頁 | 未讀到 | 2026-12-24 |
+| 12 | [JBoss EAP](jboss-eap.md) | Red Hat | 無更新 | 8.1 Update 9.1 | 2026-12-21（公告） | 2026-12-24 |
+| 13 | [CI/CD](cicd.md) | 多家 | 有更新 | 見產品頁 | 2026-12-22（公告） | 2026-12-24 |
+| 14 | [Concert](concert.md) | IBM | 無更新 | 3.1.0.4 | 2026-12-21（公告） | 2026-12-24 |
+| 15 | [GCM](gcm.md) | IBM | 無更新 | 2.0.0 | 2026-12-21（公告） | 2026-12-24 |
+| 16 | [QSE](qse.md) | IBM | 無更新 | 2.4.0.0 | 2026-12-18（版本） | 2026-12-24 |
+| 17 | [Vault](vault.md) | HashiCorp (IBM) | 無更新 | 2.2.3 | 2026-12-21（版本） | 2026-12-24 |
+| 18 | [Bob](bob.md) | IBM | 無更新 | 見產品頁 | 2026-12（版本） | 2026-12-24 |
+| 19 | [OpenShift](openshift.md) | Red Hat | 無更新 | 5.0.6 | 2026-12-21（公告） | 2026-12-24 |
+| 20 | [3scale](3scale.md) | Red Hat | 無更新 | 2.16.4 | 未讀到 | 2026-12-24 |
+| 21 | [JBCS httpd](jbcs-httpd.md) | Red Hat | 無更新 | 2.4.62 SP9 | 2026-12-16（公告） | 2026-12-24 |
+| 22 | [Rancher / RKE2](rancher-rke2.md) | SUSE | 無更新 | 見產品頁 | 2026-12-17（版本） | 2026-12-24 |
+| 23 | [NKP](nkp.md) | Nutanix | 有更新 | 2.19 | 2026-12-22（公告） | 2026-12-24 |
+| 24 | [Confluent Platform](confluent-platform.md) | Confluent | 無更新 | 8.4.1 | 2026-11-19（公告） | 2026-12-24 |
+| 25 | [Palsys One](palsys-one.md) | Palsys（底層為 HCL AppScan 雲端掃描） | 無更新 | 見產品頁 | 2026-12-17（版本） | 2026-12-24 |
 | 26 | [CMC](cmc.md) | IBM Expert Labs | 無公開來源 | — | 無公開來源 | — |
