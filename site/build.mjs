@@ -272,7 +272,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
   } else if (days.some(day => !day.legacy && !day.publishedRehearsal)) throw Error('有 v3 晨報但缺 products/');
   else if (v3) warn('歷史演練分檔未附 26 項產品來源快照，產品總表未建立；不能視為目前產品現況。');
   const newestDate = days.map(x => x.date).sort().at(-1);
-  for(const d of days.filter(x=>x.meta.spec_version===5)) { validateV5(d.meta,d.date===newestDate?rows:null,key=>read(`${d.base}/${key}.md`),target=>exists(target)&&fs.statSync(path.join(input,target)).isFile()); readDisplay(d.meta,read(`${d.base}/README.md`),key=>read(`${d.base}/${key}.md`),sections.slice(1,6)); }
+  for(const d of days.filter(x=>x.meta.spec_version===5)) { validateV5(d.meta,d.date===newestDate?rows:null,key=>read(`${d.base}/${key}.md`),target=>exists(target)&&fs.statSync(path.join(input,target)).isFile()); d.display = readDisplay(d.meta,read(`${d.base}/README.md`),key=>read(`${d.base}/${key}.md`),sections.slice(1,6)); }
   const pages = new Map();
   // A Pages 404 is served at the failed request URL, not necessarily /404.html.
   const sitePath = (from, to) => from === '404.html' ? `${basePath}${to}` : relative(from, to);
@@ -335,16 +335,12 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
       const file = d.legacy ? d.href : `${d.base}/${part}.html`;
       const title = `${d.date} ${label}`;
       const tabs = d.legacy ? '<p role="note" class="notice">這一天是舊版單檔格式：只有 CVE、台灣 IT、AI 三段，沒有產品動態與新知識。</p>' : `<div class="tabs-scroll" role="region" aria-label="段落導覽" tabindex="-1"><nav class="section-tabs" aria-label="本日段落">${parts.map(([key, name]) => link(file, `${d.base}/${key}.html`, name, part === key)).join('')}${link(file, 'products/index.html', '26 項產品現況')}</nav></div>`;
-      if(d.meta.spec_version===5 && part==='index') {
-        const body=renderV5Overview(d,file,link,{url})+markdown(read(source),{summary:true}).html;
-        page(file,title,body+tabs,'daily',source);continue;
-      }
       const rendered = markdown(read(source), { section: !d.legacy && part !== 'index' ? part : '',
         summary: !d.legacy && part === 'index', visualStatus: visualCve(file), display: d.display?.groups[part]?.entries,
         cards: d.legacy || (!d.display && part === 'index') });
       if(d.meta.spec_version===5) rendered.html = (part==='cve'?renderSecurity(securityRecords(d.meta)):part==='products'?renderV5Overview({ ...d, meta:{product_watch:d.meta.product_watch}},file,link,{url}):'') + rendered.html;
       if (d.display && part === 'index') {
-        page(file, `${d.meta.date} 摘要`, renderOverview(d, rows, file, link, collectionTime(d), days.find(day => !day.legacy && Date.parse(d.date) - Date.parse(day.date) === 86400000), days.find(day => !day.legacy && Date.parse(day.date) - Date.parse(d.date) === 86400000)), 'daily', source);
+        page(file, `${d.meta.date} 摘要`, v5Extras(d,file) + renderOverview(d, rows, file, link, collectionTime(d), days.find(day => !day.legacy && Date.parse(d.date) - Date.parse(day.date) === 86400000), days.find(day => !day.legacy && Date.parse(day.date) - Date.parse(d.date) === 86400000)), 'daily', source);
         continue;
       }
       if (d.display?.groups[part]) {
@@ -443,8 +439,7 @@ export function build({ input = '.', output = '_site', allowRehearsal = false, b
     return '';
   };
   page(homeFile, '今日晨報', archiveNotice(latest, homeFile, mergedSnapshotNotice ? `<p>${missingSnapshot}</p>` : '') + warningHtml() +
-    homepage({day:latest, time:latest ? collectionTime(latest) : '', rows, catalog, stories:linkedStories, link:boundLink(homeFile), badge, fallback, visuals:visualPreview || !!latest?.display, storyTarget}));
-  if(latest?.meta.spec_version===5) page(homeFile,latest.meta.title,renderV5Overview(latest,homeFile,link,{url})+link(homeFile,latest.href,'閱讀完整摘要'), 'daily');
+    v5Extras(latest,homeFile) + homepage({day:latest, time:latest ? collectionTime(latest) : '', rows, catalog, stories:linkedStories, link:boundLink(homeFile), badge, fallback, visuals:visualPreview || !!latest?.display, storyTarget}));
   page('about.html', '關於與產生規則', `<h1>關於晨報歸檔</h1><p>內容為彙整，以原廠頁面為準。</p><p><a href="https://github.com/george-palsys/morning-brief-archive/blob/main/SPEC.md" rel="noopener noreferrer">晨報產生規則 SPEC.md</a></p><div class="prose">${markdown(read('README.md')).html.replace(/href="(SPEC|products)\.html"/g, (_, name) => name === 'SPEC' ? 'href="https://github.com/george-palsys/morning-brief-archive/blob/main/SPEC.md" rel="noopener noreferrer"' : 'href="products/index.html"')}</div>`, 'about', 'README.md');
   page('404.html', '找不到頁面', `<h1>找不到頁面</h1><p>這個網址可能已變更，或這一天還沒有晨報。可以從下面三個入口繼續。</p><p class="actions"><a class="btn btn--primary" href="${esc(sitePath('404.html', 'index.html'))}">回到首頁</a><a class="btn" href="${esc(sitePath('404.html', 'daily/index.html'))}">每日清單</a><a class="btn" href="${esc(sitePath('404.html', 'search/index.html'))}">搜尋晨報</a></p>`);
   page('search/index.html', '搜尋晨報', `<h1>搜尋晨報</h1><noscript><p class="notice">搜尋需要 JavaScript，你也可以直接用瀏覽器的頁內搜尋或 <a href="https://github.com/george-palsys/morning-brief-archive/search" rel="noopener noreferrer">GitHub 倉庫搜尋</a>。</p></noscript><div id="search-ui" hidden><div class="search-filterbar filterbar card"><div class="search-query"><label for="query">搜尋晨報</label><input id="query" type="search" autofocus autocomplete="off" enterkeyhint="search" class="field"></div><fieldset><legend>類別</legend>${[['cve', 'CVE'], ['taiwan-it', '台灣 IT'], ['ai', 'AI'], ['product', '產品'], ['knowledge', '新知識'], ...(latest?.meta.spec_version===5 ? [['deep_dive','深入主題']] : [])].map(([k, v]) => `<label class="chip"><input type="checkbox" name="category" value="${k}" checked>${v}</label>`).join('')}</fieldset><div class="search-range"><label for="range">時間範圍</label><select id="range" class="field"><option value="all">全部</option><option value="30">近 30 天</option></select></div><button id="all" class="btn" type="button">搜尋全部（較慢）</button></div><p id="search-empty" class="empty-state" hidden>找不到符合的內容</p><p id="search-status" aria-live="polite">輸入關鍵字搜尋，預設載入最近 3 個月。</p><ol id="results" hidden></ol></div>`, 'search');
@@ -485,3 +480,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2); const value = key => args.includes(key) ? args[args.indexOf(key) + 1] : undefined;
   try { build({ input: value('--input'), output: value('--output'), basePath: value('--base-path') ?? process.env.SITE_BASE_PATH, visualPreview: args.includes('--visual-preview'), allowRehearsal: args.includes('--allow-rehearsal') }); } catch (error) { console.error(`BUILD FAILED: ${error.message}`); process.exitCode = 1; }
 }
+
+function v5Extras(day,file){if(day?.meta.spec_version!==5)return "";return `<section class="deep-dive-entry"><p><a href="${esc(file==="index.html"?day.base+"/":"")}deep-dive.html">深入主題</a></p></section>`;}

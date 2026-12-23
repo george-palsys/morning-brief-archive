@@ -83,7 +83,7 @@ export function readDisplay(meta, overview, read, sections) {
       name: inlineText(summary[headingIndex + 1]), heading, countText: count?.[0] ?? copy.entryCount(declaredCount),
       more: inlineText({ children: declaration.children.slice(more + 1,
         declaration.children.findIndex((token, i) => i > more && token.type === 'link_close')) }),
-      entries, titles: titles.map(title => title.replace(relatedLabel, '').trim())
+      entries: meta.spec_version===5 && key==='cve' ? entries.map(entry=>({...entry,cvss:entry.cvss?.length ? entry.cvss : (entry.security||[]).concat(meta.attention.security||[]).filter(record=>entry.cve_ids.includes(record.cve_id)).flatMap(record=>record.cvss||[]).filter((score,i,all)=>all.findIndex(x=>JSON.stringify(x)===JSON.stringify(score))===i)})) : entries, titles: titles.map(title => title.replace(relatedLabel, '').trim())
     };
   }
   return { groups, attention, aiSummary: meta.display.ai_summary };

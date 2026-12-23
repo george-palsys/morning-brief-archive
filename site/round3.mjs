@@ -96,7 +96,8 @@ export function homepage({day, time, rows, catalog, stories, link, badge, fallba
   const cveFile = day && !day.legacy ? `${day.base}/cve.html` : day?.href || 'daily/index.html';
   const target = cvIndex >= 0 ? `${cveFile}#item-${cvIndex+1}` : cveFile;
   const details = a?.facts || [];
-  const score = details.find(item=>item.label.startsWith('CVSS'));
+  const securityScore = a?.security?.flatMap(record=>record.cvss||[])[0];
+  const score = securityScore ? {label:'CVSS '+securityScore.version,value:String(securityScore.score),source:securityScore.source} : details.find(item=>item.label.includes('CVSS'));
   const poc = visuals && focused && focused.exploited !== 'unknown' ? {value:copy.exploited[focused.exploited]} : details.find(item=>item.label==='PoC');
   const patch = visuals && focused && focused.patch !== 'unknown' ? {value:copy.patch[focused.patch]} : details.find(item=>item.label==='修補');
   const severity = a?.title.match(/\b(?:Critical|High|Medium|Low|Important)\b/iu)?.[0];
