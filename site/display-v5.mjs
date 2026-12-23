@@ -14,7 +14,8 @@ export function validateV5(meta, rows, read, targetExists=()=>false) {
  const fail = reason => {throw Error(`${meta.date} v5：${reason}`);};
  const watch = meta.product_watch;
  if (!Array.isArray(watch) || watch.length !== 26 || new Set(watch.map(x=>x.name)).size !== 26 || watch.some(x=>!states.includes(x.status))) fail(`products/product_watch 第${Array.isArray(watch)?Math.min(watch.length,26)+1:1}則：必須為26筆不同產品與有效狀態`);
- for (const state of states) if (watch.filter(x=>x.status===state).length !== rows.filter(x=>x.state===state).length) fail('products/product_watch 第1–26則：狀態與產品總表不一致');
+ // products/README.md is a snapshot of the newest edition only; older v5 days pass rows=null.
+ if (rows) for (const state of states) if (watch.filter(x=>x.status===state).length !== rows.filter(x=>x.state===state).length) fail('products/product_watch 第1–26則：狀態與產品總表不一致');
  for(const [section,count] of [['knowledge',3],['deep_dive',1]]) if(meta.display?.[section]?.length!==count) fail(`display.${section} 第${Math.min(meta.display?.[section]?.length??0,count)+1}則：必須${count}筆`);
  const dd=meta.display.deep_dive[0];
  if (!Number.isInteger(dd.track)||dd.track<1||dd.track>9||!dd.track_name) fail('deep_dive 主題線無效');
