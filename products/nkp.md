@@ -4,19 +4,24 @@
 
 - 全名：Nutanix Kubernetes Platform
 - 原廠：Nutanix
-- 最後檢查：2026-12-23
-- 當天狀態：無更新
+- 最後檢查：2026-12-24
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
 | [Nutanix Community Product Updates（NKP 各版公告）](https://next.nutanix.com/product-updates) | 新版本 | — | Nutanix Kubernetes Platform (NKP) 2.19 | 2026-10-20 | 讀得到 |
-| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | 清單最上面五份的日期都是 Dec 18, 2026：#0064（High，Version 1.5，NKP 不受影響）、#0061（Critical，Version 1.6）、#0065（High，沒有讀）、#0066（Critical，Version 1.2，CVE-2026-123007、CVE-2026-123633）、#0069（Critical，Version 1.2，CVE-2026-139281） | 2026-12-18 | 讀得到 |
+| [Nutanix Security Advisories](https://portal.nutanix.com/page/security/security-advisories/list) | 安全公告 | — | #0070（High，Version 1.0，2026-12-22，CVE-2026-145930，NKP 列為 Impacted）；#0061 改為 Version 1.7（2026-12-22） | 2026-12-22 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-24
+
+- 安全公告：Nutanix Security Advisory #0070（2026-12-22，High，CVSS 3.1 7.8，Version 1.0）。Linux 核心的 CVE-2026-145930（Dirty Wrap）：kTLS 的缺陷可讓本機低權限使用者改到唯讀檔案的快取並提權。NKP 列為 Impacted，受影響版本調查中；暫時措施 Under Investigation；修正版 Pending；公告下一次更新 2027-01-08。 → [當天產品動態](../daily/2026-12-24/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：NKP 受影響的版本、修正版與暫時措施公告都還沒有寫；產品表是從 PDF 轉出的文字讀的，以 PDF 原件為準。
 
 ### 2026-12-19
 
