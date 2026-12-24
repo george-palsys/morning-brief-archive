@@ -3,19 +3,24 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Palsys（底層為 HCL AppScan 雲端掃描）
-- 最後檢查：2026-12-24
-- 當天狀態：無更新
+- 最後檢查：2026-12-25
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 17, 2026 | 2026-12-17 | 讀得到 |
+| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 24, 2026 | 2026-12-24 | 讀得到 |
 | [What's new in HCL AppScan 360°（頁面會提到 AppScan on Cloud 的整合更新）](https://help.hcl-software.com/appscan/360/2.2.0/360_whats_new.html) | 新版本 | — | 2.2.0 | 頁面沒有日期 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-25
+
+- 新版本：HCL AppScan on Cloud「New on December 24, 2026」。DAST 引擎更新到 10.13.1，包含修正 DAST 使用的 Node.js 套件的重大漏洞 CVE-2026-143945（V8 的 JSON 解析器 use-after-free；Red Hat 評 Important，CVSS 3.1 8.1）。雲端服務由 HCL 更新。 → [當天產品動態](../daily/2026-12-25/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：AppScan Presence 要不要跟著更新，What's new 沒有寫；Node.js 官方的公告沒有打開。
 
 ### 2026-12-18
 
