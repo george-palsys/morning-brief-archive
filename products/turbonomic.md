@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-24
-- 當天狀態：無更新
+- 最後檢查：2026-12-25
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -12,11 +12,16 @@
 |---|---|---|---|---|---|
 | [Turbonomic Latest Releases（IBM Community，含 Release Notes 連結）](https://community.ibm.com/community/user/viewdocument/turbonomic-latest-releases-downlo) | 新版本 | — | 8.21.5 | 2026-11-12 | 讀得到 |
 | [Turbonomic What's new(IBM Docs)](https://www.ibm.com/docs/en/tarm/8.16.x?topic=notes-whats-new) | 新版本 | — | 8.21.5 | 2026-11-11 | 已轉址 |
-| [IBM Security Bulletins 入口，以產品名 Turbonomic 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7300048 | 2026-12-12 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 Turbonomic 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7302398 | 2026-12-23 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-25
+
+- 安全公告：IBM node/7302398（2026-12-23）。CVE-2026-158198（CWE-287，IBM 給 CVSS 9.8）：繞過身分驗證，和遠端探針的網路流量有關。On-Prem 8.0.0 到 8.22.0 受影響；修正是升級到 8.22.0 再套修補 8.22.0.1；用本機帳號密碼的 kubeturbo、prometurbo 探針要改成 OAuth 2.0 client credentials；暫時措施是 `spec.global.blockRemoteProbes: true`。 → [當天產品動態](../daily/2026-12-25/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：文件站最新仍是 8.21.5，8.22.0 與 8.22.0.1 只在公告裡讀到；NVD 與 EPSS 還查不到這個 CVE；沒有實際升級過。
 
 ### 2026-12-13
 
