@@ -3,19 +3,24 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：Palsys（底層為 HCL AppScan 雲端掃描）
-- 最後檢查：2026-12-25
+- 最後檢查：2026-12-26
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
 | 來源 | 類別 | 工具 | 最新一筆 | 日期 | 檢查結果 |
 |---|---|---|---|---|---|
-| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 24, 2026 | 2026-12-24 | 讀得到 |
+| [HCL AppScan on Cloud What's new](https://help.hcl-software.com/appscan/ASoC/appseccloud_whats_new_cm.html) | 新版本 | — | New on December 27, 2026 | 2026-12-27 | 讀得到 |
 | [What's new in HCL AppScan 360°（頁面會提到 AppScan on Cloud 的整合更新）](https://help.hcl-software.com/appscan/360/2.2.0/360_whats_new.html) | 新版本 | — | 2.2.0 | 頁面沒有日期 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-26
+
+- 新功能：HCL AppScan on Cloud「New on December 27, 2026」（2026-12-26 讀到，日期照來源頁）。AI 弱點關聯把 DAST 與 SAST 的問題互相對應，不再依賴 IAST，條件是兩種掃描都啟用 RapidFix；新增 AI 資產檢視（AI 代理、模型、MCP 伺服器、skills、AI 框架）；新增 NIST AI RMF 1.0 與 EU AI Act 的合規報告與政策；功能性使用者可在介面建立；Subscriptions 頁面顯示額度與用量。 → [當天產品動態](../daily/2026-12-26/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：來源頁的日期比讀到的日期晚一天，功能是不是已經上線無法從頁面確認；各功能的說明文件沒有打開。
 
 ### 2026-12-25
 
