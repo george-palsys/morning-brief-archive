@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-25
-- 當天狀態：無更新
+- 最後檢查：2026-12-26
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -16,7 +16,7 @@
 | [GitHub Changelog](https://github.blog/changelog/) | 新版本 | GitHub Actions | Actions 相關最新 2026-12-02（pull_request_target enforcement begins December 2） | 2026-12-02 | 讀得到 |
 | [actions/runner Releases（自架 runner）](https://github.com/actions/runner/releases) | 新版本 | GitHub Actions | v2.339.1 | 2026-12-16 | 讀得到 |
 | [Azure DevOps Server Release Notes](https://learn.microsoft.com/en-us/azure/devops/server/release-notes/azuredevopsserver?view=azure-devops) | 新版本 | Azure DevOps | Azure DevOps Server Patch 10 | 2026-12-08 | 讀得到 |
-| [tektoncd/pipeline Releases](https://github.com/tektoncd/pipeline/releases) | 新版本 | Tekton | v1.19.0（2026-11-30）；2026-12-14 發布 LTS 修補版 v1.18.1、v1.15.7、v1.12.5、v1.9.11、v1.6.10 | 2026-12-14 | 讀得到 |
+| [tektoncd/pipeline Releases](https://github.com/tektoncd/pipeline/releases) | 新版本 | Tekton | v1.20.0（2026-12-24）；同一天發布修補版 v1.18.2、v1.15.8、v1.12.6、v1.9.12、v1.6.11 | 2026-12-24 | 讀得到 |
 | [tektoncd/pipeline Security Advisories](https://github.com/tektoncd/pipeline/security/advisories) | 安全公告 | Tekton | GHSA-wjxp-xrpv-xpff（最新一筆 2026-04-21） | 2026-04-21 | 讀得到 |
 | [Red Hat OpenShift Pipelines 文件（各版 Release notes）](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/) | 新版本 | OpenShift Pipelines | 1.25（errata 已發 1.25.0，RHEA-2026:117101）；1.24 線 errata 已發 1.24.5（RHSA-2026:117886）；1.23 線 errata 已發 1.23.6（RHSA-2026:121455、RHSA-2026:121458、RHSA-2026:121952） | 2026-12-22 | 已轉址 |
 | [argoproj/argo-cd Releases](https://github.com/argoproj/argo-cd/releases) | 新版本 | Argo CD | v3.6.7 / v3.5.13 / v3.4.19 | 2026-12-15 | 讀得到 |
@@ -36,7 +36,7 @@
 - GitLab：無更新
 - GitHub Actions：無更新
 - Azure DevOps：無更新
-- Tekton：無更新
+- Tekton：有更新
 - OpenShift Pipelines：無更新
 - Argo CD：無更新
 - OpenShift GitOps：無更新
@@ -48,6 +48,11 @@
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-26
+
+- 新版本（Tekton）：tektoncd/pipeline 在 2026-12-24 發布 v1.20.0（StepAction 升到 `tekton.dev/v1`，v1beta1 照樣可用；TEP-0085 每個命名空間各自的控制器設定；alpha 的 Artifacts API，這一版還沒有執行期行為）。同一天發布 v1.18.2、v1.15.8、v1.12.6（LTS）與 v1.9.12、v1.6.11，以相依套件與映像的修正為主。其餘 11 個工具今天沒有更新。來源：https://github.com/tektoncd/pipeline/releases/tag/v1.20.0 → [當天產品動態](../daily/2026-12-26/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：JFrog Artifactory 的 Self-Managed 版號讀不到（要登入，沒有嘗試登入）；Tekton 舊線修補版修的 CVE，release notes 標題沒有列編號，沒有逐一查。
 
 ### 2026-12-24
 
