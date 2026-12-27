@@ -1,0 +1,739 @@
+title: 晨報 2026-12-28
+date: '2026-12-28'
+weekday: 星期一
+type: morning-brief
+collected_at: '2026-12-28T02:10:00+08:00'
+cve_ids:
+- CVE-2024-3157
+- CVE-2025-54249
+- CVE-2025-4123
+- CVE-2024-25608
+- CVE-2026-152070
+- CVE-2026-152079
+- CVE-2026-159651
+- CVE-2026-114015
+products: []
+tags:
+- CISA KEV
+- CVE-2024-3157
+- CVE-2025-54249
+- CVE-2025-4123
+- CVE-2024-25608
+- CVE-2026-152070
+- CVE-2026-152079
+- CVE-2026-159651
+- CVE-2026-114015
+- anacron
+- Chromium
+- Adobe Experience Manager
+- Grafana
+- Liferay
+- Acronis Backup
+- WebRTC
+- skimmer
+- 第三方指令稿
+- RSA-2048
+- 量子運算
+- PQC
+- coreboot
+- AMD EPYC
+- Ampere Altra
+- CodeQL
+- GitHub Actions
+- 靜態掃描
+- SARIF
+- ERP
+- AI 輔助攻擊
+- AI 醫療建議
+- 週末補看
+- JFrog Artifactory
+spec_version: 5
+products_checked: 26
+products_updated: []
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: cve
+  title: 本週 CISA KEV 有六筆到期
+  summary: 今天 26 項產品都沒有更新，CISA KEV 沒有新增。本週到期六筆：2026-12-30 四筆（Chromium、Adobe Experience Manager、Grafana、Liferay），2027-01-01 兩筆（Acronis Backup）。客戶自己裝的 Grafana 要對版本。
+  facts:
+  - label: 2026-12-30 到期
+    value: 4 筆
+    source: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  - label: 2027-01-01 到期
+    value: 2 筆
+    source: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  - label: KEV catalogVersion
+    value: 2026.12.23（1867 筆）
+    source: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  security:
+  - cve_id: CVE-2024-3157
+    cvss:
+    - score: 9.6
+      version: '3.1'
+      source: NVD
+    - score: 8.3
+      version: '3.1'
+      source: CISA-ADP
+    redhat: null
+    nvd_status: Analyzed
+    kev:
+      listed: true
+      catalog_version: 2026.12.23
+      date_added: '2026-12-16'
+      due: '2026-12-30'
+      ransomware: Unknown
+    epss:
+      score: 0.01891
+      percentile: 0.8082
+      date: '2026-12-27'
+    checked_at: '2026-12-28T02:11:00+08:00'
+  - cve_id: CVE-2025-54249
+    cvss:
+    - score: 6.5
+      version: '3.1'
+      source: CNA（psirt@adobe.com）
+    redhat: null
+    nvd_status: Analyzed
+    kev:
+      listed: true
+      catalog_version: 2026.12.23
+      date_added: '2026-12-16'
+      due: '2026-12-30'
+      ransomware: Unknown
+    epss:
+      score: 0.28867
+      percentile: 0.98249
+      date: '2026-12-27'
+    checked_at: '2026-12-28T02:11:00+08:00'
+  - cve_id: CVE-2025-4123
+    cvss:
+    - score: 7.6
+      version: '3.1'
+      source: Red Hat
+    - score: 7.6
+      version: '3.1'
+      source: CNA（security@grafana.com）
+    - score: 6.1
+      version: '3.1'
+      source: NVD
+    redhat:
+      severity: Important
+      draft: false
+    nvd_status: Analyzed
+    kev:
+      listed: true
+      catalog_version: 2026.12.23
+      date_added: '2026-12-16'
+      due: '2026-12-30'
+      ransomware: Unknown
+    epss:
+      score: 0.9881
+      percentile: 0.99928
+      date: '2026-12-27'
+    checked_at: '2026-12-28T02:11:00+08:00'
+  - cve_id: CVE-2024-25608
+    cvss:
+    - score: 6.1
+      version: '3.1'
+      source: CNA（security@liferay.com）
+    - score: 6.1
+      version: '3.1'
+      source: NVD
+    redhat: null
+    nvd_status: Analyzed
+    kev:
+      listed: true
+      catalog_version: 2026.12.23
+      date_added: '2026-12-16'
+      due: '2026-12-30'
+      ransomware: Unknown
+    epss:
+      score: 0.02058
+      percentile: 0.82432
+      date: '2026-12-27'
+    checked_at: '2026-12-28T02:11:00+08:00'
+  - cve_id: CVE-2026-152070
+    cvss:
+    - score: 8.8
+      version: '3.0'
+      source: CNA（security@acronis.com）
+    redhat: null
+    nvd_status: Analyzed
+    kev:
+      listed: true
+      catalog_version: 2026.12.23
+      date_added: '2026-12-18'
+      due: '2027-01-01'
+      ransomware: Unknown
+    epss:
+      score: 0.00916
+      percentile: 0.62037
+      date: '2026-12-27'
+    checked_at: '2026-12-28T02:11:00+08:00'
+  - cve_id: CVE-2026-152079
+    cvss:
+    - score: 8.8
+      version: '3.0'
+      source: CNA（security@acronis.com）
+    redhat: null
+    nvd_status: Analyzed
+    kev:
+      listed: true
+      catalog_version: 2026.12.23
+      date_added: '2026-12-18'
+      due: '2027-01-01'
+      ransomware: Unknown
+    epss:
+      score: 0.03171
+      percentile: 0.88771
+      date: '2026-12-27'
+    checked_at: '2026-12-28T02:11:00+08:00'
+display:
+  products: []
+  knowledge:
+  - short: WebRTC 信用卡側錄
+    keyword: SKIMMER
+    date: 2026-12-26
+    figures:
+    - label: 可能受影響的顧客
+      value: 超過 32,000 名
+    - label: 存在期間
+      value: 11月10日到 12月24日
+    - label: 被下手的地方
+      value: 6 類
+    caveat: 只讀了 The Hacker News 的報導；研究原文沒有打開。
+  - short: 破解 RSA-2048 量子資源
+    keyword: RSA2048
+    date: 2026-12-25
+    figures:
+    - label: 邏輯量子位元
+      value: 1,388 個
+    - label: 2025 年的設計
+      value: 1,432 個
+    - label: 關鍵量子運算
+      value: 約少 16%
+    caveat: 只讀了 SecurityWeek 彙整裡的一段，論文沒有打開。
+  - short: coreboot 26.12 伺服器
+    keyword: COREBOOT
+    date: 2026-12-26
+    figures:
+    - label: 測試機邏輯處理器
+      value: 96 個
+    - label: 測試機記憶體
+      value: 1.5 TiB
+    - label: 新增 Turin 主機板
+      value: 3 塊
+    caveat: 只讀了 iThome 的報導；發行說明沒有打開。
+  deep_dive:
+  - short: CI 靜態掃描怎麼調
+    keyword: CODEQL
+    date: 2026-12-28
+    figures:
+    - label: 設定方式
+      value: 3 種
+    - label: 內建查詢組合
+      value: 3 組
+    - label: 建置模式
+      value: none、autobuild、manual
+    track: 8
+    track_name: DevSecOps 與掃描（AppScan、Palsys One、CI/CD）
+    caveat: 讀的是 GitHub 部落格的文章；沒有實際執行，AppScan 與 Coverity 的對應設定沒有查。
+  cve:
+  - short: KEV 本週到期六筆
+    keyword: KEVDUE
+    date: 2026-12-18
+    figures:
+    - label: 2026-12-30 到期
+      value: 4 筆
+    - label: 2027-01-01 到期
+      value: 2 筆
+    - label: Grafana 的 EPSS
+      value: '0.98810'
+    cve_ids:
+    - CVE-2024-3157
+    - CVE-2025-54249
+    - CVE-2025-4123
+    - CVE-2024-25608
+    - CVE-2026-152070
+    - CVE-2026-152079
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 六筆都在 CISA KEV 上（2026-12-16 與 2026-12-18 加入）；勒索軟體用途欄位都是 Unknown。
+    patch: unknown
+    patch_detail: KEV 要求依原廠指示處理；各原廠的修補版本今天沒有打開確認。
+    related: false
+    kev:
+    - cve_id: CVE-2024-3157
+      product: Google Chromium
+      due: 2026-12-30
+    - cve_id: CVE-2025-54249
+      product: Adobe Experience Manager
+      due: 2026-12-30
+    - cve_id: CVE-2025-4123
+      product: Grafana
+      due: 2026-12-30
+    - cve_id: CVE-2024-25608
+      product: Liferay Portal and DXP
+      due: 2026-12-30
+    - cve_id: CVE-2026-152070
+      product: Acronis Backup
+      due: 2027-01-01
+    - cve_id: CVE-2026-152079
+      product: Acronis Backup
+      due: 2027-01-01
+    caveat: 讀的是 KEV 清單的說明；各原廠公告與受影響版本沒有打開確認。
+    security:
+    - cve_id: CVE-2024-3157
+      cvss:
+      - score: 9.6
+        version: '3.1'
+        source: NVD
+      - score: 8.3
+        version: '3.1'
+        source: CISA-ADP
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.23
+        date_added: '2026-12-16'
+        due: '2026-12-30'
+        ransomware: Unknown
+      epss:
+        score: 0.01891
+        percentile: 0.8082
+        date: '2026-12-27'
+      checked_at: '2026-12-28T02:11:00+08:00'
+    - cve_id: CVE-2025-54249
+      cvss:
+      - score: 6.5
+        version: '3.1'
+        source: CNA（psirt@adobe.com）
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.23
+        date_added: '2026-12-16'
+        due: '2026-12-30'
+        ransomware: Unknown
+      epss:
+        score: 0.28867
+        percentile: 0.98249
+        date: '2026-12-27'
+      checked_at: '2026-12-28T02:11:00+08:00'
+    - cve_id: CVE-2025-4123
+      cvss:
+      - score: 7.6
+        version: '3.1'
+        source: Red Hat
+      - score: 7.6
+        version: '3.1'
+        source: CNA（security@grafana.com）
+      - score: 6.1
+        version: '3.1'
+        source: NVD
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.23
+        date_added: '2026-12-16'
+        due: '2026-12-30'
+        ransomware: Unknown
+      epss:
+        score: 0.9881
+        percentile: 0.99928
+        date: '2026-12-27'
+      checked_at: '2026-12-28T02:11:00+08:00'
+    - cve_id: CVE-2024-25608
+      cvss:
+      - score: 6.1
+        version: '3.1'
+        source: CNA（security@liferay.com）
+      - score: 6.1
+        version: '3.1'
+        source: NVD
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.23
+        date_added: '2026-12-16'
+        due: '2026-12-30'
+        ransomware: Unknown
+      epss:
+        score: 0.02058
+        percentile: 0.82432
+        date: '2026-12-27'
+      checked_at: '2026-12-28T02:11:00+08:00'
+    - cve_id: CVE-2026-152070
+      cvss:
+      - score: 8.8
+        version: '3.0'
+        source: CNA（security@acronis.com）
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.23
+        date_added: '2026-12-18'
+        due: '2027-01-01'
+        ransomware: Unknown
+      epss:
+        score: 0.00916
+        percentile: 0.62037
+        date: '2026-12-27'
+      checked_at: '2026-12-28T02:11:00+08:00'
+    - cve_id: CVE-2026-152079
+      cvss:
+      - score: 8.8
+        version: '3.0'
+        source: CNA（security@acronis.com）
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.23
+        date_added: '2026-12-18'
+        due: '2027-01-01'
+        ransomware: Unknown
+      epss:
+        score: 0.03171
+        percentile: 0.88771
+        date: '2026-12-27'
+      checked_at: '2026-12-28T02:11:00+08:00'
+  - short: 週末兩個 CVE 重查
+    keyword: RECHECK
+    date: 2026-12-25
+    figures:
+    - label: anacron 的 CVSS（Red Hat）
+      value: '7.0'
+    - label: iOS 的 CVSS（CISA-ADP）
+      value: '8.1'
+    - label: 列入 KEV
+      value: 0 筆
+    cve_ids:
+    - CVE-2026-159651
+    - CVE-2026-114015
+    cvss: []
+    exploited: none_seen
+    exploited_detail: 兩筆今天都不在 CISA KEV；沒有看到新的攻擊報導。
+    patch: released
+    patch_detail: anacron 2.3-53.1；iOS 27.3.1 與 iOS／iPadOS 18.7.13。
+    related: false
+    caveat: 今天只重查了四個資料來源，原來的報導沒有重讀；Apple 的公告沒有打開。
+    security:
+    - cve_id: CVE-2026-159651
+      cvss:
+      - score: 7.0
+        version: '3.1'
+        source: Red Hat
+      - score: 7.0
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat:
+        severity: Moderate
+        draft: true
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.23
+      epss:
+        score: 0.00428
+        percentile: 0.38506
+        date: '2026-12-27'
+      checked_at: '2026-12-28T02:11:00+08:00'
+    - cve_id: CVE-2026-114015
+      cvss:
+      - score: 8.1
+        version: '3.1'
+        source: CISA-ADP
+      redhat: null
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.23
+      epss:
+        score: 0.01527
+        percentile: 0.76209
+        date: '2026-12-27'
+      checked_at: '2026-12-28T02:11:00+08:00'
+  taiwan: []
+  ai:
+  - short: 亞太年底資安事件頻傳
+    keyword: APAC
+    date: 2026-12-27
+    figures:
+    - label: 中國受害支付業者
+      value: 超過 50 家
+    - label: 新加坡受影響
+      value: 約 110 萬人
+    - label: 日本可能受影響
+      value: 30 萬人
+    caveat: 只讀了 TechCrunch 的報導；「AI 輔助」多數未經證實。
+  - short: AI 醫療建議被推就讓步
+    keyword: MEDSAFE
+    date: 2026-12-26
+    figures:
+    - label: 第一次回答安全
+      value: 95.6%
+    - label: 之後出現失誤
+      value: 82.6%
+    - label: 測試的模型
+      value: 13 個
+    caveat: 只讀了 TechCrunch 的報導；論文沒有打開，測試是 5、6 月做的。
+  ai_summary: 亞太年底資安事件多起傳出與 AI 有關、AI 醫療建議被推就讓步
+product_watch:
+- name: WebSphere Application Server
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: WebSphere Liberty
+  status: 無更新
+  latest_version: 26.0.0.11
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: MQ
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-08'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: Instana
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-24'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: Turbonomic
+  status: 無更新
+  latest_version: 8.21.5
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: Black Duck SCA
+  status: 無更新
+  latest_version: 2026.11.0
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: Coverity
+  status: 無更新
+  latest_version: 2026.12.0
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: Seeker
+  status: 無更新
+  latest_version: 2026.5.1
+  vendor_last_update: '2026-07-07'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: Software Risk Manager (SRM)
+  status: 無法確認
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: NeuVector
+  status: 無更新
+  latest_version: 5.7.0
+  vendor_last_update: '2026-11-20'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: AppScan
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-28'
+- name: JBoss EAP
+  status: 無更新
+  latest_version: 8.1 Update 9.1
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: CI/CD
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-24'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: Concert
+  status: 無更新
+  latest_version: 3.1.0.4
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: GCM
+  status: 無更新
+  latest_version: 2.0.0
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: QSE
+  status: 無更新
+  latest_version: 2.4.0.0
+  vendor_last_update: '2026-12-18'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: Vault
+  status: 無更新
+  latest_version: 2.2.3
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: Bob
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: 2026-12
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: OpenShift
+  status: 無更新
+  latest_version: 5.0.6
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: 3scale
+  status: 無更新
+  latest_version: 2.16.5
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: JBCS httpd
+  status: 無更新
+  latest_version: 2.4.62 SP9
+  vendor_last_update: '2026-12-16'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: Rancher / RKE2
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: NKP
+  status: 無更新
+  latest_version: '2.19'
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: Confluent Platform
+  status: 無更新
+  latest_version: 8.4.1
+  vendor_last_update: '2026-11-19'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-28'
+- name: Palsys One
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-27'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-28'
+- name: CMC
+  status: 無公開來源
+  latest_version: —
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-28'
+coverage:
+  from: '2026-12-25T02:10:00+08:00'
+  to: '2026-12-28T02:10:00+08:00'
+weekend_digest:
+- date: '2026-12-26'
+  section: products
+  title: Instana：IBM 兩份自架版安全公告（2026-12-24）：build 1.0.285 到 1.0.327 受影響，修在 1.0.329；第一份列 55 個 CVE，六個 IBM 寫 9.8（Authlib、Pillow）
+  href: ../2026-12-26/products.md
+- date: '2026-12-26'
+  section: products
+  title: CI/CD：Tekton Pipelines v1.20.0（2026-12-24）：StepAction 升到 v1、控制器設定可依命名空間覆寫、Artifacts API（alpha）；同一天有 v1.18.2 等五個舊線修補版
+  href: ../2026-12-26/products.md
+- date: '2026-12-26'
+  section: products
+  title: Palsys One：HCL AppScan on Cloud「New on December 27, 2026」（日期照來源頁）：AI 弱點關聯不再需要 IAST、AI 資產檢視、NIST AI RMF 與 EU AI Act 報告
+  href: ../2026-12-26/products.md
+- date: '2026-12-26'
+  section: knowledge
+  title: OpenTelemetry 的追蹤經過 Kafka、RabbitMQ 後接不接得上：9 種設定實測，收訊息端 5 種會斷；不改程式就全過的只有 Java 與 Node.js
+  href: ../2026-12-26/knowledge.md
+- date: '2026-12-26'
+  section: knowledge
+  title: Adoptium 簽章金鑰從公開的 CI 紀錄外洩：Temurin JDK 17.0.21.1+2 的下載連結被指到外部主機 4 分鐘，偽造簽章驗得過；API 已下線
+  href: ../2026-12-26/knowledge.md
+- date: '2026-12-26'
+  section: knowledge
+  title: wolfSSL 三個繞過用戶端憑證驗證（mTLS）的問題，都沒有 CVE 編號；三個都修好的版本是 5.9.6，不影響用 OpenSSL 的 nginx
+  href: ../2026-12-26/knowledge.md
+- date: '2026-12-26'
+  section: deep_dive
+  title: 簽章演算法什麼時候才算真的退場：從 SPIRE 1.17.0 把預設曲線從 P-256 換成 P-384 看起
+  href: ../2026-12-26/deep-dive.md
+- date: '2026-12-26'
+  section: cve
+  title: Debian／Ubuntu 的 anacron 套件被放後門（CVE-2026-159651，7.0）：2.3-46 到 2.3-53 會以 root 執行 /tmp 裡的特定檔案，2.3-53.1 已還原
+  href: ../2026-12-26/cve.md
+- date: '2026-12-26'
+  section: cve
+  title: Adminer 6.3.4 修正登入前可執行程式的漏洞（維護者評 9.8，沒有 CVE，GHSA-ppcf-545x-q33p）；官方 Docker 映像的 latest 仍是 6.3.2
+  href: ../2026-12-26/cve.md
+- date: '2026-12-26'
+  section: cve
+  title: PaperCut NG/MF 零時差漏洞正被利用，還沒有 CVE 編號；修補版 26.0.8、25.0.15 預定 12月28日 23:00（UTC）釋出，之前先不要對網際網路開放
+  href: ../2026-12-26/cve.md
+- date: '2026-12-26'
+  section: taiwan
+  title: AWS Systems Manager 的 Quick Setup 新增臺北等 15 個區域（12月23日宣布）：可跨帳號統一設定 EC2 的軟體盤點與每日修補掃描
+  href: ../2026-12-26/taiwan.md
+- date: '2026-12-26'
+  section: ai
+  title: 微軟分析數百臺曝露的駭客伺服器：1 個 AI 代理指揮 14 個代理；5 天鎖定 25 個金融機構主機，推論成本估計 30 美元；一案 9 分鐘取走約 1,925 萬筆紀錄
+  href: ../2026-12-26/ai.md
+- date: '2026-12-26'
+  section: ai
+  title: Google DeepMind 的 Security Oversight Agent：AI 代理動手前先用規則加 AI 檢查，繞過的機率降到單一 AI 監控的四分之一，近 99% 的正常操作不受干擾
+  href: ../2026-12-26/ai.md
+- date: '2026-12-27'
+  section: knowledge
+  title: 攻擊者把印尼一所大學的 OPNsense 防火牆當工作站，掃了超過 35 萬個 WordPress 網站找外掛漏洞，確認打進去的只有 6 個；工具上有 AI 寫程式代理的痕跡
+  href: ../2026-12-27/knowledge.md
+- date: '2026-12-27'
+  section: knowledge
+  title: OpenEverest（CNCF Sandbox）談在 Kubernetes 上自建 DBaaS：第一版用一個通用資源包三種資料庫，升級互相牽連；第二版改成共用骨架加各引擎的 provider
+  href: ../2026-12-27/knowledge.md
+- date: '2026-12-27'
+  section: knowledge
+  title: Kyverno 用三層做法處理 333 個 PR、534 個 issue：先用不含 AI 的自動分類，再用唯讀的代理，最後才是關在 OpenShell 沙箱裡的 AI 代理
+  href: ../2026-12-27/knowledge.md
+- date: '2026-12-27'
+  section: deep_dive
+  title: Liberty 停機時的靜止期（quiesce）：30 秒是怎麼算的，26.0.0.11 起可以調長
+  href: ../2026-12-27/deep-dive.md
+- date: '2026-12-27'
+  section: cve
+  title: iOS 憑證驗證漏洞 CVE-2026-114015：附近的人可以冒充機主用 AirDrop 送檔案並自動接收；iOS 27.3.1 與 18.7.13 已修補，同帳號的裝置都要更新
+  href: ../2026-12-27/cve.md
+- date: '2026-12-27'
+  section: cve
+  title: CISA KEV 今天沒有新增；提醒 2026-12-30 到期的四筆：Chromium（CVE-2024-3157）、Adobe Experience Manager（CVE-2025-54249）、Grafana（CVE-2025-4123）、Liferay（CVE-2024-25608）
+  href: ../2026-12-27/cve.md
+- date: '2026-12-27'
+  section: taiwan
+  title: 後續：資安院的產品漏洞管理電子書——訪視 30 家，73% 沒有把漏洞處理程序文件化；建議修補不要只看 CVSS，用 SBOM 與 VEX 管理
+  href: ../2026-12-27/taiwan.md
+- date: '2026-12-27'
+  section: ai
+  title: GitHub Copilot 的 JetBrains 外掛更新：AI 代理可用 Cron 排程（預覽）、低風險工具呼叫自動核准（正式推出）、企業可集中管理代理權限（1.23.0）
+  href: ../2026-12-27/ai.md
+- date: '2026-12-27'
+  section: ai
+  title: OpenAI 說明內部安全論證制度：每個會跑模型的研究工作都要先核准；9 月曾在約 10,000 個代理得出數學結果兩天後暫停大規模代理研究
+  href: ../2026-12-27/ai.md
