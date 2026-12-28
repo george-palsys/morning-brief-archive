@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-28
-- 當天狀態：無更新
+- 最後檢查：2026-12-29
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -26,7 +26,7 @@
 | [fluxcd/flux2 Security Advisories](https://github.com/fluxcd/flux2/security/advisories) | 安全公告 | Flux | GHSA-mwcp-qpcg-fr7c | 2026-08-11 | 讀得到 |
 | [goharbor/harbor Releases](https://github.com/goharbor/harbor/releases) | 新版本 | Harbor | v2.15.5（另有 v2.16.0） | 2026-11-12 | 讀得到 |
 | [goharbor/harbor Security Advisories](https://github.com/goharbor/harbor/security/advisories) | 安全公告 | Harbor | GHSA-9v4x-3qc3-g6j2 與 GHSA-fqv2-qvfw-f5hq（都是 2026-12-22） | 2026-12-22 | 讀得到 |
-| [Sonatype Nexus Repository Release Notes](https://help.sonatype.com/en/release-notes.html) | 新版本 | Sonatype Nexus Repository | 3.99.2 | 2026-12-10 | 讀得到 |
+| [Sonatype Nexus Repository Release Notes](https://help.sonatype.com/en/release-notes.html) | 新版本 | Sonatype Nexus Repository | 3.99.3 | 2026-12-28 | 讀得到 |
 | [JFrog Release Notes（入口頁）](https://docs.jfrog.com/release-info/docs/get-started-with-release-notes) | 新版本 | JFrog Artifactory | Self-managed 7.173.27（2026-12-13 在舊頁面最後一次讀到；2026-12-14 起新的入口頁沒有版本清單，Self-Managed 發行說明要登入） | 2026-11-24 | 頁面沒有可比對的清單 |
 | [JFrog Security Advisories](https://docs.jfrog.com/release-info/docs/jfrog-security-advisories) | 安全公告 | JFrog Artifactory | CVE-2026-82329 | 2026-08-28 | 讀得到 |
 
@@ -42,12 +42,17 @@
 - OpenShift GitOps：無更新
 - Flux：無更新
 - Harbor：無更新
-- Sonatype Nexus Repository：無更新
+- Sonatype Nexus Repository：有更新
 - JFrog Artifactory：無法確認（Self-Managed 的發行說明改成要登入才看得到）
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-29
+
+- 新版本（Nexus Repository）：Sonatype Nexus Repository 3.99.3（2026-12-28），修補版。修三個問題：NEXUS-55262（HA 部署同時請求同一個 Maven 構件的死結）、NEXUS-56653（HA 資料庫結構升級與排程工作的死結）、NEXUS-56591（Nexus One 介面產生 Support ZIP 超過 30 秒逾時）。沒有列 CVE。其餘工具今天沒有更新。來源：https://help.sonatype.com/en/sonatype-nexus-repository-3-99-0-release-notes.html → [當天產品動態](../daily/2026-12-29/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：JFrog Artifactory 的 Self-Managed 版號讀不到（要登入，沒有嘗試登入）；Nexus Repository 各 issue 的細節沒有打開。
 
 ### 2026-12-26
 
