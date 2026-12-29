@@ -1,0 +1,585 @@
+title: 晨報 2026-12-30
+date: '2026-12-30'
+weekday: 星期三
+type: morning-brief
+collected_at: '2026-12-30T02:10:00+08:00'
+cve_ids:
+- CVE-2026-157642
+- CVE-2026-139281
+- CVE-2026-137688
+- CVE-2026-152654
+- CVE-2026-139968
+- CVE-2026-155261
+products: []
+tags:
+- BunkerBuster
+- CVE-2026-157642
+- CVE-2026-139281
+- Linux kernel
+- netfilter
+- IPv6
+- CVE-2026-137688
+- QEMU
+- vhost-net
+- RHCOS
+- CISA KEV
+- CVE-2026-152654
+- CVE-2026-139968
+- CVE-2026-155261
+- SonicWall SMA 1000
+- Movable Type
+- Rocket Terminal Emulator
+- Ansible Galaxy
+- GitHub OAuth
+- MCP
+- Kubernetes
+- NetworkPolicy
+- PodDisruptionBudget
+- VMware vCenter
+- SAML
+- OpenSSH 10.7
+- PQC
+- ML-DSA
+- ML-KEM
+- CBOM
+- MyData
+- 數發部
+- 公股銀行
+- 簡訊 OTP
+- 三商家購
+- 宏塑
+- Gemini 4
+- Claude Desktop
+- 主權 AI
+- JFrog Artifactory
+spec_version: 5
+products_checked: 26
+products_updated: []
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: cve
+  title: Linux 核心 IPv6 防火牆繞過要另外修
+  summary: 26 項產品今天都沒有更新。Linux 核心新漏洞 CVE-2026-157642 可繞過 IPv6 防火牆規則，Red Hat 列 RHEL 與 OpenShift 的 RHCOS 受影響、還沒有修正；本月修過 CVE-2026-139281 不算修好。
+  facts:
+  - label: Red Hat 評等
+    value: Important，CVSS 7.6（draft）
+    source: https://access.redhat.com/security/cve/CVE-2026-157642
+  - label: Red Hat 修正
+    value: 還沒有
+    source: https://access.redhat.com/security/cve/CVE-2026-157642
+  - label: KEV
+    value: 未列入
+    source: https://access.redhat.com/security/cve/CVE-2026-157642
+  security:
+  - cve_id: CVE-2026-157642
+    cvss:
+    - score: 7.6
+      version: '3.1'
+      source: Red Hat
+    redhat:
+      severity: Important
+      draft: true
+    nvd_status: Received
+    kev:
+      listed: false
+      catalog_version: 2026.12.28
+    epss:
+      score: 0.00295
+      percentile: 0.23117
+      date: '2026-12-29'
+    checked_at: '2026-12-30T02:10:00+08:00'
+  - cve_id: CVE-2026-139281
+    cvss:
+    - score: 9.1
+      version: '3.1'
+      source: Red Hat
+    - score: 9.1
+      version: '3.1'
+      source: NVD 上的另一個來源（416baaa9）
+    redhat:
+      severity: Critical
+      draft: false
+    nvd_status: Received
+    kev:
+      listed: false
+      catalog_version: 2026.12.28
+    epss:
+      score: 0.01625
+      percentile: 0.77643
+      date: '2026-12-29'
+    checked_at: '2026-12-30T02:10:00+08:00'
+display:
+  products: []
+  knowledge:
+  - short: Ansible Galaxy 被入侵
+    keyword: GALAXY
+    date: 2026-12-29
+    figures:
+    - label: 攻擊日期
+      value: 12月7日
+    - label: 惡意上傳
+      value: 14 個
+    - label: 已檢查的版本
+      value: 1,026 個
+    caveat: 讀了兩篇報導；Red Hat 還沒有公布根本原因，token 有沒有被使用沒有定論。
+  - short: 叢集上共用的 MCP 伺服器
+    keyword: MCP
+    date: 2026-12-29
+    figures:
+    - label: HPA 縮回的穩定時間
+      value: 600 秒
+    - label: startupProbe 預留
+      value: 15 分鐘
+    - label: 上線前檢查
+      value: 5 項
+    caveat: 讀的是 CNCF 部落格的文章；數字是作者團隊的設定，沒有實際執行。
+  - short: vCenter 漏洞 5 天遭利用
+    keyword: VCENTER
+    date: 2026-12-29
+    figures:
+    - label: 公開到被利用
+      value: 5 天
+    - label: 匯出 SSO 資料
+      value: 69 秒、1,500 多筆
+    - label: 修補版本
+      value: 8.0 U3m
+    caveat: 只讀了 iThome 的報導；漏洞編號今天沒有重新查證，沒有寫。
+  deep_dive:
+  - short: OpenSSH 10.7 與 PQC
+    keyword: OPENSSH
+    date: 2026-12-30
+    figures:
+    - label: 金鑰交換預設後量子
+      value: 9.0 起（2022 年 4 月）
+    - label: 新的預設金鑰
+      value: ECDSA P-384
+    - label: 新增的複合簽章
+      value: ssh-mldsa87-p384
+    track: 1
+    track_name: 量子安全與 PQC（GCM、QSE）
+    caveat: 讀的是 OpenSSH 的發行說明與後量子說明頁；沒有實際安裝 10.7，QSE、GCM 的對應沒有查。
+  cve:
+  - short: Linux 核心 BunkerBuster
+    keyword: BUNKER
+    date: 2026-12-28
+    figures:
+    - label: Red Hat 評等
+      value: Important 7.6（draft）
+    - label: 上游修正
+      value: 6.6.166、6.12.123、6.18.69、7.3.10
+    - label: Red Hat 修正
+      value: 還沒有
+    cve_ids:
+    - CVE-2026-157642
+    - CVE-2026-139281
+    cvss: []
+    exploited: poc
+    exploited_detail: 研究人員 2026-12-28 公開示範；沒有攻擊的報告，未列入 CISA KEV。
+    patch: pending
+    patch_detail: 上游核心已有修正版本；Red Hat、Ubuntu、Debian、Amazon Linux 報導當天都還沒有出修正的核心。
+    related: true
+    caveat: 讀了 The Hacker News 的報導與 Red Hat 的 CVE 資料；各發行版的頁面沒有打開。
+    security:
+    - cve_id: CVE-2026-157642
+      cvss:
+      - score: 7.6
+        version: '3.1'
+        source: Red Hat
+      redhat:
+        severity: Important
+        draft: true
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.28
+      epss:
+        score: 0.00295
+        percentile: 0.23117
+        date: '2026-12-29'
+      checked_at: '2026-12-30T02:10:00+08:00'
+    - cve_id: CVE-2026-139281
+      cvss:
+      - score: 9.1
+        version: '3.1'
+        source: Red Hat
+      - score: 9.1
+        version: '3.1'
+        source: NVD 上的另一個來源（416baaa9）
+      redhat:
+        severity: Critical
+        draft: false
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.28
+      epss:
+        score: 0.01625
+        percentile: 0.77643
+        date: '2026-12-29'
+      checked_at: '2026-12-30T02:10:00+08:00'
+  - short: QEMU 虛擬機逃逸
+    keyword: QEMU
+    date: 2026-12-22
+    figures:
+    - label: Red Hat 評等
+      value: Important 8.2（draft）
+    - label: Proxmox 修正
+      value: pve-qemu-kvm 11.1.3-5
+    - label: Red Hat 修正
+      value: 還沒有
+    cve_ids:
+    - CVE-2026-137688
+    cvss: []
+    exploited: poc
+    exploited_detail: 研究人員在實驗室示範拿到主機 root，攻擊程式沒有公開；沒有攻擊的報告，未列入 CISA KEV。
+    patch: pending
+    patch_detail: Proxmox VE 已有修正套件；Red Hat、Debian、Ubuntu 還沒有。修正後虛擬機要整個關機再開。
+    related: true
+    caveat: 讀了 The Hacker News 的報導與 Red Hat 的 CVE 資料；Red Hat 的緩解欄位和報導寫的不一致，沒有進一步確認。
+    security:
+    - cve_id: CVE-2026-137688
+      cvss:
+      - score: 8.2
+        version: '3.1'
+        source: Red Hat
+      - score: 8.2
+        version: '3.1'
+        source: CNA（secalert@redhat.com）
+      redhat:
+        severity: Important
+        draft: true
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.28
+      epss:
+        score: 0.00303
+        percentile: 0.24062
+        date: '2026-12-29'
+      checked_at: '2026-12-30T02:10:00+08:00'
+  - short: KEV 新增三筆
+    keyword: KEVADD
+    date: 2026-12-28
+    figures:
+    - label: 新增
+      value: 3 筆
+    - label: 修補期限
+      value: '2026-12-31'
+    - label: KEV 總筆數
+      value: 1870 筆
+    cve_ids:
+    - CVE-2026-152654
+    - CVE-2026-139968
+    - CVE-2026-155261
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 三筆都在 CISA KEV 上（2026-12-28 加入）；勒索軟體用途欄位都是 Unknown。
+    patch: unknown
+    patch_detail: Rocket 要求 RTE Web 更新到 10.3.1.5（報導轉述）；SonicWall 與 Movable Type 的修補版本今天沒有打開原廠公告確認。
+    related: false
+    kev:
+    - cve_id: CVE-2026-152654
+      product: SonicWall SMA1000 Appliances
+      due: 2026-12-31
+    - cve_id: CVE-2026-139968
+      product: Six Apart Movable Type
+      due: 2026-12-31
+    - cve_id: CVE-2026-155261
+      product: Rocket Software Rocket Terminal Emulator
+      due: 2026-12-31
+    caveat: 讀的是 KEV 清單與 The Hacker News 的報導；三家原廠的公告沒有打開。
+    security:
+    - cve_id: CVE-2026-152654
+      cvss:
+      - score: 9.8
+        version: '3.1'
+        source: CISA-ADP
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.28
+        date_added: '2026-12-28'
+        due: '2026-12-31'
+        ransomware: Unknown
+      epss:
+        score: 0.02665
+        percentile: 0.86638
+        date: '2026-12-29'
+      checked_at: '2026-12-30T02:10:00+08:00'
+    - cve_id: CVE-2026-139968
+      cvss:
+      - score: 9.3
+        version: '4.0'
+        source: CNA（vultures@jpcert.or.jp）
+      - score: 9.8
+        version: '3.0'
+        source: CNA（vultures@jpcert.or.jp）
+      redhat: null
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.28
+        date_added: '2026-12-28'
+        due: '2026-12-31'
+        ransomware: Unknown
+      epss:
+        score: 0.08812
+        percentile: 0.95464
+        date: '2026-12-29'
+      checked_at: '2026-12-30T02:10:00+08:00'
+    - cve_id: CVE-2026-155261
+      cvss:
+      - score: 6.9
+        version: '4.0'
+        source: NVD 上的另一個來源（9119a7d8）
+      - score: 7.2
+        version: '3.1'
+        source: NVD 上的另一個來源（9119a7d8）
+      redhat: null
+      nvd_status: Modified
+      kev:
+        listed: true
+        catalog_version: 2026.12.28
+        date_added: '2026-12-28'
+        due: '2026-12-31'
+        ransomware: Unknown
+      epss:
+        score: 0.01396
+        percentile: 0.74061
+        date: '2026-12-29'
+      checked_at: '2026-12-30T02:10:00+08:00'
+  taiwan:
+  - short: MyData 戶籍資料外洩
+    keyword: MYDATA
+    kind: 個資
+    date: 2026-12-29
+    figures:
+    - label: 可能受影響
+      value: 45 萬 8,986 戶
+    - label: 發現異常
+      value: 12月16日
+    - label: 身分驗證程式啟用
+      value: 今年 7 月
+    caveat: 只讀了 iThome 的報導；弱點的技術細節沒有公布。
+  - short: 公股銀行導入搖手機驗證
+    keyword: SHAKE
+    kind: 政策
+    date: 2026-12-29
+    figures:
+    - label: 已導入搖手機驗證
+      value: 一銀、彰銀
+    - label: 簡訊 OTP 退場
+      value: 明年第 1 季底前
+    - label: 生物辨識門檻
+      value: Android Class 3
+    caveat: 只讀了 iThome 的報導；各銀行的公告沒有打開。
+  - short: 三商家購、宏塑資安事件
+    keyword: MOPS
+    kind: 入侵
+    date: 2026-12-28
+    figures:
+    - label: 發布重大訊息
+      value: 12月28日
+    - label: 宏塑遭攻擊
+      value: 12月24日
+    - label: 受影響的公司
+      value: 2 家與其子公司
+    caveat: 只讀了 iThome 的報導；入侵方式沒有公布。
+  ai:
+  - short: Gemini 4 程式碼被偷
+    keyword: GEMINI
+    date: 2026-12-29
+    figures:
+    - label: 入侵日期
+      value: 12月24日與 25日
+    - label: 被偷的模型程式碼
+      value: 2 個模型
+    - label: 客戶資料
+      value: Google 說沒有被存取
+    caveat: 只讀了 The Hacker News 的報導；弱點的性質 Google 沒有說明。
+  - short: Claude Desktop 指紋模組
+    keyword: CLAUDE
+    date: 2026-12-29
+    figures:
+    - label: 測試期間
+      value: 12月15日到 27日
+    - label: 涵蓋的帳號
+      value: 不到 10% 的個人方案
+    - label: Windows 版報告欄位
+      value: 136 個
+    caveat: 只讀了 The Hacker News 的報導；Anthropic 的聲明沒有打開。
+  - short: 日本主權 AI 模型採購
+    keyword: GENAI
+    date: 2026-12-28
+    figures:
+    - label: 測試題
+      value: 300 道
+    - label: 驗證涵蓋的職員
+      value: 約 18 萬名
+    - label: 公布遴選結果
+      value: 2027 年 4 月上旬
+    caveat: 只讀了 iThome 的報導前半；採購文件沒有打開。
+  ai_summary: Gemini 4 程式碼被偷、Claude Desktop 移除指紋模組
+product_watch:
+- name: WebSphere Application Server
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: WebSphere Liberty
+  status: 無更新
+  latest_version: 26.0.0.11
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: MQ
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-08'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: Instana
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-24'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: Turbonomic
+  status: 無更新
+  latest_version: 8.21.5
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: Black Duck SCA
+  status: 無更新
+  latest_version: 2026.11.0
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: Coverity
+  status: 無更新
+  latest_version: 2026.12.0
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: Seeker
+  status: 無更新
+  latest_version: 2026.5.1
+  vendor_last_update: '2026-07-07'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: Software Risk Manager (SRM)
+  status: 無法確認
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: NeuVector
+  status: 無更新
+  latest_version: 5.7.0
+  vendor_last_update: '2026-11-20'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: AppScan
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-30'
+- name: JBoss EAP
+  status: 無更新
+  latest_version: 8.1 Update 9.1
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: CI/CD
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-28'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: Concert
+  status: 無更新
+  latest_version: 3.1.0.4
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: GCM
+  status: 無更新
+  latest_version: 2.0.0
+  vendor_last_update: '2026-12-28'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: QSE
+  status: 無更新
+  latest_version: 2.4.0.0
+  vendor_last_update: '2026-12-18'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: Vault
+  status: 無更新
+  latest_version: 2.2.3
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: Bob
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: 2026-12
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: OpenShift
+  status: 無更新
+  latest_version: 5.0.6
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: 3scale
+  status: 無更新
+  latest_version: 2.16.5
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: JBCS httpd
+  status: 無更新
+  latest_version: 2.4.62 SP9
+  vendor_last_update: '2026-12-16'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: Rancher / RKE2
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: NKP
+  status: 無更新
+  latest_version: '2.19'
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: Confluent Platform
+  status: 無更新
+  latest_version: 8.4.1
+  vendor_last_update: '2026-11-19'
+  vendor_last_update_kind: advisory
+  last_checked: '2026-12-30'
+- name: Palsys One
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-27'
+  vendor_last_update_kind: release
+  last_checked: '2026-12-30'
+- name: CMC
+  status: 無公開來源
+  latest_version: —
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2026-12-30'
+coverage:
+  from: '2026-12-29T02:10:00+08:00'
+  to: '2026-12-30T02:10:00+08:00'
