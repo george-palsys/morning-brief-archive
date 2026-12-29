@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：多家
-- 最後檢查：2026-12-29
-- 當天狀態：有更新
+- 最後檢查：2026-12-30
+- 當天狀態：無更新
 
 ## 各來源目前看到的最新一筆
 
@@ -42,7 +42,7 @@
 - OpenShift GitOps：無更新
 - Flux：無更新
 - Harbor：無更新
-- Sonatype Nexus Repository：有更新
+- Sonatype Nexus Repository：無更新
 - JFrog Artifactory：無法確認（Self-Managed 的發行說明改成要登入才看得到）
 
 ## 最近動態
