@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-30
-- 當天狀態：無更新
+- 最後檢查：2026-12-31
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -13,11 +13,16 @@
 | [Fix list for IBM WebSphere Application Server Liberty](https://www.ibm.com/support/pages/node/715557) | 新版本 | — | 26.0.0.11 | 2026-11-03 | 讀得到 |
 | [Recommended updates for WebSphere Application Server](https://www.ibm.com/support/pages/node/715553) | 新版本 | — | 頁面 Modified 2026-12-14（26.0.0.11 已發布 2026-11-03；26.0.0.12 的預計日期是 TBD） | 2026-12-14 | 讀得到 |
 | [fix list 中標示 Security APAR 的項目；另查 IBM Security Bulletins 入口](https://www.ibm.com/support/pages/node/715557) | 安全公告 | — | 26.0.0.11 | 2026-11-03 | 讀得到 |
-| [IBM Security Bulletins 入口，以產品名 WebSphere Application Server Liberty 查詢（不帶 IBM）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7300800（另有 node/7300780，只影響 traditional；node/7300776，只影響 Liberty） | 2026-12-15 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 WebSphere Application Server Liberty 查詢（不帶 IBM）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7302928（Liberty 的查詢名稱查不到，從 WebSphere Application Server 的查詢讀到） | 2026-12-29 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-31
+
+- 安全公告：IBM node/7302928（2026-12-29），和 WebSphere Application Server 同一份。隨附的 IBM Java SDK 共 13 個 CVE，WebSphere Application Server - Liberty（Continuous Delivery）受影響；修正是把 Java 換成 IBM SDK, Java Technology Edition Version 8 SR8 FP76，沒有暫時措施。公告上分數最高的五個是 CVE-2026-122089（8.8）、CVE-2026-127175、CVE-2026-123825、CVE-2026-120510、CVE-2026-125919（各 8.1）。 → [當天產品動態](../daily/2026-12-31/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：Liberty 的查詢名稱今天查不到這一筆，是從 WebSphere Application Server 的查詢讀到的；用 IBM Semeru Runtimes 的 Liberty 要更新到哪一版，公告沒有寫，Semeru 的公告今天沒有查；其餘 8 個 CVE 沒有逐一查證。
 
 ### 2026-12-17
 

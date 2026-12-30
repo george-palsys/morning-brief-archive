@@ -4,8 +4,8 @@
 
 - 全名：IBM Bob
 - 原廠：IBM
-- 最後檢查：2026-12-30
-- 當天狀態：無更新
+- 最後檢查：2026-12-31
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -15,11 +15,16 @@
 | [Bob Shell Changelog](https://bob.ibm.com/docs/shell/changelog) | 新版本 | — | 2.2.0 | 2026-12 | 讀得到 |
 | [IBM Bob Blog（每月 release 文章）](https://bob.ibm.com/blog/) | 新版本 | — | How the Bob model router works | 2026-11-04 | 讀得到 |
 | [IBM Bob Blog RSS](https://bob.ibm.com/blog/rss.xml) | 新版本 | — | How the Bob model router works | 2026-11-04 | 讀得到 |
-| [IBM Security Bulletins 入口，以產品名 IBM Bob 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7296453（與 node/7296454 同為 2026-11-12） | 2026-11-12 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 IBM Bob 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7303142 | 2026-12-30 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2026-12-31
+
+- 安全公告：IBM node/7303142（2026-12-30），IBM Bob Premium Package for DevSecOps 帶到的 npm 套件 node-tar（26 個）、minimatch（3 個）、glob（1 個）共 30 個 CVE，1.0.0、1.0.1、1.0.2 受影響，修正是 1.0.3，沒有暫時措施。公告上分數最高的是 minimatch 的 CVE-2026-140008（8.7）。 → [當天產品動態](../daily/2026-12-31/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：其餘 29 個 CVE 沒有逐一查證；這個套件和 Bob 本體的版本怎麼對應，公告沒有寫，套件的文件頁今天沒有打開；公告沒有寫這些套件在產品裡能不能被利用；公告頁面的 Change History 年份寫 2027，應是筆誤。
 
 ### 2026-12-23
 
