@@ -4,7 +4,7 @@
 
 - 全名：IBM Bob
 - 原廠：IBM
-- 最後檢查：2026-12-31
+- 最後檢查：2027-01-01
 - 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
@@ -15,11 +15,16 @@
 | [Bob Shell Changelog](https://bob.ibm.com/docs/shell/changelog) | 新版本 | — | 2.2.0 | 2026-12 | 讀得到 |
 | [IBM Bob Blog（每月 release 文章）](https://bob.ibm.com/blog/) | 新版本 | — | How the Bob model router works | 2026-11-04 | 讀得到 |
 | [IBM Bob Blog RSS](https://bob.ibm.com/blog/rss.xml) | 新版本 | — | How the Bob model router works | 2026-11-04 | 讀得到 |
-| [IBM Security Bulletins 入口，以產品名 IBM Bob 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7303142 | 2026-12-30 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 IBM Bob 查詢](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7303276 | 2026-12-31 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2027-01-01
+
+- 安全公告：IBM node/7303276（2026-12-31），「Multiple Vulnerabilities in IBM Bob」，Bob 本體帶到的元件共 139 個 CVE 編號，IBM Bob 1.0.2 到 2.3.0 受影響，修正是 IBM Bob V 2.4 與 Bob Shell 2.2.0。沒有暫時措施。今天逐一查證的兩個是 CVE-2026-140097（Vite，公告寫 9.8）與 CVE-2026-111497（Brotli，公告寫 9.8，EPSS 0.99999）。 → [當天產品動態](../daily/2027-01-01/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：其餘 137 個 CVE 沒有逐一查證；CVE 的數量是用程式從公告文字數的；沒有實際更新過。
 
 ### 2026-12-31
 
