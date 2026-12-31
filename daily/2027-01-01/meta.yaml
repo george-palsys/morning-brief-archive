@@ -1,0 +1,782 @@
+title: 晨報 2027-01-01
+date: '2027-01-01'
+weekday: 星期五
+type: morning-brief
+collected_at: '2027-01-01T02:10:00+08:00'
+cve_ids:
+- CVE-2026-19931
+- CVE-2026-42581
+- CVE-2026-111497
+- CVE-2026-127227
+- CVE-2026-15633
+- CVE-2026-50195
+- CVE-2026-104846
+- CVE-2026-42284
+- CVE-2026-140097
+- CVE-2026-160777
+- CVE-2026-160778
+- CVE-2026-162355
+- CVE-2026-162356
+- CVE-2026-162357
+products:
+- Instana
+- Concert
+- Bob
+- Confluent Platform
+tags:
+- Instana
+- CVE-2026-19931
+- CVE-2026-42581
+- CVE-2026-111497
+- libcurl
+- Netty
+- Brotli
+- Concert
+- Keycloak
+- CVE-2026-127227
+- CVE-2026-15633
+- CVE-2026-50195
+- CVE-2026-104846
+- CVE-2026-42284
+- containerd
+- Bob
+- CVE-2026-140097
+- Vite
+- Confluent Platform
+- DEK Registry
+- Vault
+- VAULT_TRUSTED_ADDRESSES
+- NIST
+- P-256
+- Ed25519
+- PQC
+- ML-KEM
+- ML-DSA
+- X25519MLKEM768
+- Android
+- TLS 1.3
+- GitHub Actions
+- OpenShift 5
+- OpenShift Virtualization
+- MTV
+- MCP
+- CISA KEV
+- HaloPSA
+- Halo2Shell
+- CVE-2026-160777
+- CVE-2026-160778
+- Ubiquiti
+- UniFi OS
+- CVE-2026-162355
+- CVE-2026-162356
+- CVE-2026-162357
+- MyData
+- 數發部
+- 亞都麗緻
+- 個資外洩
+- AI 代理
+- 日本數位廳
+- Anthropic
+- JFrog Artifactory
+spec_version: 5
+products_checked: 26
+products_updated:
+- Instana
+- Concert
+- Bob
+- Confluent Platform
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: products
+  title: Concert：四份安全公告，含登入繞過
+  summary: IBM 12月31日發布 Concert 四份安全公告。最要緊的是內建 Keycloak 的登入繞過（CVE-2026-127227，9.6），到 3.2.0 都受影響：升到 3.2.0 後還要再套 Platform 3.0.5-patch01。
+  facts:
+  - label: Keycloak 漏洞
+    value: CVE-2026-127227（9.6）
+    source: https://www.ibm.com/support/pages/node/7303313
+  - label: 受影響
+    value: Concert Software 1.0.0 到 3.2.0
+    source: https://www.ibm.com/support/pages/node/7303313
+  - label: 修正
+    value: 3.2.0 加 Platform 3.0.5-patch01
+    source: https://www.ibm.com/support/pages/node/7303313
+  - label: 公告日期
+    value: '2026-12-31'
+    source: https://www.ibm.com/support/pages/node/7303313
+  security:
+  - cve_id: CVE-2026-127227
+    cvss:
+    - score: 9.6
+      version: '3.1'
+      source: Red Hat
+    - score: 9.6
+      version: '3.1'
+      source: CNA（secalert@redhat.com）
+    redhat:
+      severity: Critical
+      draft: false
+    nvd_status: Awaiting Analysis
+    kev:
+      listed: false
+      catalog_version: 2026.12.31
+    epss:
+      score: 0.01541
+      percentile: 0.7652
+      date: '2026-12-31'
+    checked_at: '2027-01-01T02:11:00+08:00'
+display:
+  products:
+  - short: Instana 自架版安全公告
+    keyword: INSTANA
+    date: 2026-12-31
+    figures:
+    - label: 公告的 CVE
+      value: 44 個
+    - label: 修正的 Build
+      value: 1.0.329
+    - label: 最高 CVSS
+      value: '9.8'
+    caveat: 只逐一查證三個 9.8 分的；公告與 Red Hat 的分數差很多。
+    security:
+    - cve_id: CVE-2026-19931
+      cvss:
+      - score: 6.5
+        version: '3.1'
+        source: Red Hat
+      - score: 9.8
+        version: '3.1'
+        source: CISA-ADP
+      redhat:
+        severity: Moderate
+        draft: false
+      nvd_status: Modified
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.0072
+        percentile: 0.55637
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-42581
+      cvss:
+      - score: 7.2
+        version: '3.1'
+        source: Red Hat
+      - score: 5.8
+        version: '3.1'
+        source: CNA（security-advisories@github.com）
+      - score: 9.8
+        version: '3.1'
+        source: NVD
+      - score: 7.2
+        version: '3.1'
+        source: NVD 上的另一個來源（0b0ca135）
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Modified
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00669
+        percentile: 0.53564
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-111497
+      cvss:
+      - score: 8.1
+        version: '3.1'
+        source: Red Hat
+      - score: 9.2
+        version: '4.0'
+        source: CNA（cve-coordination@google.com）
+      - score: 9.8
+        version: '3.1'
+        source: NVD
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.31
+        date_added: '2026-10-27'
+        due: '2026-11-10'
+        ransomware: Unknown
+      epss:
+        score: 0.99999
+        percentile: 0.9999
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+  - short: Concert 四份安全公告
+    keyword: CONCERT
+    date: 2026-12-31
+    figures:
+    - label: 安全公告
+      value: 4 份
+    - label: Keycloak 漏洞
+      value: CVSS 9.6
+    - label: 修正版本
+      value: 3.2.0 加 patch
+    caveat: 只查證五個 CVE；3.2.0 的文件頁今天沒有去找。
+    security:
+    - cve_id: CVE-2026-127227
+      cvss:
+      - score: 9.6
+        version: '3.1'
+        source: Red Hat
+      - score: 9.6
+        version: '3.1'
+        source: CNA（secalert@redhat.com）
+      redhat:
+        severity: Critical
+        draft: false
+      nvd_status: Awaiting Analysis
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.01541
+        percentile: 0.7652
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-15633
+      cvss: []
+      redhat: null
+      nvd_status: 查無紀錄
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss: null
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-50195
+      cvss:
+      - score: 6.7
+        version: '3.1'
+        source: Red Hat
+      - score: 5.6
+        version: '4.0'
+        source: CNA（security-advisories@github.com）
+      - score: 9.9
+        version: '3.1'
+        source: NVD
+      redhat:
+        severity: Moderate
+        draft: false
+      nvd_status: Analyzed
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00332
+        percentile: 0.27777
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-104846
+      cvss:
+      - score: 7.1
+        version: '3.1'
+        source: Red Hat
+      - score: 9.8
+        version: '3.1'
+        source: CNA（security-advisories@github.com）
+      redhat:
+        severity: Important
+        draft: true
+      nvd_status: Deferred
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00433
+        percentile: 0.38848
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-42284
+      cvss:
+      - score: 7.5
+        version: '3.1'
+        source: Red Hat
+      - score: 8.1
+        version: '3.1'
+        source: CNA（security-advisories@github.com）
+      - score: 9.8
+        version: '3.1'
+        source: NVD
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Modified
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00619
+        percentile: 0.51083
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+  - short: Bob 本體安全公告
+    keyword: BOB
+    date: 2026-12-31
+    figures:
+    - label: 公告的 CVE 編號
+      value: 139 個
+    - label: 修正版本
+      value: Bob 2.4
+    - label: 最高 CVSS
+      value: '9.8'
+    caveat: 只逐一查證兩個；修正版本已經出了。
+    security:
+    - cve_id: CVE-2026-140097
+      cvss:
+      - score: 8.1
+        version: '3.1'
+        source: Red Hat
+      - score: 9.1
+        version: '4.0'
+        source: CNA（security-advisories@github.com）
+      - score: 9.8
+        version: '3.1'
+        source: NVD
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.31
+        date_added: '2026-12-11'
+        due: '2026-12-14'
+        ransomware: Unknown
+      epss:
+        score: 0.59478
+        percentile: 0.99172
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-111497
+      cvss:
+      - score: 8.1
+        version: '3.1'
+        source: Red Hat
+      - score: 9.2
+        version: '4.0'
+        source: CNA（cve-coordination@google.com）
+      - score: 9.8
+        version: '3.1'
+        source: NVD
+      redhat:
+        severity: Important
+        draft: false
+      nvd_status: Analyzed
+      kev:
+        listed: true
+        catalog_version: 2026.12.31
+        date_added: '2026-10-27'
+        due: '2026-11-10'
+        ransomware: Unknown
+      epss:
+        score: 0.99999
+        percentile: 0.9999
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+  - short: Confluent Platform 8.4.2
+    keyword: CP842
+    date: 2027-01-01
+    figures:
+    - label: 新的 patch
+      value: 8.4.2
+    - label: 發布
+      value: 2026 年 12 月
+    - label: 新環境變數
+      value: 1 個
+    caveat: 卡片上的日期是第一次讀到的日子；發布日 changelog 只寫 2026 年 12 月。changelog 沒有逐條讀。
+    security: []
+  knowledge:
+  - short: P-256 停用期限提前八年
+    keyword: P256
+    date: 2026-12-31
+    figures:
+    - label: 新的期限
+      value: '2027-12-31'
+    - label: 原本的期限
+      value: 2035 年
+    - label: 點名的演算法
+      value: 4 類
+    caveat: 只讀了報導；NIST 文件與聯合聲明原文沒有打開。約束對象是美國聯邦機關。
+  - short: Android TLS 改後量子混合
+    keyword: MLKEM
+    date: 2026-12-31
+    figures:
+    - label: 金鑰交換
+      value: X25519MLKEM768
+    - label: 適用
+      value: Android 12 以上
+    - label: 時間
+      value: 2027 年 1 月
+    caveat: 只讀了報導；F5 與各中介軟體的支援狀況今天沒有查。
+  - short: Actions 控制平面缺陷
+    keyword: GHACT
+    date: 2026-12-31
+    figures:
+    - label: 使用者動作
+      value: 不需要
+    - label: 狀態頁事件
+      value: 2 起
+    - label: CVE 編號
+      value: 沒有
+    caveat: 細節還沒有公布；只讀了報導。
+  deep_dive:
+  - short: OpenShift 的 2026 年回顧
+    keyword: OCP2026
+    date: 2027-01-01
+    figures:
+    - label: 三條主線
+      value: 虛擬化、安全、AI
+    - label: MTV 版本
+      value: '2.12'
+    - label: 文章日期
+      value: '2026-12-18'
+    track: 3
+    track_name: OpenShift 平台（OpenShift、3scale）
+    caveat: 材料是 Red Hat 的行銷文章；功能細節沒有對照產品文件。
+  cve:
+  - short: KEV 新增 HaloPSA 一筆
+    keyword: HALOPSA
+    date: 2026-12-31
+    figures:
+    - label: 新增
+      value: 1 筆
+    - label: 期限
+      value: '2027-01-03'
+    - label: KEV 總筆數
+      value: 1883 筆
+    cve_ids:
+    - CVE-2026-160777
+    - CVE-2026-160778
+    cvss: []
+    exploited: confirmed
+    exploited_detail: CVE-2026-160777 列入 CISA KEV；Halo 確認有少量實際攻擊。勒索軟體用途欄位是 Unknown。
+    patch: released
+    patch_detail: 報導寫更新到最新版，版本號沒有讀到；Halo 建議先關閉不用登入的功能。
+    related: false
+    caveat: 讀的是 KEV 清單與一篇報導；Halo 的公告沒有打開，受影響版本不寫。
+    security:
+    - cve_id: CVE-2026-160777
+      cvss:
+      - score: 9.3
+        version: '4.0'
+        source: CNA（disclosure@vulncheck.com）
+      - score: 9.8
+        version: '3.1'
+        source: CNA（disclosure@vulncheck.com）
+      redhat: null
+      nvd_status: Undergoing Analysis
+      kev:
+        listed: true
+        catalog_version: 2026.12.31
+        date_added: '2026-12-31'
+        due: '2027-01-03'
+        ransomware: Unknown
+      epss:
+        score: 0.01446
+        percentile: 0.74947
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-160778
+      cvss:
+      - score: 9.2
+        version: '4.0'
+        source: CNA（disclosure@vulncheck.com）
+      - score: 8.1
+        version: '3.1'
+        source: CNA（disclosure@vulncheck.com）
+      redhat: null
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.01049
+        percentile: 0.66153
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+  - short: UniFi OS 修補 10 個漏洞
+    keyword: UNIFI
+    date: 2026-12-30
+    figures:
+    - label: 修補的漏洞
+      value: 10 個
+    - label: 最高 CVSS
+      value: '9.6'
+    - label: 修正版本
+      value: UniFi OS 6.1.13
+    cve_ids:
+    - CVE-2026-162355
+    - CVE-2026-162356
+    - CVE-2026-162357
+    cvss: []
+    exploited: none_seen
+    exploited_detail: 報導寫沒有被利用的證據；三筆都不在 CISA KEV。
+    patch: released
+    patch_detail: UniFi OS 6.1.13、Express 7 的 5.2.18、UniFi OS Server 6.0.27。
+    related: false
+    caveat: 只讀了一篇報導；10 個裡只查證最高的三個。
+    security:
+    - cve_id: CVE-2026-162355
+      cvss:
+      - score: 9.6
+        version: '3.1'
+        source: NVD 上的另一個來源（fe490ce8）
+      redhat: null
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00641
+        percentile: 0.52186
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-162356
+      cvss:
+      - score: 9.6
+        version: '3.1'
+        source: NVD 上的另一個來源（fe490ce8）
+      redhat: null
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00546
+        percentile: 0.47098
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+    - cve_id: CVE-2026-162357
+      cvss:
+      - score: 9.0
+        version: '3.1'
+        source: NVD 上的另一個來源（fe490ce8）
+      redhat: null
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00948
+        percentile: 0.63155
+        date: '2026-12-31'
+      checked_at: '2027-01-01T02:11:00+08:00'
+  taiwan:
+  - short: MyData：改寄紙本通知
+    keyword: MYDATA
+    kind: 個資
+    date: 2026-12-31
+    figures:
+    - label: 受影響戶數
+      value: 458,986 戶
+    - label: 發現到公布
+      value: 13 天
+    - label: 通知方式
+      value: 紙本信
+    caveat: 只讀了 iThome 報導的前半；官方新聞稿沒有打開。
+  - short: 亞都麗緻：會員個資疑外洩
+    keyword: LANDIS
+    kind: 個資
+    date: 2026-12-30
+    figures:
+    - label: 接獲通報
+      value: 12月30日 17:25
+    - label: 出事的系統
+      value: 委外會員系統
+    - label: 外洩規模
+      value: 未公布
+    caveat: 報導很短；規模、欄位與原因都沒有公布。
+  ai:
+  - short: 日本政府 AI 代理人治理
+    keyword: GENAI
+    date: 2026-12-25
+    figures:
+    - label: 代理人每日執行
+      value: 4.7 萬次
+    - label: 一般聊天每日
+      value: 4 萬次
+    - label: 治理面向
+      value: 6 個
+    caveat: 治理方向是草案；只讀了 iThome 報導的一部分。
+  - short: Anthropic 阻止竊取行動
+    keyword: ANTHROP
+    date: 2026-12-31
+    figures:
+    - label: 資料外洩
+      value: 未發現
+    - label: 消息來源
+      value: 路透社消息人士
+    - label: 近期出事的 AI 公司
+      value: 3 家
+    caveat: 來源是匿名消息人士，不是公司公告；只讀了 iThome 的報導。
+  ai_summary: 日本政府 AI 代理人治理方向、Anthropic 阻止竊取行動
+product_watch:
+- name: WebSphere Application Server
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-29'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: WebSphere Liberty
+  status: 無更新
+  latest_version: 26.0.0.11
+  vendor_last_update: '2026-12-29'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: MQ
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-08'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: Instana
+  status: 有更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-31'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: Turbonomic
+  status: 無更新
+  latest_version: 8.21.5
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: Black Duck SCA
+  status: 無更新
+  latest_version: 2026.11.0
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: Coverity
+  status: 無更新
+  latest_version: 2026.12.0
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: Seeker
+  status: 無更新
+  latest_version: 2026.5.1
+  vendor_last_update: '2026-07-07'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: Software Risk Manager (SRM)
+  status: 無法確認
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: NeuVector
+  status: 無更新
+  latest_version: 5.7.0
+  vendor_last_update: '2026-11-20'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: AppScan
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2027-01-01'
+- name: JBoss EAP
+  status: 無更新
+  latest_version: 8.1 Update 9.1
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: CI/CD
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-28'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: Concert
+  status: 有更新
+  latest_version: 3.1.0.4
+  vendor_last_update: '2026-12-31'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: GCM
+  status: 無更新
+  latest_version: 2.0.0
+  vendor_last_update: '2026-12-28'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: QSE
+  status: 無更新
+  latest_version: 2.4.0.0
+  vendor_last_update: '2026-12-18'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: Vault
+  status: 無更新
+  latest_version: 2.2.3
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: Bob
+  status: 有更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-31'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: OpenShift
+  status: 無更新
+  latest_version: 5.0.6
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: 3scale
+  status: 無更新
+  latest_version: 2.16.5
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: JBCS httpd
+  status: 無更新
+  latest_version: 2.4.62 SP9
+  vendor_last_update: '2026-12-16'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: Rancher / RKE2
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: NKP
+  status: 無更新
+  latest_version: '2.19'
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-01'
+- name: Confluent Platform
+  status: 有更新
+  latest_version: 8.4.2
+  vendor_last_update: 2026-12
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: Palsys One
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-27'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-01'
+- name: CMC
+  status: 無公開來源
+  latest_version: —
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2027-01-01'
+coverage:
+  from: '2026-12-31T02:10:00+08:00'
+  to: '2027-01-01T02:10:00+08:00'
