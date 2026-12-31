@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-31
-- 當天狀態：無更新
+- 最後檢查：2027-01-01
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -15,11 +15,16 @@
 | [Standard Edition release notes(Self-Hosted)](https://www.ibm.com/docs/en/instana-observability/standard/1.0.329?topic=releases-standard-edition-release-notes) | 新版本 | — | 1.16.1 | 2026-12-17 | 讀得到 |
 | [Instana Security and compliance](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-security-compliance) | 安全公告 | — | 頁面 Last Updated 2026-08-27 | 2026-08-27 | 讀得到 |
 | [Deprecated and removed features](https://www.ibm.com/docs/en/instana-observability/saas?topic=notes-deprecated-removed-features) | 生命週期 | — | 頁面 Last Updated 2026-11-05 | 2026-11-05 | 讀得到 |
-| [IBM Security Bulletins（查詢名稱 Instana）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7302657、node/7302546 | 2026-12-24 | 讀得到 |
+| [IBM Security Bulletins（查詢名稱 Instana）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7303316 | 2026-12-31 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2027-01-01
+
+- 安全公告：IBM node/7303316（2026-12-31），IBM Observability with Instana (OnPrem) 帶到的元件共 44 個 CVE，Build 1.0.285 到 1.0.327 受影響，修正是 Build 1.0.329。沒有暫時措施。公告上 9.8 分、今天逐一查證的三個是 CVE-2026-19931（libcurl）、CVE-2026-42581（Netty）、CVE-2026-111497（Brotli，EPSS 0.99999）。 → [當天產品動態](../daily/2027-01-01/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：其餘 41 個 CVE 沒有逐一查證；CVE 的數量是用程式從公告文字數的；這些元件在 Instana 裡走不走得到有問題的程式，公告沒有寫；沒有實際升級過。
 
 ### 2026-12-26
 

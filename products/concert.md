@@ -3,8 +3,8 @@
 [← 26 項產品現況](README.md)
 
 - 原廠：IBM
-- 最後檢查：2026-12-31
-- 當天狀態：無更新
+- 最後檢查：2027-01-01
+- 當天狀態：有更新
 
 ## 各來源目前看到的最新一筆
 
@@ -14,11 +14,16 @@
 | [IBM Concert What's new(3.1.x)](https://www.ibm.com/docs/en/concert/3.1.x?topic=notes-whats-new) | 新版本 | — | 3.1.0.4 | 2026-11-30 | 讀得到 |
 | [IBM Concert What's new](https://www.ibm.com/docs/en/concert/3.0.x?topic=notes-whats-new) | 新版本 | — | 3.0.1.1 | 2026-08-25 | 讀得到 |
 | [IBM Concert roadmap](https://www.ibm.com/new/roadmaps/concert) | 新版本 | — | 未記錄 | 頁面沒有日期 | 頁面沒有可比對的清單 |
-| [IBM Security Bulletins 入口，以產品名 IBM Concert Software 查詢（2026-11-20 確認近期公告掛在這個名稱下；IBM Concert 只有舊公告）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7166857(IBM Concert)；node/7301954、node/7301953(IBM Concert Software) | 2026-12-21 | 讀得到 |
+| [IBM Security Bulletins 入口，以產品名 IBM Concert Software 查詢（2026-11-20 確認近期公告掛在這個名稱下；IBM Concert 只有舊公告）](https://www.ibm.com/support/pages/bulletin/) | 安全公告 | — | node/7166857(IBM Concert);node/7303313、node/7303320、node/7303319、node/7303318(IBM Concert Software) | 2026-12-31 | 讀得到 |
 
 ## 最近動態
 
 新的在上面，每天往上累加，舊的不刪。
+
+### 2027-01-01
+
+- 安全公告：IBM 2026-12-31 在 IBM Concert Software 名下發布四份。node/7303313（Critical）：內建 Keycloak 的登入繞過 CVE-2026-127227（CVSS 9.6），1.0.0 到 3.2.0 受影響，修正是 Concert Platform 3.0.5-patch01 或 3.0.4.1-patch01。node/7303320（Critical）、node/7303319（High）、node/7303318（Medium）：帶到的元件，1.0.0 到 3.1.0 受影響，修正是升到 Concert Software 3.2.0（含 Concert Protect 3.2.0 與 Concert Platform 3.0.5）。今天另外查證的是 CVE-2026-15633（Concert 自己的漏洞，公告寫 9.8）、CVE-2026-50195、CVE-2026-104846、CVE-2026-42284。四份都沒有暫時措施。 → [當天產品動態](../daily/2027-01-01/products.md)
+- 無法確認（個別項目，產品狀態不受影響）：四份公告的其餘 CVE 沒有逐一查證；CVE-2026-15633 在 NVD 查無紀錄，只有 IBM 公告上的說明；3.2.0 的文件頁今天沒有去找，文件站的 What’s new 最上面仍是 3.1.0.4；沒有實際升級或套過 patch。
 
 ### 2026-12-25
 
