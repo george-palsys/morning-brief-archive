@@ -1,0 +1,460 @@
+title: 晨報 2027-01-02
+date: '2027-01-02'
+weekday: 星期六
+type: morning-brief
+collected_at: '2027-01-02T02:10:00+08:00'
+cve_ids:
+- CVE-2026-159194
+- CVE-2026-162317
+- CVE-2026-161467
+- CVE-2026-161468
+- CVE-2026-161469
+products: []
+tags:
+- Foxit
+- Admin Console
+- Microsoft Entra
+- client secret
+- Nuclei
+- nuclei-templates
+- ProjectDiscovery
+- AI 代理
+- Kubernetes 1.38
+- kubectl drain
+- KEP-5683
+- Confluent Platform
+- Kafka 4.4
+- share group
+- dead-letter queue
+- KIP-1191
+- Forgejo
+- CVE-2026-159194
+- pull_request_target
+- CISA KEV
+- OpenSSH 10.7
+- TWCERT/CC
+- 元大證券
+- OneAPI
+- CVE-2026-162317
+- 哈瑪星科技
+- MeetingHub
+- CVE-2026-161467
+- CVE-2026-161468
+- CVE-2026-161469
+- Anthropic
+- Claude
+- Sift
+- ChatGPT Desktop
+- OpenAI
+- JFrog Artifactory
+spec_version: 5
+products_checked: 26
+products_updated: []
+products_unconfirmed:
+- Software Risk Manager (SRM)
+cicd_tools_updated: []
+attention:
+  section: knowledge
+  title: Foxit 管理主控台遭入侵，要撤銷金鑰
+  summary: Foxit 證實 Admin Console 有跨租戶的授權漏洞，攻擊者拿到客戶的整合設定與憑證。修補不會撤銷已外流的憑證；有用 Foxit 單一登入或目錄同步的客戶，要自己到 Entra 撤銷 client secret。今天產品都沒有更新。
+  facts:
+  - label: Huntress 觀察到
+    value: 16 分鐘內 100 個租戶、591 次登入
+    source: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+  - label: 最早的未授權活動
+    value: '2026-11-24'
+    source: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+  - label: 要做的事
+    value: 撤銷 Entra 應用程式的 client secret
+    source: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+  security: []
+display:
+  products: []
+  knowledge:
+  - short: Foxit 主控台外流金鑰
+    keyword: FOXIT
+    date: 2027-01-01
+    figures:
+    - label: 被登入的租戶
+      value: 100 個
+    - label: 登入次數
+      value: 591 次
+    - label: 最早活動
+      value: '2026-11-24'
+    caveat: 只讀了報導；Foxit 公告與 Huntress 原文沒有打開。受影響客戶數未公布。
+  - short: Nuclei 範本庫被植入
+    keyword: NUCLEI
+    date: 2027-01-01
+    figures:
+    - label: 有問題的版本
+      value: v10.5.6
+    - label: 惡意範本
+      value: 7 個
+    - label: 通報單位
+      value: 3 家
+    caveat: 只讀了報導；ProjectDiscovery 與通報單位的原文沒有打開。
+  - short: kubectl drain 寫節點狀態
+    keyword: DRAIN
+    date: 2026-12-31
+    figures:
+    - label: 版本
+      value: v1.38（alpha）
+    - label: 新的 condition
+      value: 2 個
+    - label: 預設
+      value: 關閉
+    caveat: alpha 功能；OpenShift 與 RKE2 何時支援沒有查；沒有實際執行。
+  deep_dive:
+  - short: share group 的 DLQ
+    keyword: KIP1191
+    date: 2027-01-02
+    figures:
+    - label: 版本
+      value: CP 8.4／Kafka 4.4
+    - label: 相關設定
+      value: 5 個
+    - label: 預設
+      value: 不啟用
+    track: 4
+    track_name: 事件串流（Confluent Platform）
+    caveat: 只讀了 8.4 的 release notes；KIP 原文沒有打開，沒有實際測試。
+  cve:
+  - short: Forgejo workflow 漏洞
+    keyword: FORGEJO
+    date: 2026-12-24
+    figures:
+    - label: CVSS 3.1
+      value: '9.9'
+    - label: 修正版本
+      value: v15.0.15、v17.0.5
+    - label: EPSS
+      value: '0.01204'
+    cve_ids:
+    - CVE-2026-159194
+    cvss: []
+    exploited: confirmed
+    exploited_detail: 報導寫 2026 年 12 月已被用來攻擊 Codeberg 上的 Forgejo 組織；不在 CISA KEV。
+    patch: released
+    patch_detail: v15.0.15 與 v17.0.5 修正。
+    related: false
+    caveat: 讀的是彙整報導的一段與 NVD 紀錄；Forgejo 的公告沒有打開。
+    security:
+    - cve_id: CVE-2026-159194
+      cvss:
+      - score: 9.9
+        version: '3.1'
+        source: CNA（cve@mitre.org）
+      redhat: null
+      nvd_status: Deferred
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.01204
+        percentile: 0.70119
+        date: '2027-01-01'
+      checked_at: '2027-01-02T02:10:00+08:00'
+  - short: TWCERT/CC 四個 CVE
+    keyword: TWCERT
+    date: 2026-12-30
+    figures:
+    - label: CVE
+      value: 4 個
+    - label: 最高 CVSS 3.1
+      value: '9.8'
+    - label: 在 KEV
+      value: 0 個
+    cve_ids:
+    - CVE-2026-162317
+    - CVE-2026-161467
+    - CVE-2026-161468
+    - CVE-2026-161469
+    cvss: []
+    exploited: unknown
+    exploited_detail: 兩份公告都沒有寫有沒有被利用；四個都不在 CISA KEV。
+    patch: released
+    patch_detail: OneAPI 1.0.2026.1214；MeetingHub v2.2（含）以後。
+    related: false
+    caveat: 讀的是 TWCERT/CC 的公告與 NVD 紀錄；廠商自己的公告沒有打開。
+    security:
+    - cve_id: CVE-2026-162317
+      cvss:
+      - score: 8.2
+        version: '4.0'
+        source: CNA（twcert@cert.org.tw）
+      - score: 5.9
+        version: '3.1'
+        source: CNA（twcert@cert.org.tw）
+      redhat: null
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00273
+        percentile: 0.20178
+        date: '2027-01-01'
+      checked_at: '2027-01-02T02:10:00+08:00'
+    - cve_id: CVE-2026-161467
+      cvss:
+      - score: 8.7
+        version: '4.0'
+        source: CNA（twcert@cert.org.tw）
+      - score: 7.5
+        version: '3.1'
+        source: CNA（twcert@cert.org.tw）
+      redhat: null
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00658
+        percentile: 0.53069
+        date: '2027-01-01'
+      checked_at: '2027-01-02T02:10:00+08:00'
+    - cve_id: CVE-2026-161468
+      cvss:
+      - score: 8.7
+        version: '4.0'
+        source: CNA（twcert@cert.org.tw）
+      - score: 7.5
+        version: '3.1'
+        source: CNA（twcert@cert.org.tw）
+      redhat: null
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00675
+        percentile: 0.53833
+        date: '2027-01-01'
+      checked_at: '2027-01-02T02:10:00+08:00'
+    - cve_id: CVE-2026-161469
+      cvss:
+      - score: 9.3
+        version: '4.0'
+        source: CNA（twcert@cert.org.tw）
+      - score: 9.8
+        version: '3.1'
+        source: CNA（twcert@cert.org.tw）
+      redhat: null
+      nvd_status: Received
+      kev:
+        listed: false
+        catalog_version: 2026.12.31
+      epss:
+        score: 0.00677
+        percentile: 0.53942
+        date: '2027-01-01'
+      checked_at: '2027-01-02T02:10:00+08:00'
+  taiwan:
+  - short: 元大 OneAPI 加密不足
+    keyword: ONEAPI
+    kind: 其他
+    date: 2026-12-30
+    figures:
+    - label: CVSS 4.0
+      value: '8.2'
+    - label: CVSS 3.1
+      value: '5.9'
+    - label: 修正版本
+      value: 1.0.2026.1214
+    caveat: 只讀了 TWCERT/CC 的公告；有沒有被利用，公告沒有寫。
+  - short: MeetingHub 三個漏洞
+    keyword: MEETHUB
+    kind: 其他
+    date: 2026-12-29
+    figures:
+    - label: 最高 CVSS 3.1
+      value: '9.8'
+    - label: 漏洞
+      value: 3 個
+    - label: 修正版本
+      value: v2.2 以後
+    caveat: 只讀了 TWCERT/CC 的公告；有沒有被利用，公告沒有寫。
+  ai:
+  - short: Claude 標題傳給 Sift
+    keyword: SIFT
+    date: 2027-01-01
+    figures:
+    - label: 持續時間
+      value: 超過兩年
+    - label: 網頁版受影響期間
+      value: 2024-06 到 2026-12
+    - label: 完整對話
+      value: 沒有傳
+    caveat: 只讀了報導；Anthropic 的公告原文沒有打開。
+  - short: ChatGPT 桌面版上傳程式碼
+    keyword: CHATGPT
+    date: 2026-12-31
+    figures:
+    - label: 測試
+      value: 2 秒上傳 3 個檔案
+    - label: 受影響系統
+      value: macOS、Linux
+    - label: 功能
+      value: 已停用
+    caveat: 只讀了 iThome 的報導；原始揭露與 OpenAI 的回應沒有打開。
+  ai_summary: Claude 標題外傳 Sift、ChatGPT 桌面版上傳程式碼
+product_watch:
+- name: WebSphere Application Server
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-29'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: WebSphere Liberty
+  status: 無更新
+  latest_version: 26.0.0.11
+  vendor_last_update: '2026-12-29'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: MQ
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-08'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: Instana
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-31'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: Turbonomic
+  status: 無更新
+  latest_version: 8.21.5
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: Black Duck SCA
+  status: 無更新
+  latest_version: 2026.11.0
+  vendor_last_update: '2026-12-15'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: Coverity
+  status: 無更新
+  latest_version: 2026.12.0
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: Seeker
+  status: 無更新
+  latest_version: 2026.5.1
+  vendor_last_update: '2026-07-07'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: Software Risk Manager (SRM)
+  status: 無法確認
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: NeuVector
+  status: 無更新
+  latest_version: 5.7.0
+  vendor_last_update: '2026-11-20'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: AppScan
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2027-01-02'
+- name: JBoss EAP
+  status: 無更新
+  latest_version: 8.1 Update 9.1
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: CI/CD
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-28'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: Concert
+  status: 無更新
+  latest_version: 3.1.0.4
+  vendor_last_update: '2026-12-31'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: GCM
+  status: 無更新
+  latest_version: 2.0.0
+  vendor_last_update: '2026-12-28'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: QSE
+  status: 無更新
+  latest_version: 2.4.0.0
+  vendor_last_update: '2026-12-18'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: Vault
+  status: 無更新
+  latest_version: 2.2.3
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: Bob
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-31'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: OpenShift
+  status: 無更新
+  latest_version: 5.0.6
+  vendor_last_update: '2026-12-21'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: 3scale
+  status: 無更新
+  latest_version: 2.16.5
+  vendor_last_update: '2026-12-23'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: JBCS httpd
+  status: 無更新
+  latest_version: 2.4.62 SP9
+  vendor_last_update: '2026-12-16'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: Rancher / RKE2
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-17'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: NKP
+  status: 無更新
+  latest_version: '2.19'
+  vendor_last_update: '2026-12-22'
+  vendor_last_update_kind: advisory
+  last_checked: '2027-01-02'
+- name: Confluent Platform
+  status: 無更新
+  latest_version: 8.4.2
+  vendor_last_update: 2026-12
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: Palsys One
+  status: 無更新
+  latest_version: 見產品頁
+  vendor_last_update: '2026-12-27'
+  vendor_last_update_kind: release
+  last_checked: '2027-01-02'
+- name: CMC
+  status: 無公開來源
+  latest_version: —
+  vendor_last_update: null
+  vendor_last_update_kind: null
+  last_checked: '2027-01-02'
+coverage:
+  from: '2027-01-01T02:10:00+08:00'
+  to: '2027-01-02T02:10:00+08:00'
